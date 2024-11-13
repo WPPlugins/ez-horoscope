@@ -1,0 +1,17 @@
+{
+    "name": "ezhoroscope/ez-horoscope",
+    "description": "Everything you need to create fantastic astrology content with accurate and engaging horoscopes updated daily.",
+    "version": "1.2.0",
+    "type": "wordpress-plugin",
+    "require": {
+        "freemius/wordpress-sdk": "^2.9"
+    },
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "ezhoroscope",
+            "email": "enneagramzoom@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable"
+}
