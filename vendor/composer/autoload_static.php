@@ -6,6 +6,10 @@ namespace Composer\Autoload;
 
 class ComposerStaticInitc7840a323c3bbaf73cc29be8fbed2fec
 {
+    public static $files = array (
+        '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
+    );
+
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );

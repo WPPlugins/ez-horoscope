@@ -3,9 +3,9 @@ Contributors: ezhoroscope, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
 Tags: horoscope, astrology, zodiac
 Requires at least: 5.0
-Tested up to: 6.7
+Tested up to: 6.7.1
 Requires PHP: 7.0
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,7 +117,7 @@ Use the shortcode `[ezhp_ezhoroscope sign="zodiac_sign"]` in any post or page. R
 – aquarius
 – pisces
 
-Example: `[ezhp_ezhoroscope sign="leo"]` displays the daily horoscope for Leo.
+Example: `[ezhp_ezhoroscope sign="leo"]` displays the daily horoscope for Leo.  `[ezhp_ezweeklyhoroscope sign="leo"]` displays the weekly horoscope.
 
 = How often is the horoscope content updated? =
 The horoscope content is updated daily, ensuring fresh horoscopes are always displayed.
@@ -127,6 +127,8 @@ Yes, the iframe containing the horoscope content adjusts to fit mobile and deskt
 
 
 == Changelog ==
+= 1.3 =
+* Added weekly horoscopes.
 
 = 1.2 =
 * Updated installation instructions.
