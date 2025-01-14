@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cf475d7ec1f35638c9600119b8a15e87",
+    "content-hash": "cd7b0c323799c1d2cffd9cf89443564b",
     "packages": [
         {
             "name": "freemius/wordpress-sdk",

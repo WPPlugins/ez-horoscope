@@ -1,15 +1,15 @@
 <?php
+
 /*
 Plugin Name: EZ Horoscope
 Plugin URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 1.3
+Version: 1.4
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
-
 /*
 EZ Horoscope is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -26,68 +26,60 @@ along with this plugin. If not, see https://www.gnu.org/licenses/gpl-2.0.html.
 Text Domain: ez-horoscope
 */
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) {
+if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-
-if (file_exists(dirname(__FILE__) . '/vendor/autoload.php')) {
-    require_once dirname(__FILE__) . '/vendor/autoload.php';
+if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
+    require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 }
-
 if ( function_exists( 'ezhp_fs' ) ) {
-    ezhp_fs()->set_basename( true, __FILE__ );
+    ezhp_fs()->set_basename( false, __FILE__ );
 } else {
-
     function ezhp_horoscope_get_license_key() {
-        if (function_exists('ezhp_fs') && ezhp_fs()->is_premium()) {
+        if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->is_premium() ) {
             // Access the license object directly.
             $license = ezhp_fs()->_get_license();
-            
-            if ($license && isset($license->id)) {
+            if ( $license && isset( $license->id ) ) {
                 // Extract the license ID.
                 $license_id = $license->id;
-    
                 // If you need other details like status or expiration, you can extract them here.
-                $license_status = $license->status; // For example, 'active'
-                $license_expiration = isset($license->expiration) ? $license->expiration : null; // Expiration date
-    
+                $license_status = $license->status;
+                // For example, 'active'
+                $license_expiration = ( isset( $license->expiration ) ? $license->expiration : null );
+                // Expiration date
                 // Return the license ID or other relevant info.
-                return $license_id; 
+                return $license_id;
             }
         }
         return null;
     }
 
-    if ( ! function_exists( 'ezhp_fs' ) ) {
+    if ( !function_exists( 'ezhp_fs' ) ) {
         // Create a helper function for easy SDK access.
         function ezhp_fs() {
             global $ezhp_fs;
-
-            if ( ! isset( $ezhp_fs ) ) {
+            if ( !isset( $ezhp_fs ) ) {
                 // Include Freemius SDK.
-                require_once dirname(__FILE__) . '/vendor/freemius/start.php';
-
+                require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
                 $ezhp_fs = fs_dynamic_init( array(
-                    'id'                  => '16865',
-                    'slug'                => 'ez-horoscope',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_ebe38fc821365ad3ae083dd5a6efc',
-                    'is_premium'          => true,
-                    'premium_suffix'      => 'Professional',
-                    // If your plugin is a serviceware, set this option to false.
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'menu'                => array(
-                        'slug'           => 'ez-horoscope-settings',
-                        'support'        => false,
-                        'parent'         => array(
+                    'id'             => '16865',
+                    'slug'           => 'ez-horoscope',
+                    'type'           => 'plugin',
+                    'public_key'     => 'pk_ebe38fc821365ad3ae083dd5a6efc',
+                    'is_premium'     => false,
+                    'premium_suffix' => 'Professional',
+                    'has_addons'     => false,
+                    'has_paid_plans' => true,
+                    'menu'           => array(
+                        'slug'    => 'ez-horoscope-settings',
+                        'support' => false,
+                        'parent'  => array(
                             'slug' => 'options-general.php',
                         ),
                     ),
+                    'is_live'        => true,
                 ) );
             }
-
             return $ezhp_fs;
         }
 
@@ -96,61 +88,69 @@ if ( function_exists( 'ezhp_fs' ) ) {
         // Signal that SDK was initiated.
         do_action( 'ezhp_fs_loaded' );
     }
-
-    function ezhp_check_for_shortcode($posts) {
-        if (empty($posts)) {
+    function ezhp_check_for_shortcode(  $posts  ) {
+        if ( empty( $posts ) ) {
             return $posts;
         }
-    
         $shortcode_found = false;
-        foreach ($posts as $post) {
-            if (stripos($post->post_content, '[ezhp_ezhoroscope') !== false|| stripos($post->post_content, '[ezhp_ezweeklyhoroscope') !== false) {
+        foreach ( $posts as $post ) {
+            if ( stripos( $post->post_content, '[ezhp_ezhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_ezweeklyhoroscope' ) !== false ) {
                 $shortcode_found = true;
                 break;
             }
         }
-    
-        if ($shortcode_found) {
+        if ( $shortcode_found ) {
             ezhp_enqueue_scripts_and_styles();
         }
-    
         return $posts;
     }
-    add_filter('the_posts', 'ezhp_check_for_shortcode');
-    
+
+    add_filter( 'the_posts', 'ezhp_check_for_shortcode' );
     function ezhp_enqueue_scripts_and_styles() {
-        wp_enqueue_style('ez-horoscope-style', plugins_url('/css/horoscope.css', __FILE__), array(), '1.3');
-        wp_enqueue_script('ez-horoscope-script', plugins_url('/js/horoscope.js', __FILE__), array('jquery'), '1.3', true);
+        wp_enqueue_style(
+            'ez-horoscope-style',
+            plugins_url( '/css/horoscope.css', __FILE__ ),
+            array(),
+            '1.3'
+        );
+        wp_enqueue_script(
+            'ez-horoscope-script',
+            plugins_url( '/js/horoscope.js', __FILE__ ),
+            array('jquery'),
+            '1.3',
+            true
+        );
     }
-    
-    function ezhp_admin_enqueue_styles($hook_suffix) {
-        if ('settings_page_ez-horoscope-settings' === $hook_suffix) {
+
+    function ezhp_admin_enqueue_styles(  $hook_suffix  ) {
+        if ( 'settings_page_ez-horoscope-settings' === $hook_suffix ) {
             ezhp_enqueue_scripts_and_styles();
         }
     }
-    add_action('admin_enqueue_scripts', 'ezhp_admin_enqueue_styles');
 
-
+    add_action( 'admin_enqueue_scripts', 'ezhp_admin_enqueue_styles' );
     // Add a "Settings" link in the plugins page next to the plugin name
-    add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'ezhp_horoscope_add_action_links');
-
-    function ezhp_horoscope_add_action_links($links) {
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'ezhp_horoscope_add_action_links' );
+    function ezhp_horoscope_add_action_links(  $links  ) {
         $settings_link = '<a href="options-general.php?page=ez-horoscope-settings">Settings</a>';
-        array_push($links, $settings_link);
+        array_push( $links, $settings_link );
         return $links;
     }
 
     // Hook to add the plugin settings page to the WordPress admin menu
-    add_action('admin_menu', 'ezhp_horoscope_add_settings_page');
-
+    add_action( 'admin_menu', 'ezhp_horoscope_add_settings_page' );
     // Function to add the settings page under the "Settings" menu
     function ezhp_horoscope_add_settings_page() {
         add_options_page(
-            'EZ Horoscope Settings',   // Page title
-            'Horoscope Settings',      // Menu title
-            'manage_options',          // Capability
-            'ez-horoscope-settings',   // Menu slug
-            'ezhp_horoscope_render_settings_page' // Callback function to render the page
+            'EZ Horoscope Settings',
+            // Page title
+            'Horoscope Settings',
+            // Menu title
+            'manage_options',
+            // Capability
+            'ez-horoscope-settings',
+            // Menu slug
+            'ezhp_horoscope_render_settings_page'
         );
     }
 
@@ -169,45 +169,35 @@ if ( function_exists( 'ezhp_fs' ) ) {
                 </a>
             </p>
             <form method="post" action="options.php" class="settings-form">
-                <?php
-                // Output security fields for the registered setting
-                settings_fields('ezhp_horoscope_settings_group');
-                // Output the settings sections and fields
-                do_settings_sections('ez-horoscope-settings');
-                // Output save settings button
-                submit_button();
-                ?>
+                <?php 
+        // Output security fields for the registered setting
+        settings_fields( 'ezhp_horoscope_settings_group' );
+        // Output the settings sections and fields
+        do_settings_sections( 'ez-horoscope-settings' );
+        // Output save settings button
+        submit_button();
+        ?>
             </form>
         </div>
-        <?php
+        <?php 
     }
 
     // Hook to initialize the plugin settings
-    add_action('admin_init', 'ezhp_horoscope_register_settings');
-
+    add_action( 'admin_init', 'ezhp_horoscope_register_settings' );
     function ezhp_horoscope_register_settings() {
         // Register settings
-        register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_background_color', 'ezhp_horoscope_sanitize_hex_color');
-        register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_font', 'sanitize_text_field');
-        register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_font_size', 'ezhp_horoscope_sanitize_font_size');
-        register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_font_color', 'ezhp_horoscope_sanitize_hex_color');
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-            register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_hide_podcast', 'ezhp_horoscope_sanitize_checkbox');
-            register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_hide_cta', 'ezhp_horoscope_sanitize_checkbox');
-            register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_hide_promotional_content', 'ezhp_horoscope_sanitize_checkbox');
-        }
-        register_setting('ezhp_horoscope_settings_group', 'ezhp_horoscope_include_backlink', 'ezhp_horoscope_sanitize_checkbox');
-        
-        
-
+        register_setting( 'ezhp_horoscope_settings_group', 'ezhp_horoscope_background_color', 'ezhp_horoscope_sanitize_hex_color' );
+        register_setting( 'ezhp_horoscope_settings_group', 'ezhp_horoscope_font', 'sanitize_text_field' );
+        register_setting( 'ezhp_horoscope_settings_group', 'ezhp_horoscope_font_size', 'ezhp_horoscope_sanitize_font_size' );
+        register_setting( 'ezhp_horoscope_settings_group', 'ezhp_horoscope_font_color', 'ezhp_horoscope_sanitize_hex_color' );
+        register_setting( 'ezhp_horoscope_settings_group', 'ezhp_horoscope_include_backlink', 'ezhp_horoscope_sanitize_checkbox' );
         // Add the settings section
         add_settings_section(
-            'ezhp_horoscope_settings_section',   
-            'Customization Settings',          
-            null,                              
-            'ez-horoscope-settings'            
+            'ezhp_horoscope_settings_section',
+            'Customization Settings',
+            null,
+            'ez-horoscope-settings'
         );
-
         // Add settings fields
         add_settings_field(
             'ezhp_horoscope_background_color_field',
@@ -216,7 +206,6 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-settings',
             'ezhp_horoscope_settings_section'
         );
-
         add_settings_field(
             'ezhp_horoscope_font_field',
             'Font',
@@ -224,7 +213,6 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-settings',
             'ezhp_horoscope_settings_section'
         );
-
         add_settings_field(
             'ezhp_horoscope_font_size_field',
             'Font Size',
@@ -240,498 +228,267 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-settings',
             'ezhp_horoscope_settings_section'
         );
-
-                    // Sanitization callback for hex color
-            function ezhp_horoscope_sanitize_hex_color($color) {
-                // Check if the color is a valid hex code
-                if (preg_match('/^#[a-fA-F0-9]{6}$/', $color)) {
-                    return $color;
-                } else {
-                    // Return a default color if the input is invalid
-                    return '#ffffff';
-                }
+        // Sanitization callback for hex color
+        function ezhp_horoscope_sanitize_hex_color(  $color  ) {
+            // Check if the color is a valid hex code
+            if ( preg_match( '/^#[a-fA-F0-9]{6}$/', $color ) ) {
+                return $color;
+            } else {
+                // Return a default color if the input is invalid
+                return '#ffffff';
             }
-
-            // Sanitization callback for font size
-            function ezhp_horoscope_sanitize_font_size($font_size) {
-                // Allow only numbers and specific units (px, em, %)
-                if (preg_match('/^\d+(px|em|%)$/', $font_size)) {
-                    return $font_size;
-                } else {
-                    // Return a default size if the input is invalid
-                    return '14px';
-                }
-            }
-
-            // Sanitization callback for checkbox
-            function ezhp_horoscope_sanitize_checkbox($input) {
-                // Return true if checkbox is checked, false otherwise
-                return $input ? true : false;
-            }
-
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-
-            add_settings_field(
-                'ezhp_horoscope_hide_podcast_field',
-                'Hide Podcast Section',
-                'ezhp_horoscope_hide_podcast_field_render',
-                'ez-horoscope-settings',
-                'ezhp_horoscope_settings_section'
-            );
-
-            add_settings_field(
-                'ezhp_horoscope_hide_cta_field',
-                'Hide Call to Action Buttons',
-                'ezhp_horoscope_hide_cta_field_render',
-                'ez-horoscope-settings',
-                'ezhp_horoscope_settings_section'
-            );
-            
-            add_settings_field(
-                'ezhp_horoscope_hide_promotional_content_field',
-                'Hide Promotional Content',
-                'ezhp_horoscope_hide_promotional_content_field_render',
-                'ez-horoscope-settings',
-                'ezhp_horoscope_settings_section'
-            );
         }
 
-            add_settings_field(
-                'ezhp_horoscope_include_backlink_field',
-                'Include Backlink',
-                'ezhp_horoscope_include_backlink_field_render',
-                'ez-horoscope-settings',
-                'ezhp_horoscope_settings_section'
-            );
+        // Sanitization callback for font size
+        function ezhp_horoscope_sanitize_font_size(  $font_size  ) {
+            // Allow only numbers and specific units (px, em, %)
+            if ( preg_match( '/^\\d+(px|em|%)$/', $font_size ) ) {
+                return $font_size;
+            } else {
+                // Return a default size if the input is invalid
+                return '14px';
+            }
+        }
+
+        // Sanitization callback for checkbox
+        function ezhp_horoscope_sanitize_checkbox(  $input  ) {
+            // Return true if checkbox is checked, false otherwise
+            return ( $input ? true : false );
+        }
+
+        add_settings_field(
+            'ezhp_horoscope_include_backlink_field',
+            'Include Backlink',
+            'ezhp_horoscope_include_backlink_field_render',
+            'ez-horoscope-settings',
+            'ezhp_horoscope_settings_section'
+        );
     }
-
-
 
     // Render the "Include Backlink" field in settings
     function ezhp_horoscope_include_backlink_field_render() {
-        $include_backlink = get_option('ezhp_horoscope_include_backlink', false);
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
         ?>
-        <input type="checkbox" id="ezhp_horoscope_include_backlink" name="ezhp_horoscope_include_backlink" value="1" <?php checked(1, $include_backlink); ?>>
+        <input type="checkbox" id="ezhp_horoscope_include_backlink" name="ezhp_horoscope_include_backlink" value="1" <?php 
+        checked( 1, $include_backlink );
+        ?>>
         <label for="ezhp_horoscope_include_backlink">Include a backlink to enneagramzoom.com</label>
-        <?php
-    }
-
-    if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-        // Render the "Hide Promotional Content" field in settings
-        function ezhp_horoscope_hide_promotional_content_field_render() {
-            $hide_promotional_content = get_option('ezhp_horoscope_hide_promotional_content', false);
-            ?>
-            <input type="checkbox" id="ezhp_horoscope_hide_promotional_content" name="ezhp_horoscope_hide_promotional_content" value="1" <?php checked(1, $hide_promotional_content); ?>>
-            <label for="ezhp_horoscope_hide_promotional_content">Hide Promotional Content</label>
-            <?php
-        }
+        <?php 
     }
 
     // Render the font field in settings
     function ezhp_horoscope_font_field_render() {
-        $font = get_option('ezhp_horoscope_font', 'Arial');
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
         ?>
-        <input type="text" id="ezhp_horoscope_font" name="ezhp_horoscope_font" value="<?php echo esc_attr($font); ?>" class="regular-text">
+        <input type="text" id="ezhp_horoscope_font" name="ezhp_horoscope_font" value="<?php 
+        echo esc_attr( $font );
+        ?>" class="regular-text">
         <p>Enter the font name for the horoscope text (e.g., Arial, Georgia, Times New Roman).</p>
-        <?php
+        <?php 
     }
 
     // Render the font size field in settings
     function ezhp_horoscope_font_size_field_render() {
-        $font_size = get_option('ezhp_horoscope_font_size', '14px');
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
         ?>
-        <input type="text" id="ezhp_horoscope_font_size" name="ezhp_horoscope_font_size" value="<?php echo esc_attr($font_size); ?>" class="regular-text">
+        <input type="text" id="ezhp_horoscope_font_size" name="ezhp_horoscope_font_size" value="<?php 
+        echo esc_attr( $font_size );
+        ?>" class="regular-text">
         <p>Enter the font size for the horoscope text (e.g., 14px, 16px, 1.2em).</p>
-        <?php
+        <?php 
     }
 
     function ezhp_horoscope_font_color_field_render() {
-        $color = get_option('ezhp_horoscope_font_color', '#000000'); // Default to black if not set
+        $color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Default to black if not set
         ?>
-        <input type="text" id="ezhp_horoscope_font_color" name="ezhp_horoscope_font_color" value="<?php echo esc_attr($color); ?>" class="color-field">
+        <input type="text" id="ezhp_horoscope_font_color" name="ezhp_horoscope_font_color" value="<?php 
+        echo esc_attr( $color );
+        ?>" class="color-field">
         <p>Pick a font color using the color picker or enter a hex code (e.g., #000000). <strong>Font colors are only applied to areas with background color other than white.</strong></p>
-        <?php
-    }
-
-    if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-        // Render the checkbox for hiding the ez-podcast div
-        function ezhp_horoscope_hide_podcast_field_render() {
-            $hide_podcast = get_option('ezhp_horoscope_hide_podcast', false);
-            ?>
-            <input type="checkbox" id="ezhp_horoscope_hide_podcast" name="ezhp_horoscope_hide_podcast" value="1" <?php checked(1, $hide_podcast); ?>>
-            <label for="ezhp_horoscope_hide_podcast">Hide the Podcast Section</label>
-            <?php
-        }
-    }
-
-    if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-        // Render the checkbox for hiding the ez-cta div
-        function ezhp_horoscope_hide_cta_field_render() {
-            $hide_cta = get_option('ezhp_horoscope_hide_cta', false);
-            ?>
-            <input type="checkbox" id="ezhp_horoscope_hide_cta" name="ezhp_horoscope_hide_cta" value="1" <?php checked(1, $hide_cta); ?>>
-            <label for="ezhp_horoscope_hide_cta">Hide the Call to Action Buttons</label>
-            <?php
-        }
+        <?php 
     }
 
     // Enqueue the WordPress color picker
-    add_action('admin_enqueue_scripts', 'ezhp_horoscope_enqueue_color_picker');
-
-    function ezhp_horoscope_enqueue_color_picker($hook_suffix) {
-        if ($hook_suffix !== 'settings_page_ez-horoscope-settings') {
+    add_action( 'admin_enqueue_scripts', 'ezhp_horoscope_enqueue_color_picker' );
+    function ezhp_horoscope_enqueue_color_picker(  $hook_suffix  ) {
+        if ( $hook_suffix !== 'settings_page_ez-horoscope-settings' ) {
             return;
         }
-        wp_enqueue_style('wp-color-picker');
-        wp_enqueue_script('ez-horoscope-color-picker', plugins_url('color-picker.js', __FILE__), array('wp-color-picker'), '1.3', true);
+        wp_enqueue_style( 'wp-color-picker' );
+        wp_enqueue_script(
+            'ez-horoscope-color-picker',
+            plugins_url( 'color-picker.js', __FILE__ ),
+            array('wp-color-picker'),
+            '1.3',
+            true
+        );
     }
 
     // Function to render the background color input field with a color picker
     function ezhp_horoscope_background_color_field_render() {
-        $color = get_option('ezhp_horoscope_background_color', '#f5eae4');
+        $color = get_option( 'ezhp_horoscope_background_color', '#f5eae4' );
         ?>
-        <input type="text" id="ezhp_horoscope_background_color" name="ezhp_horoscope_background_color" value="<?php echo esc_attr($color); ?>" class="regular-text color-field">
+        <input type="text" id="ezhp_horoscope_background_color" name="ezhp_horoscope_background_color" value="<?php 
+        echo esc_attr( $color );
+        ?>" class="regular-text color-field">
         <p>Pick a background color using the color picker or enter a hex code (e.g., #f5eae4).</p>
-        <?php
+        <?php 
     }
 
     /// Function to send activation data to the Web API
-function ezhp_track_plugin_activation() {
-    // Get the plugin name
-    $plugin_name = 'EZ Horoscope Plugin'; // The name of your plugin
-
-    // Get the full site URL (this will be sent as "DomainName" in the payload)
-    $site_url = get_site_url();
-
-    // Prepare the data to send to the Web API
-    $activation_data = array(
-        'PluginName'        => $plugin_name,
-        'DomainName'        => $site_url,  // Send full site URL as "DomainName"
-        'DateTimeActivated' => current_time('Y-m-d\TH:i:s'), // SQL Server compatible date format
-    );
-
-    // Send the data to your .NET Web API endpoint
-    $response = wp_remote_post('https://www.enneagramzoom.com/api/PluginActivation', array(
-        'method'      => 'POST',
-        'body'        => wp_json_encode($activation_data),  // JSON encode the data
-        'headers'     => array(
-            'Content-Type' => 'application/json',  // Set content type to JSON
-        ),
-        'timeout'     => 20,  // Timeout in seconds
-    ));
-
-    // Check if the API request was successful
-    if (is_wp_error($response)) {
-        // Log the error or handle it accordingly
-        //error_log('Plugin activation tracking failed: ' . $response->get_error_message());
-    } else {
-        // Handle the API response
-        $api_response_body = wp_remote_retrieve_body($response);
-        $api_response = json_decode($api_response_body, true);
-
-        // Check if the response contains the ActivationGuid
-        if (isset($api_response['activationGuid'])) {
-            // Sanitize the ActivationGuid before saving it to the options table
-            $sanitized_activation_guid = sanitize_text_field( $api_response['activationGuid'] );
-            
-            // Save the sanitized ActivationGuid to the WordPress options table
-            update_option( 'ezhp_horoscope_activation_guid', $sanitized_activation_guid );
-
-            // Optionally, you can log or use the ActivationGuid for debugging
-            //error_log('Activation GUID saved: ' . $api_response['activationGuid']);
+    function ezhp_track_plugin_activation() {
+        // Get the plugin name
+        $plugin_name = 'EZ Horoscope Plugin';
+        // The name of your plugin
+        // Get the full site URL (this will be sent as "DomainName" in the payload)
+        $site_url = get_site_url();
+        // Prepare the data to send to the Web API
+        $activation_data = array(
+            'PluginName'        => $plugin_name,
+            'DomainName'        => $site_url,
+            'DateTimeActivated' => current_time( 'Y-m-d\\TH:i:s' ),
+        );
+        // Send the data to your .NET Web API endpoint
+        $response = wp_remote_post( 'https://www.enneagramzoom.com/api/PluginActivation', array(
+            'method'  => 'POST',
+            'body'    => wp_json_encode( $activation_data ),
+            'headers' => array(
+                'Content-Type' => 'application/json',
+            ),
+            'timeout' => 20,
+        ) );
+        // Check if the API request was successful
+        if ( is_wp_error( $response ) ) {
+            // Log the error or handle it accordingly
+            //error_log('Plugin activation tracking failed: ' . $response->get_error_message());
         } else {
-            //error_log('Activation GUID not found in the API response.');
+            // Handle the API response
+            $api_response_body = wp_remote_retrieve_body( $response );
+            $api_response = json_decode( $api_response_body, true );
+            // Check if the response contains the ActivationGuid
+            if ( isset( $api_response['activationGuid'] ) ) {
+                // Sanitize the ActivationGuid before saving it to the options table
+                $sanitized_activation_guid = sanitize_text_field( $api_response['activationGuid'] );
+                // Save the sanitized ActivationGuid to the WordPress options table
+                update_option( 'ezhp_horoscope_activation_guid', $sanitized_activation_guid );
+                // Optionally, you can log or use the ActivationGuid for debugging
+                //error_log('Activation GUID saved: ' . $api_response['activationGuid']);
+            } else {
+                //error_log('Activation GUID not found in the API response.');
+            }
         }
     }
-}
 
-// Register the plugin activation hook
-register_activation_hook(__FILE__, 'ezhp_track_plugin_activation');
-
-
+    // Register the plugin activation hook
+    register_activation_hook( __FILE__, 'ezhp_track_plugin_activation' );
     // Function to display the daily horoscope content via iframe with a dynamic background color, font, font size, and promotional content visibility
-    function ezhp_display_horoscope_section($atts) {
-        $atts = shortcode_atts(
-            array(
-                'sign' => 'aquarius',
-            ),
-            $atts
-        );
-
-        $zodiac_sign = sanitize_text_field(strtolower(trim($atts['sign'])));
-        $background_color = get_option('ezhp_horoscope_background_color', '');
-        $include_backlink = get_option('ezhp_horoscope_include_backlink', false);
-        $font = get_option('ezhp_horoscope_font', 'Arial');
-        $font_size = get_option('ezhp_horoscope_font_size', '14px');
-
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-            $hide_podcast = get_option('ezhp_horoscope_hide_podcast', false);
-            $hide_cta = get_option('ezhp_horoscope_hide_cta', false);   
-            $hide_promotional_content = get_option('ezhp_horoscope_hide_promotional_content', false);
-        }
-
-         // Retrieve the Freemius license key using the helper function
+    function ezhp_display_horoscope_section(  $atts  ) {
+        $atts = shortcode_atts( array(
+            'sign'     => 'aquarius',
+            'language' => 'en',
+        ), $atts );
+        $zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
+        // Retrieve the Freemius license key using the helper function
         $license_key = ezhp_horoscope_get_license_key();
-
         $iframe_url = 'https://www.enneagramzoom.com/syndicated/' . $zodiac_sign . '-daily-horoscope';
-
         // Retrieve the activation GUID from the WordPress options table
-        $activation_guid = get_option('ezhp_horoscope_activation_guid', '');
-
-         // Add the license key as a query parameter if it exists
-        if ($license_key) {
-            $iframe_url = add_query_arg('licenseKey', urlencode($license_key), $iframe_url);
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        // Add the license key as a query parameter if it exists
+        if ( $license_key ) {
+            $iframe_url = add_query_arg( 'licenseKey', urlencode( $license_key ), $iframe_url );
         }
-
         // Add the activation GUID as a query parameter if it exists
-        if ($activation_guid) {
-            $iframe_url = add_query_arg('activationGuid', urlencode($activation_guid), $iframe_url);
+        if ( $activation_guid ) {
+            $iframe_url = add_query_arg( 'activationGuid', urlencode( $activation_guid ), $iframe_url );
         }
-
-
-        if (!empty($background_color)) {
-            $iframe_url = add_query_arg('color', urlencode($background_color), $iframe_url);
+        // Add the language as a query parameter if specified
+        if ( !empty( $language ) ) {
+            $iframe_url = add_query_arg( 'language', urlencode( $language ), $iframe_url );
         }
-
-        if (!empty($font)) {
-            $iframe_url = add_query_arg('font', urlencode($font), $iframe_url);
+        if ( !empty( $background_color ) ) {
+            $iframe_url = add_query_arg( 'color', urlencode( $background_color ), $iframe_url );
         }
-
-        if (!empty($font_size)) {
-            $iframe_url = add_query_arg('fontSize', urlencode($font_size), $iframe_url);
+        if ( !empty( $font ) ) {
+            $iframe_url = add_query_arg( 'font', urlencode( $font ), $iframe_url );
         }
-        
-        if (!empty($font_color)) {
-            $iframe_url = add_query_arg('fontColor', urlencode($font_color), $iframe_url);
+        if ( !empty( $font_size ) ) {
+            $iframe_url = add_query_arg( 'fontSize', urlencode( $font_size ), $iframe_url );
         }
-
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-            if ($hide_promotional_content) {
-                $iframe_url = add_query_arg('hideCb', 'true', $iframe_url);
-            }
-            if ($hide_podcast) {
-                $iframe_url = add_query_arg('hidePodcast', 'true', $iframe_url);
-            }
-            if ($hide_cta) {
-                $iframe_url = add_query_arg('hideCta', 'true', $iframe_url);
-            }
+        if ( !empty( $font_color ) ) {
+            $iframe_url = add_query_arg( 'fontColor', urlencode( $font_color ), $iframe_url );
         }
-
         $link_url = 'https://www.enneagramzoom.com/horoscope/' . $zodiac_sign . '-horoscope-today/';
-        $link_text = ucfirst($zodiac_sign) . ' daily horoscope';
-
+        $link_text = ucfirst( $zodiac_sign ) . ' daily horoscope';
         $backlink_html = '';
-        if ($include_backlink) {
+        if ( $include_backlink ) {
             $backlink_html = '<div class="backlink-container">
-                <a href="' . esc_url($link_url) . '" target="_blank">' . esc_html($link_text) . '</a> by enneagramzoom.com
+                <a href="' . esc_url( $link_url ) . '" target="_blank">' . esc_html( $link_text ) . '</a> by enneagramzoom.com
             </div>';
         }
-
         return '
-        <iframe id="syndicated-horoscope-iframe" src="' . esc_url($iframe_url) . '" width="100%" frameborder="0"></iframe>
+        <iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%" frameborder="0"></iframe>
         ' . $backlink_html;
     }
 
     // Register the shortcode [ezhp_ezhoroscope sign="zodiac_sign"]
-    add_shortcode('ezhp_ezhoroscope', 'ezhp_display_horoscope_section');
-
+    add_shortcode( 'ezhp_ezhoroscope', 'ezhp_display_horoscope_section' );
     // Function to display the weekly horoscope content via iframe with a dynamic background color, font, font size, and promotional content visibility
-    function ezhp_display_weekly_horoscope_section($atts) {
-        $atts = shortcode_atts(
-            array(
-                'sign' => 'aquarius',
-            ),
-            $atts
-        );
-    
-        $zodiac_sign = sanitize_text_field(strtolower(trim($atts['sign'])));
-        $background_color = get_option('ezhp_horoscope_background_color', '');
-        $include_backlink = get_option('ezhp_horoscope_include_backlink', false);
-        $font = get_option('ezhp_horoscope_font', 'Arial');
-        $font_size = get_option('ezhp_horoscope_font_size', '14px');
-    
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-            $hide_podcast = get_option('ezhp_horoscope_hide_podcast', false);
-            $hide_cta = get_option('ezhp_horoscope_hide_cta', false);   
-            $hide_promotional_content = get_option('ezhp_horoscope_hide_promotional_content', false);
-        }
-    
+    function ezhp_display_weekly_horoscope_section(  $atts  ) {
+        $atts = shortcode_atts( array(
+            'sign'     => 'aquarius',
+            'language' => 'en',
+        ), $atts );
+        $zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
         // Retrieve the Freemius license key using the helper function
         $license_key = ezhp_horoscope_get_license_key();
-    
         $iframe_url = 'https://www.enneagramzoom.com/syndicated/' . $zodiac_sign . '-weekly-horoscope-syndicated';
-    
         // Retrieve the activation GUID from the WordPress options table
-        $activation_guid = get_option('ezhp_horoscope_activation_guid', '');
-    
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
         // Add the license key as a query parameter if it exists
-        if ($license_key) {
-            $iframe_url = add_query_arg('licenseKey', urlencode($license_key), $iframe_url);
+        if ( $license_key ) {
+            $iframe_url = add_query_arg( 'licenseKey', urlencode( $license_key ), $iframe_url );
         }
-    
         // Add the activation GUID as a query parameter if it exists
-        if ($activation_guid) {
-            $iframe_url = add_query_arg('activationGuid', urlencode($activation_guid), $iframe_url);
+        if ( $activation_guid ) {
+            $iframe_url = add_query_arg( 'activationGuid', urlencode( $activation_guid ), $iframe_url );
         }
-    
-        if (!empty($background_color)) {
-            $iframe_url = add_query_arg('color', urlencode($background_color), $iframe_url);
+        // Add the language as a query parameter if specified
+        if ( !empty( $language ) ) {
+            $iframe_url = add_query_arg( 'language', urlencode( $language ), $iframe_url );
         }
-    
-        if (!empty($font)) {
-            $iframe_url = add_query_arg('font', urlencode($font), $iframe_url);
+        if ( !empty( $background_color ) ) {
+            $iframe_url = add_query_arg( 'color', urlencode( $background_color ), $iframe_url );
         }
-    
-        if (!empty($font_size)) {
-            $iframe_url = add_query_arg('fontSize', urlencode($font_size), $iframe_url);
+        if ( !empty( $font ) ) {
+            $iframe_url = add_query_arg( 'font', urlencode( $font ), $iframe_url );
         }
-    
-        if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-            if ($hide_promotional_content) {
-                $iframe_url = add_query_arg('hideCb', 'true', $iframe_url);
-            }
-            if ($hide_podcast) {
-                $iframe_url = add_query_arg('hidePodcast', 'true', $iframe_url);
-            }
-            if ($hide_cta) {
-                $iframe_url = add_query_arg('hideCta', 'true', $iframe_url);
-            }
+        if ( !empty( $font_size ) ) {
+            $iframe_url = add_query_arg( 'fontSize', urlencode( $font_size ), $iframe_url );
         }
-    
         $link_url = 'https://www.enneagramzoom.com/horoscope/' . $zodiac_sign . '-horoscope-today/';
-        $link_text = ucfirst($zodiac_sign) . ' weekly horoscope';
-    
+        $link_text = ucfirst( $zodiac_sign ) . ' weekly horoscope';
         $backlink_html = '';
-        if ($include_backlink) {
+        if ( $include_backlink ) {
             $backlink_html = '<div class="backlink-container">
-                <a href="' . esc_url($link_url) . '" target="_blank">' . esc_html($link_text) . '</a> by enneagramzoom.com
+                <a href="' . esc_url( $link_url ) . '" target="_blank">' . esc_html( $link_text ) . '</a> by enneagramzoom.com
             </div>';
         }
-    
         return '
-        <iframe id="syndicated-horoscope-iframe" src="' . esc_url($iframe_url) . '" width="100%" frameborder="0"></iframe>
+        <iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%" frameborder="0"></iframe>
         ' . $backlink_html;
     }
+
     //end weekly horoscope function
-    add_shortcode('ezhp_ezweeklyhoroscope', 'ezhp_display_weekly_horoscope_section');
-
-
-    if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-    
-        add_shortcode('ezhp_ezhoroscope_section', 'ezhp_display_horoscope_section_section');
-
-
-        function ezhp_display_horoscope_section_section($atts) {
-            // Extract shortcode attributes
-            $atts = shortcode_atts(
-                array(
-                    'sign' => 'aquarius',  // Default to Aquarius
-                    'section' => 'guidance',  // Default to overview section
-                ),
-                $atts
-            );
-
-            $zodiac_sign = sanitize_text_field(strtolower(trim($atts['sign'])));
-            $content_section = sanitize_text_field(strtolower(trim($atts['section'])));
-            // Retrieve the Freemius license key
-            $license_key = ezhp_horoscope_get_license_key();
-
-            // Build the query arguments array
-            $query_args = array(
-                'zodiacSign' => ucfirst($zodiac_sign),
-                'content' => $content_section,
-            );
-
-            // Only add the licenseKey if it exists
-            if (!empty($license_key)) {
-                $query_args['licenseKey'] = $license_key;
-            }
-
-            // Build the API URL with the query arguments
-            $api_url = add_query_arg($query_args, 'https://www.enneagramzoom.com/api/HoroscopeApi/GetHoroscopeSection');
-
-
-            // Make the API request
-            $response = wp_remote_get($api_url);
-
-            // Check for errors in the response
-            if (is_wp_error($response)) {
-                return 'Unable to retrieve horoscope section. Please try again later.';
-            }
-
-            // Get the body of the response
-            $body = wp_remote_retrieve_body($response);
-
-            // Decode the JSON response
-            $data = json_decode($body, true);
-
-            // Check if decoding was successful and 'sectionHtml' exists
-            if (json_last_error() !== JSON_ERROR_NONE || empty($data['sectionHtml'])) {
-                return 'Invalid response from the horoscope API.';
-            }
-
-            // Output the 'sectionHtml' safely
-            return wp_kses_post($data['sectionHtml']);
-        }
-    }
-
-    if ( ezhp_fs()->can_use_premium_code__premium_only() ) {
-    
-        add_shortcode('ezhp_ezweeklyhoroscope_section', 'ezhp_display_weeklyhoroscope_section');
-
-
-        function ezhp_display_weeklyhoroscope_section($atts) {
-            // Extract shortcode attributes
-            $atts = shortcode_atts(
-                array(
-                    'sign' => 'aquarius',  // Default to Aquarius
-                    'section' => 'weekly-monday',  // Default to overview section
-                ),
-                $atts
-            );
-
-            $zodiac_sign = sanitize_text_field(strtolower(trim($atts['sign'])));
-            $content_section = sanitize_text_field(strtolower(trim($atts['section'])));
-            // Retrieve the Freemius license key
-            $license_key = ezhp_horoscope_get_license_key();
-
-            // Build the query arguments array
-            $query_args = array(
-                'zodiacSign' => ucfirst($zodiac_sign),
-                'content' => $content_section,
-            );
-
-            // Only add the licenseKey if it exists
-            if (!empty($license_key)) {
-                $query_args['licenseKey'] = $license_key;
-            }
-
-            // Build the API URL with the query arguments
-            $api_url = add_query_arg($query_args, 'https://www.enneagramzoom.com/api/HoroscopeApi/GetWeeklyHoroscopeSection');
-
-
-            // Make the API request
-            $response = wp_remote_get($api_url);
-
-            // Check for errors in the response
-            if (is_wp_error($response)) {
-                return 'Unable to retrieve horoscope section. Please try again later.';
-            }
-
-            // Get the body of the response
-            $body = wp_remote_retrieve_body($response);
-
-            // Decode the JSON response
-            $data = json_decode($body, true);
-
-            // Check if decoding was successful and 'sectionHtml' exists
-            if (json_last_error() !== JSON_ERROR_NONE || empty($data['sectionHtml'])) {
-                return 'Invalid response from the horoscope API.';
-            }
-
-            // Output the 'sectionHtml' safely
-            return wp_kses_post($data['sectionHtml']);
-        }
-    }
+    add_shortcode( 'ezhp_ezweeklyhoroscope', 'ezhp_display_weekly_horoscope_section' );
 }
-

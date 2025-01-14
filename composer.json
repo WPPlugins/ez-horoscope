@@ -1,7 +1,7 @@
 {
     "name": "ezhoroscope/ez-horoscope",
     "description": "Everything you need to create fantastic astrology content with accurate and engaging horoscopes updated daily.",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "type": "wordpress-plugin",
     "require": {
         "freemius/wordpress-sdk": "^2.10.1"

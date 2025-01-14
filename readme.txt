@@ -5,7 +5,7 @@ Tags: horoscope, astrology, zodiac
 Requires at least: 5.0
 Tested up to: 6.7.1
 Requires PHP: 7.0
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,8 @@ Everything you need to create fantastic astrology content with accurate and enga
 
 == Description ==
 [EZ Horoscope](https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/) is the Astrology and Horoscope platform for WordPress.
+
+Now in 48 languages!!
 
 Our core platform is free and has everything you need to display beautiful and engaging horoscopes for each of the zodiac signs.
 
@@ -79,7 +81,7 @@ Install the Plugin via the WordPress Repository
 3. Search for "EZ Horoscope Plugin."
 4. Click **Install Now**, and then click **Activate**.
 
-To display horoscopes, use the shortcode [ezhp_ezhoroscope sign="zodiac_sign"] in your posts or pages.
+To display horoscopes, use the shortcode [ezhp_ezhoroscope sign="zodiac_sign" language="languagecode"] in your posts or pages.
 Replace "zodiac_sign" with the desired zodiac sign (e.g., [ezhp_ezhoroscope sign="aquarius"]).
 Preview Your Site
 
@@ -103,7 +105,7 @@ Visit the page or post where the shortcode was added to view the daily horoscope
 == Frequently Asked Questions ==
 
 = How do I display a horoscope for a specific zodiac sign? =
-Use the shortcode `[ezhp_ezhoroscope sign="zodiac_sign"]` in any post or page. Replace `zodiac_sign` with one of the following:
+Use the shortcode `[ezhp_ezhoroscope sign="zodiac_sign" language="languagecode"]` in any post or page. Replace `zodiac_sign` with one of the following:
 – aries
 – taurus
 – gemini
@@ -117,7 +119,7 @@ Use the shortcode `[ezhp_ezhoroscope sign="zodiac_sign"]` in any post or page. R
 – aquarius
 – pisces
 
-Example: `[ezhp_ezhoroscope sign="leo"]` displays the daily horoscope for Leo.  `[ezhp_ezweeklyhoroscope sign="leo"]` displays the weekly horoscope.
+Example: `[ezhp_ezhoroscope sign="leo" language="es"]` displays the daily horoscope for Leo in Spanish.  `[ezhp_ezweeklyhoroscope sign="leo" language="bn"]` displays the weekly horoscope in Bengali.
 
 = How often is the horoscope content updated? =
 The horoscope content is updated daily, ensuring fresh horoscopes are always displayed.
@@ -125,8 +127,15 @@ The horoscope content is updated daily, ensuring fresh horoscopes are always dis
 = Is the plugin mobile responsive? =
 Yes, the iframe containing the horoscope content adjusts to fit mobile and desktop screens.
 
+= What languages are available? =
+We support 48 different languages.
+Visit our instructions page to see the support languages and language codes:
+https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 
 == Changelog ==
+= 1.4 =
+* Added support for 48 languages
+
 = 1.3 =
 * Added weekly horoscopes.
 
@@ -143,5 +152,5 @@ Yes, the iframe containing the horoscope content adjusts to fit mobile and deskt
 
 == Upgrade Notice ==
 
-= 1.2 =
-Please upgrade to version 1.2 for improved mobile responsiveness and enhanced shortcode functionality.
+= 1.4 =
+Please upgrade to version 1.4 for support for 48 different languages.

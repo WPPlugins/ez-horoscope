@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'ezhoroscope/ez-horoscope',
-        'pretty_version' => '1.3.0',
-        'version' => '1.3.0.0',
+        'pretty_version' => '1.4.0',
+        'version' => '1.4.0.0',
         'reference' => null,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -11,8 +11,8 @@
     ),
     'versions' => array(
         'ezhoroscope/ez-horoscope' => array(
-            'pretty_version' => '1.3.0',
-            'version' => '1.3.0.0',
+            'pretty_version' => '1.4.0',
+            'version' => '1.4.0.0',
             'reference' => null,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
