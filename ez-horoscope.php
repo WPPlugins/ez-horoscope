@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope
 Plugin URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 1.4
+Version: 1.5
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -111,13 +111,13 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-style',
             plugins_url( '/css/horoscope.css', __FILE__ ),
             array(),
-            '1.3'
+            '1.5'
         );
         wp_enqueue_script(
             'ez-horoscope-script',
             plugins_url( '/js/horoscope.js', __FILE__ ),
             array('jquery'),
-            '1.3',
+            '1.5',
             true
         );
     }
@@ -320,7 +320,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-color-picker',
             plugins_url( 'color-picker.js', __FILE__ ),
             array('wp-color-picker'),
-            '1.3',
+            '1.5',
             true
         );
     }

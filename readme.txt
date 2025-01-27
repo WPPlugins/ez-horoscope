@@ -5,7 +5,7 @@ Tags: horoscope, astrology, zodiac
 Requires at least: 5.0
 Tested up to: 6.7.1
 Requires PHP: 7.0
-Stable tag: 1.4
+Stable tag: 1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -133,6 +133,9 @@ Visit our instructions page to see the support languages and language codes:
 https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 
 == Changelog ==
+= 1.5 =
+* Updated Freemius SDK to version 2.11.0
+
 = 1.4 =
 * Added support for 48 languages
 
@@ -152,5 +155,5 @@ https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instr
 
 == Upgrade Notice ==
 
-= 1.4 =
-Please upgrade to version 1.4 for support for 48 different languages.
+= 1.5 =
+Please upgrade to version 1.5 for updated Freemius SDK (2.11.0)
