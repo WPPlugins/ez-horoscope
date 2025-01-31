@@ -1,10 +1,10 @@
 <?php
 
 /*
-Plugin Name: EZ Horoscope
+Plugin Name: EZ Horoscope Professional
 Plugin URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 1.5
+Version: 1.6
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -111,13 +111,13 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-style',
             plugins_url( '/css/horoscope.css', __FILE__ ),
             array(),
-            '1.5'
+            '1.6'
         );
         wp_enqueue_script(
             'ez-horoscope-script',
             plugins_url( '/js/horoscope.js', __FILE__ ),
             array('jquery'),
-            '1.5',
+            '1.6',
             true
         );
     }
@@ -161,8 +161,8 @@ if ( function_exists( 'ezhp_fs' ) ) {
             <h1>EZ Horoscope Settings</h1>
             <p>
                 <strong>Instructions:</strong> Modify your settings then place the shortcode 
-                <code>[ezhp_ezhoroscope sign="zodiacsign"]</code> wherever you want the horoscope to appear. 
-                <br><strong>Example:</strong> <code>[ezhp_ezhoroscope sign="leo"]</code> 
+                <code>[ezhp_ezhoroscope sign="zodiacsign" language="languageCode"]</code> wherever you want the horoscope to appear. 
+                <br><strong>Example:</strong> <code>[ezhp_ezhoroscope sign="leo" language="en"]</code> 
                 <br>For additional instructions, visit: 
                 <a href="https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/" target="_blank">
                     https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
@@ -320,7 +320,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-color-picker',
             plugins_url( 'color-picker.js', __FILE__ ),
             array('wp-color-picker'),
-            '1.5',
+            '1.6',
             true
         );
     }
@@ -385,44 +385,41 @@ if ( function_exists( 'ezhp_fs' ) ) {
     // Function to display the daily horoscope content via iframe with a dynamic background color, font, font size, and promotional content visibility
     function ezhp_display_horoscope_section(  $atts  ) {
         $atts = shortcode_atts( array(
-            'sign'     => 'aquarius',
-            'language' => 'en',
+            'sign'               => 'aquarius',
+            'language'           => 'en',
+            'top_headline_level' => 'h1',
         ), $atts );
         $zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
         $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        $top_headline_level = sanitize_text_field( strtolower( trim( $atts['top_headline_level'] ) ) );
         $background_color = get_option( 'ezhp_horoscope_background_color', '' );
         $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
         $font = get_option( 'ezhp_horoscope_font', 'Arial' );
         $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
-        // Retrieve the Freemius license key using the helper function
+        $font_color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Assuming this is defined elsewhere
+        // Freemius license and other checks
         $license_key = ezhp_horoscope_get_license_key();
         $iframe_url = 'https://www.enneagramzoom.com/syndicated/' . $zodiac_sign . '-daily-horoscope';
         // Retrieve the activation GUID from the WordPress options table
         $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
-        // Add the license key as a query parameter if it exists
-        if ( $license_key ) {
-            $iframe_url = add_query_arg( 'licenseKey', urlencode( $license_key ), $iframe_url );
+        // Build query parameters
+        $query_params = array(
+            'language'       => $language,
+            'color'          => $background_color,
+            'font'           => $font,
+            'fontSize'       => $font_size,
+            'fontColor'      => $font_color,
+            'activationGuid' => $activation_guid,
+            'licenseKey'     => $license_key,
+        );
+        // Append all query parameters to the URL
+        foreach ( $query_params as $key => $value ) {
+            if ( !empty( $value ) ) {
+                $iframe_url = add_query_arg( $key, urlencode( $value ), $iframe_url );
+            }
         }
-        // Add the activation GUID as a query parameter if it exists
-        if ( $activation_guid ) {
-            $iframe_url = add_query_arg( 'activationGuid', urlencode( $activation_guid ), $iframe_url );
-        }
-        // Add the language as a query parameter if specified
-        if ( !empty( $language ) ) {
-            $iframe_url = add_query_arg( 'language', urlencode( $language ), $iframe_url );
-        }
-        if ( !empty( $background_color ) ) {
-            $iframe_url = add_query_arg( 'color', urlencode( $background_color ), $iframe_url );
-        }
-        if ( !empty( $font ) ) {
-            $iframe_url = add_query_arg( 'font', urlencode( $font ), $iframe_url );
-        }
-        if ( !empty( $font_size ) ) {
-            $iframe_url = add_query_arg( 'fontSize', urlencode( $font_size ), $iframe_url );
-        }
-        if ( !empty( $font_color ) ) {
-            $iframe_url = add_query_arg( 'fontColor', urlencode( $font_color ), $iframe_url );
-        }
+        // Prepare the backlink HTML
         $link_url = 'https://www.enneagramzoom.com/horoscope/' . $zodiac_sign . '-horoscope-today/';
         $link_text = ucfirst( $zodiac_sign ) . ' daily horoscope';
         $backlink_html = '';
@@ -431,9 +428,10 @@ if ( function_exists( 'ezhp_fs' ) ) {
                 <a href="' . esc_url( $link_url ) . '" target="_blank">' . esc_html( $link_text ) . '</a> by enneagramzoom.com
             </div>';
         }
+        // Return the iframe and any additional HTML
         return '
-        <iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%" frameborder="0"></iframe>
-        ' . $backlink_html;
+            <iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%" frameborder="0"></iframe>
+            ' . $backlink_html;
     }
 
     // Register the shortcode [ezhp_ezhoroscope sign="zodiac_sign"]
