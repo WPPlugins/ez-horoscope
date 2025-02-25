@@ -5,7 +5,7 @@ Tags: horoscope, astrology, zodiac, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.7.2
 Requires PHP: 7.0
-Stable tag: 1.8
+Stable tag: 1.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Everything you need to create fantastic astrology, tarot, and numerology content
 
 - Professional [tarot card](https://ezhoroscope.com/tarot/) readings
 - In-depth [numerology](https://ezhoroscope.com/numerology/) reports
+- Sun sign [compatibility](https://ezhoroscope.com/compatibility/) reports
 - Create your own horoscope page layouts and designs
 - Risk-free: 14-day trial plus 30-day money-back guarantee
 - Starting at only $9.99/mo with no additional api costs or fees
@@ -76,6 +77,8 @@ Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horosc
 
 - Professional Tarot card readings (English, with more languages coming soon!)
 - Comprehensive Numerology calculations (English, with more languages coming soon!)
+- Sun Sign Compatibility Reports (English, with more languages coming soon!)
+
 
 Your horoscope pages maintain professional accuracy while matching your site's unique style. All content updates automatically daily, ensuring fresh astrological insights for your visitors.
 
@@ -177,7 +180,7 @@ Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) pag
 
 == Changelog ==
 = 1.9 =
-* Added tier based plugin impressions
+* Added Sun Sign Compatibility Reports (premium feature - check it out with the 14 day free trial).
 
 = 1.8 =
 * Added Numerology (premium feature - check it out with the 14 day free trial).
