@@ -1,10 +1,10 @@
 <?php
 
 /*
-Plugin Name: EZ Horoscope
+Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 1.9
+Version: 2.0
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -97,7 +97,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
         }
         $shortcode_found = false;
         foreach ( $posts as $post ) {
-            if ( stripos( $post->post_content, '[ezhp_ezhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_ezweeklyhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eznumerology' ) !== false || stripos( $post->post_content, '[ezhp_ezsunsigncompatibility' ) !== false || stripos( $post->post_content, '[ezhp_eztarot_3cardspread' ) !== false ) {
+            if ( stripos( $post->post_content, '[ezhp_ezhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_ezweeklyhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eznumerology' ) !== false || stripos( $post->post_content, '[ezhp_ezsunsigncompatibility' ) !== false || stripos( $post->post_content, '[ezhp_ezchinesehoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eztarot_3cardspread' ) !== false ) {
                 $shortcode_found = true;
                 break;
             }
@@ -115,13 +115,13 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-style',
             plugins_url( '/css/horoscope.css', __FILE__ ),
             array(),
-            '1.9'
+            '2.0'
         );
         wp_enqueue_script(
             'ez-horoscope-script',
             plugins_url( '/js/horoscope.js', __FILE__ ),
             array('jquery'),
-            '1.9',
+            '2.0',
             true
         );
     }
@@ -324,7 +324,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-color-picker',
             plugins_url( 'color-picker.js', __FILE__ ),
             array('wp-color-picker'),
-            '1.9',
+            '2.0',
             true
         );
     }
@@ -493,5 +493,5 @@ if ( function_exists( 'ezhp_fs' ) ) {
 
     //end weekly horoscope function
     add_shortcode( 'ezhp_ezweeklyhoroscope', 'ezhp_display_weekly_horoscope_section' );
-    //End SunSignCompatibility Block
+    //End Chinese Horoscope Block
 }

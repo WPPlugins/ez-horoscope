@@ -1,34 +1,59 @@
 === EZ Horoscope ===
 Contributors: ezhoroscope, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
-Tags: horoscope, astrology, zodiac, tarot, numerology
+Tags: horoscope, chinese horoscope, astrology, zodiac, tarot, numerology
 Requires at least: 5.0
-Tested up to: 6.7.2
+Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 1.9
+Stable tag: 2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Everything you need to create fantastic astrology, tarot, and numerology content with accurate and engaging horoscopes updated daily.
-
 == Description ==
-[EZ Horoscope](https://ezhoroscope.com/) is the Astrology, Horoscope, Tarot and Numerology platform for WordPress.
+[EZ Horoscope](https://ezhoroscope.com/) is the #1 Astrology, Horoscope, Tarot and Numerology platform for WordPress.
 
 **Transform Your WordPress Site with Outstanding Astrology Content**
+Everything you need to create fantastic astrology, tarot, and numerology content with accurate and engaging horoscopes updated daily.
 
-- Quick setup - live in minutes
-- Seamlessly integrates horoscopes, tarot readings, and numerology insights
-- Customize the look and feel to match your site
-- Horoscope content available in 45+ languages
+⏱️ Quick setup – live in minutes
+🔮 Seamlessly integrates horoscopes, tarot readings, and numerology insights
+🎨 Customize the look and feel to match your site
+🌍 Horoscope content available in 45+ languages
 
-**Pro Version Features**
+**Premium Features**
 
-- Professional [tarot card](https://ezhoroscope.com/tarot/) readings
-- In-depth [numerology](https://ezhoroscope.com/numerology/) reports
-- Sun sign [compatibility](https://ezhoroscope.com/compatibility/) reports
-- Create your own horoscope page layouts and designs
-- Risk-free: 14-day trial plus 30-day money-back guarantee
-- Starting at only $9.99/mo with no additional api costs or fees
+Upgrade to the Professional license for enhanced customization, premium content, and **awesome features**.
+
+Here’s what’s included:
+
+✅ **Included: Daily & Weekly Horoscopes**  
+Automatically updated in 45+ languages—no writing required. *(Standalone value: $19/mo)*
+
+🐉 **Included: Detailed Chinese Horoscopes**  
+Authentic daily and yearly readings based on the Chinese zodiac. *(Standalone value: $14/mo)*
+
+🔮 **Included: Tarot Card Readings**  
+Beautiful and accurate card spreads to deepen audience engagement. *(Standalone value: $17/mo)*
+
+🔢 **Included: Full Numerology Reports**  
+Generate personalized life path, destiny, and soul number insights. *(Standalone value: $25/mo)*
+
+❤️ **Included: Sun Sign Compatibility Reports**  
+Interactive compatibility insights that keep readers coming back. *(Standalone value: $15/mo)*
+
+🚀 **Included: Full Access to the EZ Horoscope Astrology API**  
+Use our API to power your own applications, custom widgets, and more. *(Standalone value: $99/mo)*
+
+**All together, these features represent over $180/month in combined value—delivered for just $14.99/month.**
+
+- ✏️ Advanced shortcode control for full layout customization  
+- 🎨 Flexible design options to match your site perfectly  
+- 🔒 Disable all affiliate links and calls-to-action  
+- 🧘 No API fees, no upsells, no astrology knowledge required  
+- 💸 14-day free trial + 30-day money-back guarantee
+
+To see examples of what you can do with the Professional version, [click here](https://ezhoroscope.com/professional-version/).
+Also check out this demo site to see more of what is possible with this plugin: [ImmortalUnion.Com](https://immortalunion.com/).
 
 Our core platform is free and has everything you need to display beautiful and engaging horoscopes for each of the zodiac signs.
 
@@ -179,6 +204,9 @@ Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) pag
 
 
 == Changelog ==
+= 2.0 =
+* Added Chinese Horoscopes (premium feature - check it out with the 14 day free trial).
+
 = 1.9 =
 * Added Sun Sign Compatibility Reports (premium feature - check it out with the 14 day free trial).
 
