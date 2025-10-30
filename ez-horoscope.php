@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.0
+Version: 2.1
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -29,6 +29,14 @@ Text Domain: ez-horoscope
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+// ✅ Define the plugin version as a constant so it’s accessible everywhere
+if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
+    define( 'EZHP_PLUGIN_VERSION', '2.1' );
+}
+// Include the tabbed settings page
+require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
+// Include Voice Agent functionality
+require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-voice-agent.php';
 if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
     require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 }
@@ -37,17 +45,15 @@ if ( function_exists( 'ezhp_fs' ) ) {
 } else {
     function ezhp_horoscope_get_license_key() {
         if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->is_premium() ) {
-            // Access the license object directly.
+            // Access the license object directly
             $license = ezhp_fs()->_get_license();
             if ( $license && isset( $license->id ) ) {
-                // Extract the license ID.
+                // Extract the license ID
                 $license_id = $license->id;
-                // If you need other details like status or expiration, you can extract them here.
-                $license_status = $license->status;
-                // For example, 'active'
-                $license_expiration = ( isset( $license->expiration ) ? $license->expiration : null );
-                // Expiration date
-                // Return the license ID or other relevant info.
+                // ✅ Safely check optional properties to prevent "Undefined property" warnings
+                $license_status = ( property_exists( $license, 'status' ) ? $license->status : null );
+                $license_expiration = ( property_exists( $license, 'expiration' ) ? $license->expiration : null );
+                // Return the license ID (used elsewhere)
                 return $license_id;
             }
         }
@@ -115,20 +121,43 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-style',
             plugins_url( '/css/horoscope.css', __FILE__ ),
             array(),
-            '2.0'
+            EZHP_PLUGIN_VERSION
         );
         wp_enqueue_script(
             'ez-horoscope-script',
             plugins_url( '/js/horoscope.js', __FILE__ ),
             array('jquery'),
-            '2.0',
+            EZHP_PLUGIN_VERSION,
             true
         );
+        wp_localize_script( 'ez-horoscope-script', 'ezhpAjax', array(
+            'ajaxurl'  => admin_url( 'admin-ajax.php' ),
+            'security' => wp_create_nonce( 'ezhp_generate_voice_shortcode' ),
+        ) );
     }
 
     function ezhp_admin_enqueue_styles(  $hook_suffix  ) {
         if ( 'settings_page_ez-horoscope-settings' === $hook_suffix ) {
             ezhp_enqueue_scripts_and_styles();
+            wp_enqueue_style(
+                'ezhp-admin-style',
+                plugin_dir_url( __FILE__ ) . 'css/ezhp-admin.css',
+                [],
+                EZHP_PLUGIN_VERSION
+            );
+            // Brilyi Voice Agent
+            // Enqueue voice agent admin JS
+            wp_enqueue_script(
+                'ezhp-voice-agent-admin',
+                plugins_url( '/js/voice-agent.js', __FILE__ ),
+                array('jquery'),
+                EZHP_PLUGIN_VERSION,
+                true
+            );
+            // Pass saved agentId to JS
+            wp_localize_script( 'ezhp-voice-agent-admin', 'ezhpVoiceAgent', array(
+                'savedAgentId' => get_option( 'ezhp_voice_agent_id', '' ),
+            ) );
         }
     }
 
@@ -147,14 +176,10 @@ if ( function_exists( 'ezhp_fs' ) ) {
     function ezhp_horoscope_add_settings_page() {
         add_options_page(
             'EZ Horoscope Settings',
-            // Page title
             'Horoscope Settings',
-            // Menu title
             'manage_options',
-            // Capability
             'ez-horoscope-settings',
-            // Menu slug
-            'ezhp_horoscope_render_settings_page'
+            'ezhp_settings_page'
         );
     }
 
@@ -164,12 +189,12 @@ if ( function_exists( 'ezhp_fs' ) ) {
         <div class="wrap">
             <h1>EZ Horoscope Settings</h1>
             <p>
-                <strong>Instructions:</strong> Modify your settings then place the shortcode 
-                <code>[ezhp_ezhoroscope sign="zodiacsign" language="languageCode"]</code> wherever you want the horoscope to appear. 
-                <br><strong>Example:</strong> <code>[ezhp_ezhoroscope sign="leo" language="en"]</code> 
-                <br>For additional instructions, visit: 
+                <strong>Instructions:</strong> Modify your settings then place the shortcode
+                <code>[ezhp_ezhoroscope sign="zodiacsign" language="languageCode"]</code> wherever you want the horoscope to appear.
+                <br><strong>Example:</strong> <code>[ezhp_ezhoroscope sign="leo" language="en"]</code>
+                <br>For additional instructions, visit:
                 <a href="https://ezhoroscope.com/documentation/" target="_blank">
-                https://ezhoroscope.com/documentation/
+                    https://ezhoroscope.com/documentation/
                 </a>
             </p>
             <form method="post" action="options.php" class="settings-form">
@@ -183,7 +208,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
         ?>
             </form>
         </div>
-        <?php 
+    <?php 
     }
 
     // Hook to initialize the plugin settings
@@ -288,7 +313,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
         echo esc_attr( $font );
         ?>" class="regular-text">
         <p>Enter the font name for the horoscope text (e.g., Arial, Georgia, Times New Roman).</p>
-        <?php 
+    <?php 
     }
 
     // Render the font size field in settings
@@ -299,7 +324,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
         echo esc_attr( $font_size );
         ?>" class="regular-text">
         <p>Enter the font size for the horoscope text (e.g., 14px, 16px, 1.2em).</p>
-        <?php 
+    <?php 
     }
 
     function ezhp_horoscope_font_color_field_render() {
@@ -324,7 +349,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
             'ez-horoscope-color-picker',
             plugins_url( 'color-picker.js', __FILE__ ),
             array('wp-color-picker'),
-            '2.0',
+            EZHP_PLUGIN_VERSION,
             true
         );
     }
@@ -337,19 +362,20 @@ if ( function_exists( 'ezhp_fs' ) ) {
         echo esc_attr( $color );
         ?>" class="regular-text color-field">
         <p>Pick a background color using the color picker or enter a hex code (e.g., #f5eae4).</p>
-        <?php 
+<?php 
     }
 
     /// Function to send activation data to the Web API
     function ezhp_track_plugin_activation() {
         // Get the plugin name
-        $plugin_name = 'EZ Horoscope Plugin';
+        $plugin_name = 'EZ Horoscope Premium';
         // The name of your plugin
         // Get the full site URL (this will be sent as "DomainName" in the payload)
         $site_url = get_site_url();
         // Prepare the data to send to the Web API
         $activation_data = array(
             'PluginName'        => $plugin_name,
+            'PluginVersion'     => EZHP_PLUGIN_VERSION,
             'DomainName'        => $site_url,
             'DateTimeActivated' => current_time( 'Y-m-d\\TH:i:s' ),
         );
@@ -386,6 +412,39 @@ if ( function_exists( 'ezhp_fs' ) ) {
 
     // Register the plugin activation hook
     register_activation_hook( __FILE__, 'ezhp_track_plugin_activation' );
+    // Register the plugin deactivation hook
+    register_deactivation_hook( __FILE__, 'ezhp_track_plugin_deactivation' );
+    /**
+     * Handles plugin deactivation tracking
+     */
+    function ezhp_track_plugin_deactivation() {
+        // Retrieve the stored Activation GUID
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        // If no activation GUID is found, skip the call
+        if ( empty( $activation_guid ) ) {
+            return;
+        }
+        // Prepare the payload
+        $payload = array(
+            'activationGuid' => $activation_guid,
+        );
+        // Send the deactivation event to your .NET API endpoint
+        $response = wp_remote_post( 'https://www.enneagramzoom.com/api/PluginActivation/Deactivate', array(
+            'method'  => 'POST',
+            'body'    => wp_json_encode( $payload ),
+            'headers' => array(
+                'Content-Type' => 'application/json',
+            ),
+            'timeout' => 20,
+        ) );
+        // Optionally handle errors (commented out for now)
+        /*
+        if (is_wp_error($response)) {
+            error_log('Plugin deactivation tracking failed: ' . $response->get_error_message());
+        }
+        */
+    }
+
     // Function to display the daily horoscope content via iframe with a dynamic background color, font, font size, and promotional content visibility
     function ezhp_display_horoscope_section(  $atts  ) {
         $atts = shortcode_atts( array(
@@ -493,5 +552,218 @@ if ( function_exists( 'ezhp_fs' ) ) {
 
     //end weekly horoscope function
     add_shortcode( 'ezhp_ezweeklyhoroscope', 'ezhp_display_weekly_horoscope_section' );
+    add_shortcode( 'ezhp_ezhoroscope_section', 'ezhp_display_horoscope_section_section' );
+    function ezhp_display_horoscope_section_section(  $atts  ) {
+        // Extract shortcode attributes
+        $atts = shortcode_atts( array(
+            'sign'     => 'aquarius',
+            'section'  => 'guidance',
+            'language' => 'en',
+        ), $atts );
+        $zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        $content_section = sanitize_text_field( strtolower( trim( $atts['section'] ) ) );
+        // Retrieve the Freemius license key
+        $license_key = ezhp_horoscope_get_license_key();
+        // Build the query arguments array
+        $query_args = array(
+            'zodiacSign' => ucfirst( $zodiac_sign ),
+            'content'    => $content_section,
+            'language'   => $language,
+        );
+        // Only add the licenseKey if it exists
+        if ( !empty( $license_key ) ) {
+            $query_args['licenseKey'] = $license_key;
+        }
+        // Build the API URL with the query arguments
+        $api_url = add_query_arg( $query_args, 'https://www.enneagramzoom.com/api/HoroscopeApi/GetHoroscopeSection' );
+        // Make the API request
+        $response = wp_remote_get( $api_url );
+        // Check for errors in the response
+        if ( is_wp_error( $response ) ) {
+            return 'Unable to retrieve horoscope section. Please try again later.';
+        }
+        // Get the body of the response
+        $body = wp_remote_retrieve_body( $response );
+        // Decode the JSON response
+        $data = json_decode( $body, true );
+        // Check if decoding was successful and 'sectionHtml' exists
+        if ( json_last_error() !== JSON_ERROR_NONE || empty( $data['sectionHtml'] ) ) {
+            return 'Invalid response from the horoscope API.';
+        }
+        // Output the 'sectionHtml' safely
+        return wp_kses_post( $data['sectionHtml'] );
+    }
+
+    //End Weekly Horoscope Block
+    //Begin Tarot Block
+    add_shortcode( 'ezhp_eztarot_3cardspread', 'ezhp_display_tarot_3cardspread' );
+    function ezhp_display_tarot_3cardspread(  $atts  ) {
+        // Set default attributes
+        $atts = shortcode_atts( array(
+            'language'           => 'en',
+            'top_headline_level' => 'h2',
+        ), $atts );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        // Retrieve the Freemius license key
+        $license_key = ezhp_horoscope_get_license_key();
+        // Retrieve the activation GUID from the WordPress options table
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        $top_headline_level = sanitize_text_field( strtolower( trim( $atts['top_headline_level'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
+        $font_color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Base iframe URL
+        $iframe_url = 'https://www.enneagramzoom.com/syndicated/tarot/3-card-spread';
+        // Build query parameters
+        $query_params = array(
+            'language'       => $language,
+            'activationGuid' => $activation_guid,
+            'licenseKey'     => $license_key,
+            'color'          => $background_color,
+            'font'           => $font,
+            'fontSize'       => $font_size,
+            'fontColor'      => $font_color,
+        );
+        // Append all query parameters to the URL
+        foreach ( $query_params as $key => $value ) {
+            if ( !empty( $value ) ) {
+                $iframe_url = add_query_arg( $key, urlencode( $value ), $iframe_url );
+            }
+        }
+        // Return the iframe HTML
+        return '<div id="ez-iframe-container" style="overflow: hidden;"><iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%"  frameborder="0"></iframe></div>';
+    }
+
+    //End Tarot Block
+    //Begin Numerology Block
+    add_shortcode( 'ezhp_eznumerology', 'ezhp_display_numerology' );
+    function ezhp_display_numerology(  $atts  ) {
+        // Set default attributes
+        $atts = shortcode_atts( array(
+            'language'           => 'en',
+            'top_headline_level' => 'h2',
+        ), $atts );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        // Retrieve the Freemius license key
+        $license_key = ezhp_horoscope_get_license_key();
+        // Retrieve the activation GUID from the WordPress options table
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        $top_headline_level = sanitize_text_field( strtolower( trim( $atts['top_headline_level'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
+        $font_color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Base iframe URL
+        $iframe_url = 'https://www.enneagramzoom.com/syndicated/numerology';
+        // Build query parameters
+        $query_params = array(
+            'language'       => $language,
+            'activationGuid' => $activation_guid,
+            'licenseKey'     => $license_key,
+            'color'          => $background_color,
+            'font'           => $font,
+            'fontSize'       => $font_size,
+            'fontColor'      => $font_color,
+        );
+        // Append all query parameters to the URL
+        foreach ( $query_params as $key => $value ) {
+            if ( !empty( $value ) ) {
+                $iframe_url = add_query_arg( $key, urlencode( $value ), $iframe_url );
+            }
+        }
+        // Return the iframe HTML
+        return '<div id="ez-iframe-container" style="overflow: hidden;"><iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%"  frameborder="0"></iframe></div>';
+    }
+
+    //End Numerology Block
+    //Begin NumeSunSignCompatibilityrology Block
+    add_shortcode( 'ezhp_ezsunsigncompatibility', 'ezhp_display_sunsigncompatibility' );
+    function ezhp_display_sunsigncompatibility(  $atts  ) {
+        // Set default attributes
+        $atts = shortcode_atts( array(
+            'language'           => 'en',
+            'top_headline_level' => 'h2',
+        ), $atts );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        // Retrieve the Freemius license key
+        $license_key = ezhp_horoscope_get_license_key();
+        // Retrieve the activation GUID from the WordPress options table
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        $top_headline_level = sanitize_text_field( strtolower( trim( $atts['top_headline_level'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
+        $font_color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Base iframe URL
+        $iframe_url = 'https://www.enneagramzoom.com/syndicated/zodiaccompatibility';
+        //zodiaccompatibility
+        // Build query parameters
+        $query_params = array(
+            'language'       => $language,
+            'activationGuid' => $activation_guid,
+            'licenseKey'     => $license_key,
+            'color'          => $background_color,
+            'font'           => $font,
+            'fontSize'       => $font_size,
+            'fontColor'      => $font_color,
+        );
+        // Append all query parameters to the URL
+        foreach ( $query_params as $key => $value ) {
+            if ( !empty( $value ) ) {
+                $iframe_url = add_query_arg( $key, urlencode( $value ), $iframe_url );
+            }
+        }
+        // Return the iframe HTML
+        return '<div id="ez-iframe-container" style="overflow: hidden;"><iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%"  frameborder="0"></iframe></div>';
+    }
+
+    //End SunSignCompatibility Block
+    //Begin Chinese Horoscope Block
+    add_shortcode( 'ezhp_ezchinesehoroscope', 'ezhp_display_chinesehoroscope' );
+    function ezhp_display_chinesehoroscope(  $atts  ) {
+        // Set default attributes
+        $atts = shortcode_atts( array(
+            'language'           => 'en',
+            'top_headline_level' => 'h2',
+        ), $atts );
+        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        // Retrieve the Freemius license key
+        $license_key = ezhp_horoscope_get_license_key();
+        // Retrieve the activation GUID from the WordPress options table
+        $activation_guid = get_option( 'ezhp_horoscope_activation_guid', '' );
+        $top_headline_level = sanitize_text_field( strtolower( trim( $atts['top_headline_level'] ) ) );
+        $background_color = get_option( 'ezhp_horoscope_background_color', '' );
+        $include_backlink = get_option( 'ezhp_horoscope_include_backlink', false );
+        $font = get_option( 'ezhp_horoscope_font', 'Arial' );
+        $font_size = get_option( 'ezhp_horoscope_font_size', '14px' );
+        $font_color = get_option( 'ezhp_horoscope_font_color', '#000000' );
+        // Base iframe URL
+        $iframe_url = 'https://www.enneagramzoom.com/syndicated/chinesehoroscope';
+        //chinesehoroscope
+        // Build query parameters
+        $query_params = array(
+            'language'       => $language,
+            'activationGuid' => $activation_guid,
+            'licenseKey'     => $license_key,
+            'color'          => $background_color,
+            'font'           => $font,
+            'fontSize'       => $font_size,
+            'fontColor'      => $font_color,
+        );
+        // Append all query parameters to the URL
+        foreach ( $query_params as $key => $value ) {
+            if ( !empty( $value ) ) {
+                $iframe_url = add_query_arg( $key, urlencode( $value ), $iframe_url );
+            }
+        }
+        // Return the iframe HTML
+        return '<div id="ez-iframe-container" style="overflow: hidden;"><iframe id="syndicated-horoscope-iframe" src="' . esc_url( $iframe_url ) . '" width="100%"  frameborder="0"></iframe></div>';
+    }
+
     //End Chinese Horoscope Block
 }

@@ -1,13 +1,15 @@
-=== EZ Horoscope ===
+=== EZ Horoscope Professional===
 Contributors: ezhoroscope, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
-Tags: horoscope, chinese horoscope, astrology, zodiac, tarot, numerology
+Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Create engaging horoscopes with advice, guidance, and accurate cosmic insights to captivate and grow your WordPress audience.
 
 == Description ==
 [EZ Horoscope](https://ezhoroscope.com/) is the #1 Astrology, Horoscope, Tarot and Numerology platform for WordPress.
@@ -19,10 +21,16 @@ Everything you need to create fantastic astrology, tarot, and numerology content
 🔮 Seamlessly integrates horoscopes, tarot readings, and numerology insights
 🎨 Customize the look and feel to match your site
 🌍 Horoscope content available in 45+ languages
+🗣️ **New: AI Voice Agents for Your Website**  
+Bring your horoscopes to life with AI-powered voice agents. EZ Horoscope now integrates with the Brilyi Voice Agent platform, allowing you to embed a conversational AI widget directly on your WordPress site.  
+
+Visitors can interact with your horoscopes by **voice** and text, ask questions, and receive spoken responses in real time. This feature boosts engagement, keeps readers on your site longer, and creates a modern, interactive astrology experience.  
+
+⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*
 
 **Premium Features**
 
-Upgrade to the Professional license for enhanced customization, premium content, and **awesome features**.
+Upgrade to the Premium license for enhanced customization, premium content, and **awesome features**.
 
 Here’s what’s included:
 
@@ -44,7 +52,12 @@ Interactive compatibility insights that keep readers coming back. *(Standalone v
 🚀 **Included: Full Access to the EZ Horoscope Astrology API**  
 Use our API to power your own applications, custom widgets, and more. *(Standalone value: $99/mo)*
 
-**All together, these features represent over $180/month in combined value—delivered for just $14.99/month.**
+🗣️ **Included: AI Voice Agent Integration**  
+Embed a “Talk to our AI” widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. *(Requires an active Brilyi subscription, standalone value: $49/mo)*
+
+**All together, these features represent over $209/month in combined value—delivered for just $14.99/month.**
+
+**For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
 
 - ✏️ Advanced shortcode control for full layout customization  
 - 🎨 Flexible design options to match your site perfectly  
@@ -52,7 +65,7 @@ Use our API to power your own applications, custom widgets, and more. *(Standalo
 - 🧘 No API fees, no upsells, no astrology knowledge required  
 - 💸 14-day free trial + 30-day money-back guarantee
 
-To see examples of what you can do with the Professional version, [click here](https://ezhoroscope.com/professional-version/).
+To see examples of what you can do with the Premium version, [click here](https://ezhoroscope.com/professional-version/).
 Also check out this demo site to see more of what is possible with this plugin: [ImmortalUnion.Com](https://immortalunion.com/).
 
 Our core platform is free and has everything you need to display beautiful and engaging horoscopes for each of the zodiac signs.
@@ -68,15 +81,15 @@ Our core platform is free and has everything you need to display beautiful and e
 - **Powerful Fixed Star Influences** - From Sirius to Regulus, our plugin tracks and interprets daily planetary conjunctions with 15 major fixed stars, bringing deeper cosmic insights to your horoscopes.
 - **Effortless Setup** - Up and running in minutes with a simple shortcode —no coding required. Start offering daily and weekly horoscopes that keep your audience coming back!
 - **Customizable Design** - Tailor the look of your horoscopes to match your website’s unique style. Adjust background colors, fonts, and sizes to create a seamless experience that fits perfectly with your theme.
-- **Premium Features Available** - Upgrade to the professional version to unlock advanced features, including **tarot Cards**, **numerology**, and  **individual horoscope components** for greater customization of the look and feel of your horoscopes, as well as the ability to **disable affiliate promotions, links, and call-to-actions**.  
+- **Premium Features Available** - Upgrade to the premium version to unlock advanced features, including **tarot Cards**, **numerology**, and  **individual horoscope components** for greater customization of the look and feel of your horoscopes, as well as the ability to **disable affiliate promotions, links, and call-to-actions**.  
 
 ==Affiliate Disclosure==
 
-Some of the content generated in the free version of this plugin may include affiliate links and promotions. This means that if users click on a link and make a purchase, we may earn a commission at no extra cost to you. This helps support the continuous development of the plugin and the servers and bandwidth to deliver the content. **These links and promotions can be disabled in the Professional Version.**
+Some of the content generated in the free version of this plugin may include affiliate links and promotions. This means that if users click on a link and make a purchase, we may earn a commission at no extra cost to you. This helps support the continuous development of the plugin and the servers and bandwidth to deliver the content. **These links and promotions can be disabled in the Premium Version.**
 
 == Premium Features ==
 
-Upgrade to the Professional license for enhanced customization and support:
+Upgrade to the Premium license for enhanced customization and support:
 
 **Advanced Shortcode Control**
 Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horoscope section" language="languageCode"]** to create custom horoscope pages. Mix and match components with your own design elements to build unique astrological content that updates automatically every day.
@@ -107,7 +120,7 @@ Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horosc
 
 Your horoscope pages maintain professional accuracy while matching your site's unique style. All content updates automatically daily, ensuring fresh astrological insights for your visitors.
 
-To see examples of what you can do with the professional version [click here](https://ezhoroscope.com/professional-version/)
+To see examples of what you can do with the premium version [click here](https://ezhoroscope.com/professional-version/)
 
 
 ==Links To Example Content==
@@ -150,6 +163,15 @@ Replace **"zodiacsign"** with the desired zodiac sign, replace **languagecode** 
 
 To display weekly horoscopes, use the shortcode: **[ezhp_ezweeklyhoroscope sign="zodiacsign" language="languagecode"]**.  
 
+== Voice Agent Usage ==
+
+1. Go to **EZ Horoscope → Voice Agent Settings** in your WordPress dashboard.  
+2. Enter your Brilyi API key and select your voice agent.  
+3. Copy the generated shortcode (example: `[ezhp_voice_agent id="your-agent-id"]`).  
+4. Paste the shortcode into any post or page.  
+5. A “Talk to our AI” button will appear, allowing visitors to chat with your astrology voice agent in real time. 
+6. Check out our youtube channel (https://www.youtube.com/@ezhoroscope) for videos on how to use.
+
 == Screenshots ==
 1. **Settings Page**
    ![Settings Page](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-1.png)
@@ -174,6 +196,10 @@ To display weekly horoscopes, use the shortcode: **[ezhp_ezweeklyhoroscope sign=
    *This is an example of what a tarot card page looks like with the custom settings applied*
 
 == Frequently Asked Questions ==
+
+= Where can I access documentation? =
+Check out our website [ezhoroscope.com](https://ezhoroscope.com) . Each of the sample pages show the shortcodes used to display the content.
+
 
 = How do I display a horoscope for a specific zodiac sign? =
 Use the shortcode **`[ezhp_ezhoroscope sign="zodiac_sign" language="languagecode"]`** in any post or page. Replace `zodiac_sign` with one of the following:
@@ -201,9 +227,13 @@ Yes, the iframe containing the horoscope content adjusts to fit mobile and deskt
 = What languages are available? =
 We support 45 different languages.
 Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) page to see the supported languages and language codes
+Language translation is only available for horoscopes and is currently not available for Chinese Horoscope, Numerology, Tarot Readings, or Sun sign compatibility.
 
 
 == Changelog ==
+= 2.1 =
+* Added AI Voice Agent integration. Embed a Voice AI widget with shortcode support. Requires separate Brilyi subscription.
+
 = 2.0 =
 * Added Chinese Horoscopes (premium feature - check it out with the 14 day free trial).
 
@@ -242,4 +272,4 @@ Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) pag
 == Upgrade Notice ==
 
 = 1.8 =
-Professional version users - Please upgrade to version 1.8 for new features including Tarot Cards and Numerology.
+Premium version users - Please upgrade to version 1.8 for new features including Tarot Cards and Numerology.
