@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.1
+Version: 2.1.1
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -45,15 +45,16 @@ if ( function_exists( 'ezhp_fs' ) ) {
 } else {
     function ezhp_horoscope_get_license_key() {
         if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->is_premium() ) {
-            // Access the license object directly
-            $license = ezhp_fs()->_get_license();
+            $fs = ezhp_fs();
+            $license = null;
+            // ✅ Only call _get_license() if it exists (Pro SDK)
+            if ( method_exists( $fs, '_get_license' ) ) {
+                $license = $fs->_get_license();
+            }
             if ( $license && isset( $license->id ) ) {
-                // Extract the license ID
                 $license_id = $license->id;
-                // ✅ Safely check optional properties to prevent "Undefined property" warnings
                 $license_status = ( property_exists( $license, 'status' ) ? $license->status : null );
                 $license_expiration = ( property_exists( $license, 'expiration' ) ? $license->expiration : null );
-                // Return the license ID (used elsewhere)
                 return $license_id;
             }
         }

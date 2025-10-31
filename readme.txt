@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.1
+Stable tag: 2.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,7 +170,7 @@ To display weekly horoscopes, use the shortcode: **[ezhp_ezweeklyhoroscope sign=
 3. Copy the generated shortcode (example: `[ezhp_voice_agent id="your-agent-id"]`).  
 4. Paste the shortcode into any post or page.  
 5. A “Talk to our AI” button will appear, allowing visitors to chat with your astrology voice agent in real time. 
-6. Check out our youtube channel (https://www.youtube.com/@ezhoroscope) for videos on how to use.
+6. Check out our [youtube channel](https://www.youtube.com/@ezhoroscope) for videos on how to use.
 
 == Screenshots ==
 1. **Settings Page**
@@ -227,7 +227,7 @@ Yes, the iframe containing the horoscope content adjusts to fit mobile and deskt
 = What languages are available? =
 We support 45 different languages.
 Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) page to see the supported languages and language codes
-Language translation is only available for horoscopes and is currently not available for Chinese Horoscope, Numerology, Tarot Readings, or Sun sign compatibility.
+Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
