@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -231,6 +231,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.1.2 =
+* Fixed the issue where the Demo Voice Agent did not load.
+
 = 2.1 =
 * Added AI Voice Agent integration. Embed a Voice AI widget with shortcode support. Requires separate Brilyi subscription.
 

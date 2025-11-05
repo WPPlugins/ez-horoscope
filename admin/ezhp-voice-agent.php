@@ -487,6 +487,23 @@ function ezhp_enqueue_voice_agent_scripts()
 }
 
 //add_action('wp_enqueue_scripts', 'ezhp_enqueue_voice_agent_scripts');
+add_action('wp_enqueue_scripts', function() {
+    $agent_ids = ezhp_get_agent_widget_ids();
+    $demo_agent_id = '03A262CA-8DAA-4620-A9B2-90A133EDA393';
+
+    // Only enqueue the demo agent if:
+    // 1. The demo agent is registered, AND
+    // 2. No other (non-demo) agents are registered
+    if (in_array($demo_agent_id, $agent_ids, true)) {
+        $non_demo_agents = array_filter($agent_ids, function($id) use ($demo_agent_id) {
+            return $id !== $demo_agent_id;
+        });
+
+        if (empty($non_demo_agents)) {
+            ezhp_enqueue_voice_agent_scripts();
+        }
+    }
+});
 
 // -------------------------
 // Shortcode: Voice Agent Widget
