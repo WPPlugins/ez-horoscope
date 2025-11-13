@@ -1,0 +1,97 @@
+/* -------------------- WEEKLY HOROSCOPE BLOCK -------------------- */
+
+.ez-horoscope-block {
+  padding: 1rem;
+  border-radius: var(--wp--preset--radius--small, 8px);
+  background-color: var(--wp--preset--color--background);
+  color: var(--wp--preset--color--foreground);
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+
+/* Weekly horoscope section container */
+.eztype-flexbox-item {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Overlay element (for background mode) */
+.ez-weekly-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Overlay color variants — match daily behavior but scoped to weekly */
+.ez-weekly-overlay.light {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.ez-weekly-overlay.dark {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Ensure text content sits above the overlay */
+.eztype-flexbox-content {
+  position: relative;
+  z-index: 20;
+}
+
+/* Inline image mode */
+.ez-weekly-inline-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.ez-weekly-overlay.light {
+  background-color: rgba(255, 255, 255, var(--ezhp-overlay-opacity, 0.7)) !important;
+}
+
+.ez-weekly-overlay.dark {
+  background-color: rgba(0, 0, 0, var(--ezhp-overlay-opacity, 0.4)) !important;
+}
+
+/* === Weekly Horoscope Editor Overlay Preview === */
+
+/* Default editor preview (fallback when no data-opacity match found) */
+.editor-styles-wrapper .ez-weekly-overlay.light {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.editor-styles-wrapper .ez-weekly-overlay.dark {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Fine-grained opacity mapping for live preview */
+
+/* White/light overlay variants */
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="10"] { background-color: rgba(255, 255, 255, 0.10); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="20"] { background-color: rgba(255, 255, 255, 0.20); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="30"] { background-color: rgba(255, 255, 255, 0.30); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="40"] { background-color: rgba(255, 255, 255, 0.40); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="50"] { background-color: rgba(255, 255, 255, 0.50); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="60"] { background-color: rgba(255, 255, 255, 0.60); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="70"] { background-color: rgba(255, 255, 255, 0.70); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="80"] { background-color: rgba(255, 255, 255, 0.80); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="90"] { background-color: rgba(255, 255, 255, 0.90); }
+.editor-styles-wrapper .ez-weekly-overlay.light[data-opacity="100"] { background-color: rgba(255, 255, 255, 1.00); }
+
+/* Black/dark overlay variants */
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="10"] { background-color: rgba(0, 0, 0, 0.10); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="20"] { background-color: rgba(0, 0, 0, 0.20); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="30"] { background-color: rgba(0, 0, 0, 0.30); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="40"] { background-color: rgba(0, 0, 0, 0.40); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="50"] { background-color: rgba(0, 0, 0, 0.50); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="60"] { background-color: rgba(0, 0, 0, 0.60); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="70"] { background-color: rgba(0, 0, 0, 0.70); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="80"] { background-color: rgba(0, 0, 0, 0.80); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="90"] { background-color: rgba(0, 0, 0, 0.90); }
+.editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="100"] { background-color: rgba(0, 0, 0, 1.00); }
+

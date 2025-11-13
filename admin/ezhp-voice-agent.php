@@ -486,7 +486,7 @@ function ezhp_enqueue_voice_agent_scripts()
     }, 10, 2);
 }
 
-//add_action('wp_enqueue_scripts', 'ezhp_enqueue_voice_agent_scripts');
+
 add_action('wp_enqueue_scripts', function() {
     $agent_ids = ezhp_get_agent_widget_ids();
     $demo_agent_id = '03A262CA-8DAA-4620-A9B2-90A133EDA393';

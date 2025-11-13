@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.1.2
+Version: 2.2
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -29,14 +29,22 @@ Text Domain: ez-horoscope
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+add_action( 'plugins_loaded', function () {
+    $locale = determine_locale();
+    $mofile = plugin_dir_path( __FILE__ ) . 'languages/ez-horoscope-' . $locale . '.mo';
+    if ( file_exists( $mofile ) ) {
+        load_textdomain( 'ez-horoscope', $mofile );
+    }
+} );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.1.2' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2' );
 }
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
 // Include Voice Agent functionality
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-voice-agent.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/api-chinese-horoscope.php';
 if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
     require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 }
@@ -768,3 +776,170 @@ if ( function_exists( 'ezhp_fs' ) ) {
 
     //End Chinese Horoscope Block
 }
+//Block code
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/daily-horoscope';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        // ✅ Register shared stylesheet for both frontend & editor preview iframe
+        wp_register_style(
+            'ezhoroscope-daily-horoscope-style',
+            plugins_url( 'build/blocks/daily-horoscope/style-index.css', __FILE__ ),
+            [],
+            filemtime( $block_path . '/style-index.css' )
+        );
+        register_block_type( $block_path, [
+            'style'         => 'ezhoroscope-daily-horoscope-style',
+            'editor_style'  => 'ezhoroscope-daily-horoscope-style',
+            'editor_script' => 'ezhoroscope-daily-horoscope-editor',
+        ] );
+        //error_log('✅ Registered ezhoroscope/daily-horoscope block with editor script');
+    } else {
+        //error_log('❌ Missing block.json in ' . $block_path);
+    }
+} );
+add_action( 'enqueue_block_editor_assets', function () {
+    $handle = 'ezhoroscope-daily-horoscope-editor';
+    $path = plugin_dir_path( __FILE__ ) . 'build/blocks/daily-horoscope/index.js';
+    $url = plugins_url( 'build/blocks/daily-horoscope/index.js', __FILE__ );
+    if ( file_exists( $path ) ) {
+        wp_enqueue_script(
+            $handle,
+            $url,
+            [
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n'
+            ],
+            filemtime( $path ),
+            true
+        );
+        //error_log('✅ Enqueued Daily Horoscope block editor script');
+    } else {
+        //error_log('❌ Missing Daily Horoscope block editor script');
+    }
+} );
+add_action( 'init', function () {
+    //error_log('✅ ezhoroscope block registration running'); // debug marker
+    $block_path = __DIR__ . '/build/blocks/weekly-horoscope';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        // ✅ Register shared stylesheet for both frontend & editor preview iframe
+        wp_register_style(
+            'ezhoroscope-weekly-horoscope-style',
+            plugins_url( 'build/blocks/weekly-horoscope/style-index.css', __FILE__ ),
+            [],
+            filemtime( $block_path . '/style-index.css' )
+        );
+        register_block_type( $block_path, [
+            'style'           => 'ezhoroscope-weekly-horoscope-style',
+            'editor_style'    => 'ezhoroscope-weekly-horoscope-style',
+            'editor_script'   => 'ezhoroscope-weekly-horoscope-editor',
+            'render_callback' => function ( $attributes, $content ) {
+                ob_start();
+                include __DIR__ . '/build/blocks/weekly-horoscope/render.php';
+                return ob_get_clean();
+            },
+        ] );
+        //error_log('✅ Registered ezhoroscope/daily-horoscope block with editor script');
+    } else {
+        //error_log('❌ Missing block.json in ' . $block_path);
+    }
+} );
+add_action( 'enqueue_block_editor_assets', function () {
+    $handle = 'ezhoroscope-weekly-horoscope-editor';
+    $path = plugin_dir_path( __FILE__ ) . 'build/blocks/weekly-horoscope/index.js';
+    $url = plugins_url( 'build/blocks/weekly-horoscope/index.js', __FILE__ );
+    if ( file_exists( $path ) ) {
+        wp_enqueue_script(
+            $handle,
+            $url,
+            [
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n'
+            ],
+            filemtime( $path ),
+            true
+        );
+        //error_log('✅ Enqueued Daily Horoscope block editor script');
+    } else {
+        //error_log('❌ Missing Daily Horoscope block editor script');
+    }
+} );
+// Chinese Horoscope Block
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/chinese-horoscope';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        register_block_type( $block_path );
+    }
+} );
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'ezhp-chinese-horoscope-frontend',
+        plugin_dir_url( __FILE__ ) . 'build/blocks/chinese-horoscope/frontend.js',
+        ['wp-element'],
+        filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/chinese-horoscope/frontend.js' ),
+        true
+    );
+} );
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        wp_enqueue_script(
+            'ezhp-chinese-horoscope-frontend',
+            plugin_dir_url( __FILE__ ) . 'build/blocks/chinese-horoscope/frontend.js',
+            ['wp-element'],
+            filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/chinese-horoscope/frontend.js' ),
+            true
+        );
+    }
+} );
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/daily-horoscope';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        register_block_type( $block_path, [
+            'editor_script'   => 'ezhoroscope-daily-horoscope-editor',
+            'render_callback' => function ( $attributes, $content ) {
+                ob_start();
+                include __DIR__ . '/build/blocks/daily-horoscope/render.php';
+                return ob_get_clean();
+            },
+        ] );
+    }
+} );
+add_action( 'enqueue_block_editor_assets', function () {
+    $handle = 'ezhoroscope-daily-horoscope-sections-editor';
+    $path = plugin_dir_path( __FILE__ ) . 'build/blocks/daily-horoscope-sections/index.js';
+    $url = plugins_url( 'build/blocks/daily-horoscope-sections/index.js', __FILE__ );
+    if ( file_exists( $path ) ) {
+        wp_enqueue_script(
+            $handle,
+            $url,
+            [
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n'
+            ],
+            filemtime( $path ),
+            true
+        );
+    }
+} );
+// Register the "Daily Horoscope Sections" block
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/daily-horoscope-sections';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        register_block_type( $block_path, [
+            'editor_script'   => 'ezhoroscope-daily-horoscope-sections-editor',
+            'render_callback' => function ( $attributes, $content ) {
+                ob_start();
+                include __DIR__ . '/build/blocks/daily-horoscope-sections/render.php';
+                return ob_get_clean();
+            },
+        ] );
+    }
+} );
