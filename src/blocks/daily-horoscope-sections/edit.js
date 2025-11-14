@@ -23,11 +23,7 @@ export default function Edit({ attributes, setAttributes }) {
         language = 'en',
         heroImageUrl = '',
         heroImageAlt = '',
-        heroImageDisplayMode = 'inline',
-        heroImageAlignment = 'center',
         heroImageTextWrap = 'none',
-        heroImageOverlayOpacity = 50,
-        heroImageOverlayColor = 'black',
         heroImageMaxWidth = '40%',
     } = attributes;
 
@@ -70,6 +66,7 @@ export default function Edit({ attributes, setAttributes }) {
     return (
         <>
             <InspectorControls>
+
                 <PanelBody title="Horoscope Section Settings" initialOpen={true}>
                     <SelectControl
                         label="Zodiac Sign"
@@ -145,56 +142,14 @@ export default function Edit({ attributes, setAttributes }) {
                     />
 
                     <SelectControl
-                        label="Display Mode"
-                        value={heroImageDisplayMode}
+                        label="Text Wrapping"
+                        value={heroImageTextWrap}
                         options={[
-                            { label: 'Background', value: 'background' },
-                            { label: 'Inline', value: 'inline' },
+                            { label: 'None', value: 'none' },
+                            { label: 'Wrap Left', value: 'left' },
+                            { label: 'Wrap Right', value: 'right' },
                         ]}
-                        onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
-                    />
-
-                    <SelectControl
-                        label="Alignment"
-                        value={heroImageAlignment}
-                        options={[
-                            { label: 'Center', value: 'center' },
-                            { label: 'Left', value: 'left' },
-                            { label: 'Right', value: 'right' },
-                        ]}
-                        onChange={(value) => setAttributes({ heroImageAlignment: value })}
-                    />
-
-                    {heroImageDisplayMode === 'inline' && (
-                        <SelectControl
-                            label="Text Wrapping"
-                            value={heroImageTextWrap}
-                            options={[
-                                { label: 'None', value: 'none' },
-                                { label: 'Wrap Left', value: 'left' },
-                                { label: 'Wrap Right', value: 'right' },
-                            ]}
-                            onChange={(value) => setAttributes({ heroImageTextWrap: value })}
-                        />
-                    )}
-
-                    <RangeControl
-                        label="Overlay Opacity (%)"
-                        value={heroImageOverlayOpacity}
-                        onChange={(value) => setAttributes({ heroImageOverlayOpacity: value })}
-                        min={0}
-                        max={100}
-                        step={5}
-                    />
-
-                    <SelectControl
-                        label="Overlay Color"
-                        value={heroImageOverlayColor}
-                        options={[
-                            { label: 'Black (dark)', value: 'black' },
-                            { label: 'White (light)', value: 'white' },
-                        ]}
-                        onChange={(value) => setAttributes({ heroImageOverlayColor: value })}
+                        onChange={(value) => setAttributes({ heroImageTextWrap: value })}
                     />
 
                     <RangeControl
@@ -212,18 +167,6 @@ export default function Edit({ attributes, setAttributes }) {
                 <ServerSideRender
                     block="ezhoroscope/daily-horoscope-sections"
                     attributes={attributes}
-                    key={[
-                        attributes.sign,
-                        attributes.section,
-                        attributes.language,
-                        attributes.heroImageUrl,
-                        attributes.heroImageDisplayMode,
-                        attributes.heroImageAlignment,
-                        attributes.heroImageTextWrap,
-                        attributes.heroImageOverlayOpacity,
-                        attributes.heroImageOverlayColor,
-                        attributes.heroImageMaxWidth
-                    ].join('-')}
                 />
             </div>
         </>
