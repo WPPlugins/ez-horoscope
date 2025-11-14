@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.2
+Stable tag: 2.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -235,7 +235,7 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
-= 2.3 =
+= 2.2 =
 * Added new blocks for Daily Horoscope, Weekly Horoscope, Chinese Horoscope, and individual Horoscope Sections, including full editor previews, hero image controls, and expanded customization options.
 
 = 2.1.2 =

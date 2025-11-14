@@ -7,7 +7,7 @@ echo "<!-- CHINESE HERO ACTIVE -->";
    SANITIZE INPUTS
 --------------------------------------------------------- */
 $ezhp_language  = sanitize_text_field($attributes['language'] ?? 'en');
-$ezhp_hero_mode = sanitize_text_field($attributes['heroImageDisplayMode'] ?? 'background');
+$ezhp_hero_mode = sanitize_text_field($attributes['heroImageDisplayMode'] ?? 'inline');
 $ezhp_hero_url  = esc_url($attributes['heroImageUrl'] ?? '');
 $ezhp_hero_alt  = esc_attr($attributes['heroImageAlt'] ?? '');
 $ezhp_align     = sanitize_text_field($attributes['heroImageAlignment'] ?? 'center');

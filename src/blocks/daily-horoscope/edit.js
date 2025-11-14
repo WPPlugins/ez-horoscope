@@ -9,7 +9,7 @@ import {
     Button
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
-
+import { useEffect } from '@wordpress/element';
 export default function Edit({ attributes, setAttributes }) {
     const {
         sign = 'aries',
@@ -44,6 +44,46 @@ export default function Edit({ attributes, setAttributes }) {
         className: 'ez-horoscope-block',
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
     });
+
+    useEffect(() => {
+    if (heroImageDisplayMode !== "background" || !heroImageUrl) return;
+
+    const interval = setInterval(() => {
+        const hero = document.querySelector(".ez-hero");
+        const placeholder = document.querySelector(".ez-editor-bg-preview");
+        if (!hero || !placeholder) return;
+
+        // If already injected, skip
+        if (hero.querySelector(".ez-editor-overlay")) return;
+
+        const overlay = document.createElement("div");
+        overlay.className = "ez-editor-overlay";
+        overlay.style.position = "absolute";
+        overlay.style.inset = "0";
+        overlay.style.backgroundImage = `url(${heroImageUrl})`;
+        overlay.style.backgroundSize = "cover";
+        overlay.style.backgroundPosition = placeholder.dataset.overlayAlign;
+        overlay.style.opacity = (placeholder.dataset.overlayOpacity ?? 50) / 100;
+        overlay.style.pointerEvents = "none";
+        overlay.style.zIndex = 1;
+        overlay.style.mixBlendMode = "normal";
+
+        hero.style.position = "relative";
+        hero.prepend(overlay);
+
+    }, 200);
+
+    return () => clearInterval(interval);
+
+}, [
+    heroImageUrl,
+    heroImageDisplayMode,
+    heroImageAlignment,
+    heroImageOverlayOpacity,
+    heroImageOverlayColor,
+]);
+
+
 
     return (
         <>
@@ -187,23 +227,41 @@ export default function Edit({ attributes, setAttributes }) {
                 </PanelBody>
             </InspectorControls>
 
-            <div {...blockProps}>
-    <ServerSideRender
-    block="ezhoroscope/daily-horoscope"
-    attributes={attributes}
-    key={[
-        attributes.sign,
-        attributes.language,
-        attributes.heroImageUrl,
-        attributes.heroImageDisplayMode,
-        attributes.heroImageAlignment,
-        attributes.heroImageTextWrap,
-        attributes.heroImageOverlayOpacity,
-        attributes.heroImageOverlayColor,
-        attributes.heroImageMaxWidth
-    ].join('-')}
-/>
-</div>
+            <div
+                {...blockProps}
+                style={{ position: "relative" }}
+            >
+
+                {heroImageDisplayMode === "background" && heroImageUrl && (
+    <div className="ez-editor-bg-preview"
+        data-overlay-opacity={heroImageOverlayOpacity}
+        data-overlay-color={heroImageOverlayColor}
+        data-overlay-align={heroImageAlignment}
+        style={{ display: "none" }}
+    ></div>
+)}
+
+
+                <div style={{ position: "relative", zIndex: 2 }}>
+                    <ServerSideRender
+                        block="ezhoroscope/daily-horoscope"
+                        attributes={attributes}
+                        key={[
+                            attributes.sign,
+                            attributes.language,
+                            attributes.heroImageUrl,
+                            attributes.heroImageDisplayMode,
+                            attributes.heroImageAlignment,
+                            attributes.heroImageTextWrap,
+                            attributes.heroImageOverlayOpacity,
+                            attributes.heroImageOverlayColor,
+                            attributes.heroImageMaxWidth
+                        ].join('-')}
+                    />
+                </div>
+
+            </div>
+
         </>
     );
 }

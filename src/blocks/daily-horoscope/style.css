@@ -115,5 +115,6 @@
   display: block;
   clear: both;
 }
-
-
+.ez-editor-bg-preview {
+    pointer-events: none;
+}

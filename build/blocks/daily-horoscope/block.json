@@ -24,7 +24,7 @@
     },
     "heroImageDisplayMode": {
       "type": "string",
-      "default": "background"
+      "default": "inline"
     },
     "heroImageAlignment": {
       "type": "string",
