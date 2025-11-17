@@ -82,18 +82,18 @@ $ezhp_hero_alt  = esc_attr($attributes['heroImageAlt'] ?? '');
 
 if (!empty($ezhp_hero_url)) {
 
-    $float_style = match ($ezhp_hero_wrap) {
+    $ezhp_float_style = match ($ezhp_hero_wrap) {
         'left'  => 'float:left;margin:0 1rem 1rem 0;',
         'right' => 'float:right;margin:0 0 1rem 1rem;',
         default => 'display:block;margin:0 auto 1rem auto;',
     };
 
-    $inline_image  = '<img src="' . esc_url($ezhp_hero_url) . '" alt="' . $ezhp_hero_alt . '" ';
-    $inline_image .= 'style="' . esc_attr($float_style) . 'max-width:' . esc_attr($attributes['heroImageMaxWidth'] ?? '40%') . ';border-radius:8px;">';
+    $ezhp_inline_image  = '<img src="' . esc_url($ezhp_hero_url) . '" alt="' . $ezhp_hero_alt . '" ';
+    $ezhp_inline_image .= 'style="' . esc_attr($ezhp_float_style) . 'max-width:' . esc_attr($attributes['heroImageMaxWidth'] ?? '40%') . ';border-radius:8px;">';
 
     $ezhp_html = preg_replace(
         '/(<div\s+class="ez-hero-text">)/i',
-        '$1' . $inline_image,
+        '$1' . $ezhp_inline_image,
         $ezhp_html,
         1
     );
