@@ -1,0 +1,112 @@
+/* ===========================================
+   THEME-INHERITING BASE WRAPPER
+=========================================== */
+.numerology-block {
+    background: inherit !important;
+    color: inherit !important;
+    font-family: inherit !important;
+}
+
+/* ===========================================
+   FORM
+=========================================== */
+.numerology-block .ezhp-form {
+    margin: 1.25rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    background: inherit !important;
+    color: inherit !important;
+}
+
+/* Text & Date Inputs */
+.numerology-block .ezhp-form input[type="text"],
+.numerology-block .ezhp-form input[type="date"] {
+    font: inherit !important;
+    color: inherit !important;
+    background: inherit !important;
+    border: 1px solid currentColor !important;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+}
+
+/* ===========================================
+   BUTTON — inherits theme button styling
+=========================================== */
+.numerology-block .ezhp-form button.ezhp-fetch-button,
+.numerology-block .ezhp-form .wp-element-button {
+    font: inherit !important;
+    background: inherit !important;
+    color: inherit !important;
+    border: 1px solid currentColor !important;
+    padding: var(--wp--custom--button--padding, 0.5rem 1rem);
+    border-radius: 4px !important;
+    cursor: pointer;
+}
+
+.numerology-block .ezhp-form button:hover,
+.numerology-block .ezhp-form .wp-element-button:hover {
+    opacity: 0.8;
+}
+
+/* ===========================================
+   RESULT WRAPPER
+=========================================== */
+.numerology-block .numerology-result {
+    margin-top: 1rem;
+    background: inherit !important;
+    color: inherit !important;
+}
+
+/* Typography */
+.numerology-block h2,
+.numerology-block p,
+.numerology-block div {
+    font-family: inherit !important;
+    color: inherit !important;
+    background: inherit !important;
+    line-height: 1.65;
+}
+
+/* ===========================================
+   HERO ELEMENTS
+=========================================== */
+.ez-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: inherit !important;
+    color: inherit !important;
+}
+
+.ez-hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 1rem;
+    color: inherit !important;
+}
+
+.ez-hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: inherit !important;
+}
+
+/* Inline hero image only */
+.ez-daily-inline-image img {
+    display: block;
+    height: auto;
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+/* Clear floats */
+.ez-hero-text::after {
+    content: "";
+    display: block;
+    clear: both;
+}
