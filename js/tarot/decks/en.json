@@ -1,0 +1,90 @@
+[
+  {
+    "name": "The Fool",
+    "meaning": "New beginnings, innocence, spontaneity"
+  },
+  {
+    "name": "The Magician",
+    "meaning": "Manifestation, resourcefulness, power"
+  },
+  {
+    "name": "The High Priestess",
+    "meaning": "Intuition, mystery, inner knowledge"
+  },
+  {
+    "name": "The Empress",
+    "meaning": "Fertility, nurturing, abundance"
+  },
+  {
+    "name": "The Emperor",
+    "meaning": "Authority, structure, leadership"
+  },
+  {
+    "name": "The Hierophant",
+    "meaning": "Tradition, conformity, belief systems"
+  },
+  {
+    "name": "The Lovers",
+    "meaning": "Relationships, choices, harmony"
+  },
+  {
+    "name": "The Chariot",
+    "meaning": "Control, willpower, success"
+  },
+  {
+    "name": "Strength",
+    "meaning": "Courage, patience, compassion"
+  },
+  {
+    "name": "The Hermit",
+    "meaning": "Soul-searching, introspection, guidance"
+  },
+  {
+    "name": "Wheel of Fortune",
+    "meaning": "Change, cycles, inevitable fate"
+  },
+  {
+    "name": "Justice",
+    "meaning": "Fairness, truth, cause and effect"
+  },
+  {
+    "name": "The Hanged Man",
+    "meaning": "Surrender, letting go, new perspective"
+  },
+  {
+    "name": "Death",
+    "meaning": "Endings, change, transformation"
+  },
+  {
+    "name": "Temperance",
+    "meaning": "Balance, moderation, patience"
+  },
+  {
+    "name": "The Devil",
+    "meaning": "Bondage, materialism, ignorance"
+  },
+  {
+    "name": "The Tower",
+    "meaning": "Sudden change, revelation, upheaval"
+  },
+  {
+    "name": "The Star",
+    "meaning": "Hope, inspiration, generosity"
+  },
+  {
+    "name": "The Moon",
+    "meaning": "Illusion, fear, anxiety"
+  },
+  {
+    "name": "The Sun",
+    "meaning": "Joy, success, celebration"
+  },
+  {
+    "name": "Judgement",
+    "meaning": "Rebirth, inner calling, absolution"
+  },
+  {
+    "name": "The World",
+    "meaning": "Completion, integration, accomplishment"
+  }
+]

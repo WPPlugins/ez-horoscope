@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.1.5
+Version: 2.2.1.6
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.1.5' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.1.6' );
 }
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
@@ -995,6 +995,42 @@ add_action( 'enqueue_block_assets', function () {
             plugin_dir_url( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js',
             ['wp-element'],
             filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js' ),
+            true
+        );
+    }
+} );
+wp_enqueue_script(
+    'ezhp-tarot-js',
+    plugins_url( 'js/tarot.js', __FILE__ ),
+    array(),
+    EZHP_PLUGIN_VERSION,
+    true
+);
+wp_localize_script( 'ezhp-tarot-js', 'EZHP_TAROT_DECK_BASE', plugin_dir_url( __FILE__ ) . 'js/tarot/decks/' );
+// Tarot 3-Card Spread Block
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/tarot-3card-spread';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        register_block_type( $block_path );
+    }
+} );
+wp_localize_script( 'ezhp-tarot-js', 'EZHP_TAROT_IMAGE_BASE', plugin_dir_url( __FILE__ ) . 'images/tarot/' );
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'ezhp-tarot-3card-frontend',
+        plugin_dir_url( __FILE__ ) . 'build/blocks/tarot-3card-spread/frontend.js',
+        ['wp-element'],
+        filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/tarot-3card-spread/frontend.js' ),
+        true
+    );
+} );
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        wp_enqueue_script(
+            'ezhp-tarot-3card-frontend',
+            plugin_dir_url( __FILE__ ) . 'build/blocks/tarot-3card-spread/frontend.js',
+            ['wp-element'],
+            filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/tarot-3card-spread/frontend.js' ),
             true
         );
     }
