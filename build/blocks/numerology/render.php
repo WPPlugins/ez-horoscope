@@ -16,6 +16,9 @@ $ezhp_opacity   = floatval($attributes['heroImageOverlayOpacity'] ?? 50);
 $ezhp_color_raw = sanitize_text_field($attributes['heroImageOverlayColor'] ?? 'black');
 $ezhp_max_width = sanitize_text_field($attributes['heroImageMaxWidth'] ?? '40%');
 
+/*
+    OUTPUT WRAPPER
+*/
 $ezhp_output  = '<div 
     class="wp-block ez-horoscope-block numerology-block"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
@@ -30,18 +33,48 @@ $ezhp_output  = '<div
     data-hide-heading="' . ( ! empty( $attributes['hideHeading'] ) ? '1' : '0' ) . '"
 >';
 
-$ezhp_output .= '<div class="ezhp-form">';
-$ezhp_output .= '<label>Enter your full name and birthdate:</label>';
-$ezhp_output .= '<input type="text" class="ezhp-name-input" placeholder="Full Name" value="">';
-$ezhp_output .= '<input type="date" class="ezhp-date-input" value="">';
-$ezhp_output .= '<button type="button" class="ezhp-fetch-button wp-element-button">Get Numerology Report</button>';
-$ezhp_output .= '</div>';
 
 /* ---------------------------------------------------------
-   RESULT CONTAINER (JS fills it)
+   FORM (JS TRANSLATED — NO TEXT IN PHP)
+--------------------------------------------------------- */
+
+$ezhp_output .= '<div class="ezhp-form">';
+
+$ezhp_output .= '<label class="ezhp-i18n" data-key="enter_name_birthdate"></label>';
+
+$ezhp_output .= '<input 
+    type="text" 
+    class="ezhp-name-input ezhp-i18n-placeholder" 
+    data-key="full_name"
+    placeholder=""
+    value=""
+>';
+
+$ezhp_output .= '<input 
+    type="date" 
+    class="ezhp-date-input"
+    value=""
+>';
+
+$ezhp_output .= '<button 
+    type="button" 
+    class="ezhp-fetch-button wp-element-button ezhp-i18n"
+    data-key="get_report"
+></button>';
+
+$ezhp_output .= '</div>';
+
+
+/* ---------------------------------------------------------
+   RESULT CONTAINER — Filled by JS
 --------------------------------------------------------- */
 $ezhp_output .= '<div class="numerology-result"></div>';
 $ezhp_output .= '</div>';
+
+
+/* ---------------------------------------------------------
+   OUTPUT (SAFE KSES)
+--------------------------------------------------------- */
 
 echo wp_kses(
     $ezhp_output,
@@ -64,11 +97,16 @@ echo wp_kses(
             'class' => [],
             'value' => [],
             'placeholder' => [],
+            'data-key' => [],
         ],
-        'label' => [],
+        'label' => [
+            'class' => [],
+            'data-key' => [],
+        ],
         'button' => [
             'type' => [],
-            'class' => []
+            'class' => [],
+            'data-key' => [],
         ]
     ]
 );

@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.2.1.4
+Stable tag: 2.2.1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,7 @@ Visitors can interact with your horoscopes by **voice** and text, ask questions,
 
 ⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*
 
-Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
+Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components, along with Zodac Sign Compatibility and Numerology reports directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
 
 Each block automatically fetches fresh, accurate horoscope content in 45+ languages and displays it instantly in both the editor and on the frontend. You can customize hero images, headings, layout styles, and individual content sections with intuitive controls—all while preserving your site's typography and visual identity. These blocks make professional-grade horoscope pages accessible to everyone, empowering creators to launch stunning astrology content in minutes while boosting engagement, page views, and ad revenue effortlessly.
 

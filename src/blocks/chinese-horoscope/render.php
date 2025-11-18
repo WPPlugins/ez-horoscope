@@ -21,6 +21,8 @@ $ezhp_result_html = "";
 /* ---------------------------------------------------------
    FRONTEND UI (date input + button)
 --------------------------------------------------------- */
+
+
 $ezhp_output  = '<div 
     class="wp-block ez-horoscope-block chinese-horoscope-block"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
@@ -38,6 +40,8 @@ $ezhp_output .= '<div class="ezhp-form">';
 $ezhp_output .= '<label>Enter your birthdate:</label>';
 $ezhp_output .= '<input type="date" class="ezhp-date-input" value="">';
 $ezhp_output .= '<button type="button" class="ezhp-fetch-button wp-element-button">Get Horoscope</button>';
+
+
 $ezhp_output .= '</div>';
 
 /* ---------------------------------------------------------

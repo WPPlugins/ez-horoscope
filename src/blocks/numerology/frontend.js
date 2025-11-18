@@ -1,3 +1,5 @@
+import { EZHP_NUMEROLOGY_I18N } from './i18n';
+
 window.addEventListener('load', ezhp_bindNumerologyBlocks);
 
 function ezhp_bindNumerologyBlocks() {
@@ -13,68 +15,89 @@ function ezhp_bindNumerologyBlocks() {
 
         if (!nameInput || !dateInput || !button || !resultContainer) return;
 
+        const lang = block.dataset.ezhpLang || 'en';
+        const t = EZHP_NUMEROLOGY_I18N[lang] || EZHP_NUMEROLOGY_I18N.en;
+
+        // Apply translations to UI elements
+        const label = block.querySelector('label');
+        if (label) label.textContent = t.enter_name_birthdate;
+
+        nameInput.placeholder = t.full_name;
+        button.textContent = t.get_report;
+
         button.addEventListener('click', async () => {
 
             const fullName = nameInput.value.trim();
             const birthDate = dateInput.value;
-            const lang = block.dataset.ezhpLang || 'en';
 
             if (!fullName || !birthDate) {
-                resultContainer.innerHTML = '<div>Please enter your full name and birthdate.</div>';
+                resultContainer.innerHTML = `<div>${t.enter_required}</div>`;
                 return;
             }
 
-            resultContainer.innerHTML = '<div>Loading…</div>';
+            resultContainer.innerHTML = `
+    <div class="ezhp-progress-container">
+        <div class="ezhp-progress-bar"></div>
+    </div>
+    <div>${t.loading}</div>
+`;
 
             try {
                 const url = `/wp-json/ezhp/v1/numerology?fullName=${encodeURIComponent(fullName)}&birthDate=${encodeURIComponent(birthDate)}&language=${encodeURIComponent(lang)}`;
                 console.log("Numerology API URL:", url);
+
                 const res = await fetch(url);
                 console.log("Response:", res);
+
                 const data = await res.json();
                 console.log("JSON Returned:", data);
 
                 if (!data.html) {
-                    resultContainer.innerHTML = '<div>No numerology report found.</div>';
+                    resultContainer.innerHTML = `<div>${t.no_report}</div>`;
                     return;
                 }
 
                 let html = data.html;
-                console.log("HTML received:", html);
+
+                if (!html) {
+                    console.error("HTML IS EMPTY — this is the cause!");
+                    resultContainer.innerHTML = `<div>${t.error_loading}</div>`;
+                    return;
+                }
 
                 // Parse returned HTML
-                if (!html) console.error("HTML IS EMPTY — this is the cause!");
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
-                let section =
-    doc.querySelector('section.numerology-report') ||
-    doc.querySelector('.numerology-report') ||
-    doc.querySelector('section');
 
-// API returned raw HTML without wrapper — create one
-if (!section) {
-    section = document.createElement('section');
-    section.className = 'numerology-report';
-    section.innerHTML = html;
-}
+                let section =
+                    doc.querySelector('section.numerology-report') ||
+                    doc.querySelector('.numerology-report') ||
+                    doc.querySelector('section');
+
+                if (!section) {
+                    section = document.createElement('section');
+                    section.className = 'numerology-report';
+                    section.innerHTML = html;
+                }
 
                 const bodyHtml = section.innerHTML;
 
-                // HERO TITLE — OPTION D
+                // HERO TITLE
                 const heroTitle = `
-                    <h2 class="numerology-title">
-                        Numerology Report for ${fullName} (${birthDate})
-                    </h2>
-                `;
+    <h2 class="numerology-title">
+        ${t.report_for} ${fullName} (${birthDate})
+    </h2>
+`;
+
 
                 const hideHeading = block.dataset.hideHeading === "1";
 
                 let heroPieces = [];
                 if (!hideHeading) heroPieces.push(heroTitle);
 
-                /* -----------------------------------------------
-                   BUILD HERO WRAPPER (same logic as horoscope)
-                ------------------------------------------------- */
+                /*
+                    BUILD HERO WRAPPER
+                */
                 const mode = 'inline';
                 const heroUrl = block.dataset.heroUrl || '';
                 const heroAlt = block.dataset.heroAlt || '';
@@ -89,7 +112,7 @@ if (!section) {
                     </section>
                 `;
 
-                /* INLINE MODE */
+                /* INLINE HERO MODE */
                 if (mode === 'inline' && heroUrl) {
 
                     const wrap = block.dataset.heroWrap || 'none';
@@ -112,7 +135,7 @@ if (!section) {
                     );
                 }
 
-                /* BACKGROUND MODE */
+                /* BACKGROUND HERO MODE */
                 if (mode === 'background' && heroUrl) {
 
                     const align = block.dataset.heroAlign || 'center';
@@ -135,14 +158,20 @@ if (!section) {
                     );
                 }
 
-                /* FINAL OUTPUT */
+                // FINAL OUTPUT
+                const loader = resultContainer.querySelector('.ezhp-progress-container');
+                if (loader) loader.remove();
+
                 resultContainer.innerHTML = `
                     ${heroHTML}
                     ${bodyHtml}
                 `;
 
             } catch (err) {
-                resultContainer.innerHTML = '<div>Error loading numerology report.</div>';
+                const loader = resultContainer.querySelector('.ezhp-progress-container');
+                if (loader) loader.remove();
+
+                resultContainer.innerHTML = `<div>${t.error_loading}</div>`;
             }
 
         });

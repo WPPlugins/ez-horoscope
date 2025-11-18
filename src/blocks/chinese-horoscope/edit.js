@@ -15,6 +15,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
+import { ezhp_t } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -353,7 +354,7 @@ export default function Edit({ attributes, setAttributes }) {
             <div {...blockProps}>
 
                 <div className="chinese-horoscope-editor-ui" style={{ marginBottom: '15px' }}>
-                    <label style={{ fontWeight: '600' }}>Enter your birthdate:</label>
+                    <label style={{ fontWeight: '600' }}>{ezhp_t(language, 'enterBirthdate')}</label>
 
                     <input
                         type="date"
@@ -373,7 +374,7 @@ export default function Edit({ attributes, setAttributes }) {
                         onClick={fetchHoroscope}
                         disabled={!editorBirthDate}
                     >
-                        Get Horoscope
+                        {ezhp_t(language, 'getHoroscope')}
                     </Button>
                 </div>
 

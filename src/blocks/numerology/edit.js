@@ -15,6 +15,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { useState, useEffect } from '@wordpress/element';
+import { EZHP_NUMEROLOGY_I18N } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -27,6 +28,9 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageOverlayColor = 'black',
     } = attributes;
 
+    // Translation object
+    const t = EZHP_NUMEROLOGY_I18N[language] || EZHP_NUMEROLOGY_I18N.en;
+
     // EDITOR-ONLY STATES
     const [loading, setLoading] = useState(false);
     const [previewHtml, setPreviewHtml] = useState('');
@@ -37,7 +41,12 @@ export default function Edit({ attributes, setAttributes }) {
     // Build hero when raw HTML or hero attributes change
     useEffect(() => {
         if (!rawHtml) return;
-        const finalHtml = buildHero(rawHtml, attributes, editorFullName, editorBirthDate);
+        const finalHtml = buildHero(
+            rawHtml,
+            attributes,
+            editorFullName,
+            editorBirthDate
+        );
         setPreviewHtml(finalHtml);
     }, [
         rawHtml,
@@ -53,12 +62,10 @@ export default function Edit({ attributes, setAttributes }) {
         attributes.heroImageMaxWidth
     ]);
 
-
     const blockProps = useBlockProps({
         className: 'ez-horoscope-block',
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
     });
-
 
     // Build Hero Section
     function buildHero(raw, attributes, fullName, birthDate) {
@@ -67,31 +74,31 @@ export default function Edit({ attributes, setAttributes }) {
         // Parse HTML
         const parser = new DOMParser();
         const doc = parser.parseFromString(raw, 'text/html');
-     let section =
-    doc.querySelector('section.numerology-report') ||
-    doc.querySelector('.numerology-report') ||
-    doc.querySelector('section');
 
-// If API returns no wrapper, create one and insert ALL HTML
-if (!section) {
-    section = document.createElement('section');
-    section.className = 'numerology-report';
-    section.innerHTML = raw;
-}
+        let section =
+            doc.querySelector('section.numerology-report') ||
+            doc.querySelector('.numerology-report') ||
+            doc.querySelector('section');
+
+        if (!section) {
+            section = document.createElement('section');
+            section.className = 'numerology-report';
+            section.innerHTML = raw;
+        }
 
         const bodyHtml = section.innerHTML;
 
-        // Hero title (Option D)
+        // Hero title
         const heroTitle = `
             <h2 class="numerology-title">
-                Numerology Report for ${fullName} (${birthDate})
-            </h2>
+    ${t.report_for} ${fullName} (${birthDate})
+</h2>
         `;
 
         const heroPieces = [];
         if (!attributes.hideHeading) heroPieces.push(heroTitle);
 
-        // Base hero HTML wrapper
+        // Base hero wrapper
         let heroHTML = `
             <section class="ez-hero">
                 <div class="ez-hero-content">
@@ -102,7 +109,7 @@ if (!section) {
             </section>
         `;
 
-        const mode = 'inline';
+        const mode = attributes.heroImageDisplayMode;
         const heroUrl = attributes.heroImageUrl;
         const heroAlt = attributes.heroImageAlt;
 
@@ -113,8 +120,8 @@ if (!section) {
 
             const floatCSS =
                 wrap === 'left' ? 'float:left;margin:0 1rem 1rem 0;' :
-                wrap === 'right' ? 'float:right;margin:0 0 1rem 1rem;' :
-                'display:block;margin:0 auto 1rem auto;';
+                    wrap === 'right' ? 'float:right;margin:0 0 1rem 1rem;' :
+                        'display:block;margin:0 auto 1rem auto;';
 
             const inlineImg = `
                 <div class="ez-daily-inline-image" style="max-width:${maxWidth};position:relative;">
@@ -130,6 +137,7 @@ if (!section) {
 
         // BACKGROUND MODE
         if (mode === 'background' && heroUrl) {
+
             const align = attributes.heroImageAlignment || 'center';
 
             heroHTML = heroHTML.replace(
@@ -138,9 +146,7 @@ if (!section) {
             );
 
             const opacity = parseFloat(attributes.heroImageOverlayOpacity || 50) / 100;
-            const color = attributes.heroImageOverlayColor === 'white'
-                ? '255,255,255'
-                : '0,0,0';
+            const color = (attributes.heroImageOverlayColor === 'white') ? '255,255,255' : '0,0,0';
 
             const overlay = `
                 <div class="ez-hero-overlay" style="position:absolute;inset:0;background-color:rgba(${color},${opacity});pointer-events:none;border-radius:0;"></div>
@@ -152,7 +158,6 @@ if (!section) {
             );
         }
 
-        // FINAL RETURN
         return `
             <section class="numerology-report">
                 ${heroHTML}
@@ -161,8 +166,7 @@ if (!section) {
         `;
     }
 
-
-    // Fetch numerology preview (Editor preview only)
+    // Fetch numerology preview (Editor only)
     async function fetchNumerology() {
         if (!editorFullName || !editorBirthDate) return;
 
@@ -178,12 +182,17 @@ if (!section) {
             setRawHtml(html);
 
         } catch (e) {
+            const loader = document.querySelector('.ezhp-progress-container');
+            if (loader) loader.remove();
+
             setRawHtml('<div>Error loading numerology report.</div>');
         }
 
+        const loader = document.querySelector('.ezhp-progress-container');
+        if (loader) loader.remove();
+
         setLoading(false);
     }
-
 
     return (
         <>
@@ -192,13 +201,13 @@ if (!section) {
                 <PanelBody title="Numerology Settings" initialOpen={true}>
 
                     <TextControl
-                        label="Full Name"
+                        label={t.full_name}
                         value={editorFullName}
                         onChange={(value) => setEditorFullName(value)}
                     />
 
                     <label style={{ marginBottom: '6px', display: 'block', fontWeight: 600 }}>
-                        Birthdate
+                        {t.birthdate}
                     </label>
 
                     <input
@@ -271,7 +280,7 @@ if (!section) {
                         label="Display Mode"
                         value={attributes.heroImageDisplayMode}
                         options={[
-                           { label: 'Inline', value: 'inline' },
+                            { label: 'Inline', value: 'inline' },
                         ]}
                         onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
                     />
@@ -328,7 +337,7 @@ if (!section) {
 
                     <RangeControl
                         label="Max Inline Image Width (%)"
-                        value={parseInt(attributes.heroImageMaxWidth.replace('%', ''))}
+                        value={parseInt((attributes.heroImageMaxWidth || '40%').replace('%', ''))}
                         onChange={(value) =>
                             setAttributes({ heroImageMaxWidth: value + '%' })
                         }
@@ -346,11 +355,13 @@ if (!section) {
 
                 <div className="numerology-editor-ui" style={{ marginBottom: '15px' }}>
 
-                    <label style={{ fontWeight: '600' }}>Enter your full name and birthdate:</label>
+                    <label style={{ fontWeight: '600' }}>
+                        {t.enter_name_birthdate}
+                    </label>
 
                     <input
                         type="text"
-                        placeholder="Full Name"
+                        placeholder={t.full_name}
                         value={editorFullName}
                         onChange={(e) => setEditorFullName(e.target.value)}
                         style={{
@@ -380,13 +391,20 @@ if (!section) {
                         onClick={fetchNumerology}
                         disabled={!editorFullName || !editorBirthDate}
                     >
-                        Get Numerology Report
+                        {t.get_report}
                     </Button>
                 </div>
 
                 {/* Live Preview */}
                 <div className="numerology-result-editor" style={{ padding: '10px' }}>
-                    {loading && <Spinner />}
+                    {loading && (
+                        <div>
+                            <div className="ezhp-progress-container">
+                                <div className="ezhp-progress-bar"></div>
+                            </div>
+                            <p>{t.loading}</p>
+                        </div>
+                    )}
                     {!loading && previewHtml && (
                         <div dangerouslySetInnerHTML={{ __html: previewHtml }}></div>
                     )}

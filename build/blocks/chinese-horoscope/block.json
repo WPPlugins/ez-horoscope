@@ -5,6 +5,9 @@
   "category": "widgets",
   "icon": "layout",
   "description": "Display a Chinese horoscope based on a birthdate.",
+  "supports": {
+    "html": false
+  },
   "attributes": {
     "language": {
       "type": "string",
