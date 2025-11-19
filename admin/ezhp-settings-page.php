@@ -21,11 +21,14 @@ function ezhp_settings_page()
         <!-- TAB 1: Horoscope Settings -->
         <div id="ezhp-tab-horoscope" class="ezhp-tab-content" style="display:block;">
             <p>
-                <strong>Instructions:</strong> Modify your settings then place the shortcode
-                <code>[ezhp_ezhoroscope sign="zodiacsign" language="languageCode"]</code> wherever you want the horoscope to appear.
-                <br><strong>Example:</strong> <code>[ezhp_ezhoroscope sign="leo" language="en"]</code>
-                <br>For additional instructions, visit:
+                <strong><span style="background-color: #fff59d; padding: 2px 4px;">
+                        These settings are for the legacy shortcodes. Use the EZ Horoscope Blocks for up-to-date features and functionality.
+                    </span></strong>
+
+                <br>For documentation, visit:
                 <a href="https://ezhoroscope.com/documentation/" target="_blank" rel="noopener">https://ezhoroscope.com/documentation/</a>
+                <br>For video tutorials, visit our youtube channel:
+                <a href="https://www.youtube.com/@ezhoroscope" target="_blank" rel="noopener">https://www.youtube.com/@ezhoroscope</a>
             </p>
 
             <form method="post" action="options.php">
@@ -43,7 +46,7 @@ function ezhp_settings_page()
 
         <!-- TAB 2: Voice Agent Settings -->
         <div id="ezhp-tab-voice" class="ezhp-tab-content" style="display:none;">
-             <h2><?php esc_html_e('AI Voice Agents', 'ez-horoscope'); ?></h2>
+            <h2><?php esc_html_e('AI Voice Agents', 'ez-horoscope'); ?></h2>
 
             <p style="max-width:800px;">
                 <?php esc_html_e('Brilyi Voice Agents allow you to embed an interactive AI assistant directly on your horoscope pages. These agents can speak with visitors, answer questions, share horoscope insights, and engage users in real time — all powered by the Brilyi AI platform.  To try it out without a Brilyi account, generate a shortcode for the Astrology Demonstration Agent below and paste that shortcode in one of your pages.', 'ez-horoscope'); ?>
@@ -113,7 +116,7 @@ function ezhp_settings_page()
                             <p class="description"><?php esc_html_e('Choose the Voice Agent to use from your Brilyi account.', 'ez-horoscope'); ?></p>
                         </td>
                     </tr>
-                    
+
                     <tr>
                         <th scope="row"><?php esc_html_e('Shortcode', 'ez-horoscope'); ?></th>
                         <td>

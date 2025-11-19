@@ -169,3 +169,40 @@
         /* pull upward */
     }
 }
+
+/* ⭐ TRUE VISIBLE TAROT CLICK FEEDBACK ⭐ */
+
+.card {
+    --tarot-base-transform: none; /* default fallback */
+}
+
+/* We dynamically store the card's actual fan transform before animating */
+.ez-card-click-feedback {
+    animation: ez-tarot-click 0.42s ease-out forwards;
+}
+
+@keyframes ez-tarot-click {
+    0% {
+        transform: translate3d(0, 0, 0) var(--tarot-base-transform) scale(1);
+        box-shadow: 0 0 0 rgba(255, 215, 0, 0);
+        filter: brightness(1);
+    }
+    30% {
+        transform: translate3d(0, -30px, 0) var(--tarot-base-transform) scale(1.22);
+        box-shadow: 0 0 45px 18px rgba(255, 215, 0, 0.8);
+        filter: brightness(1.4);
+    }
+    55% {
+        transform: translate3d(0, -48px, 0) var(--tarot-base-transform) scale(1.28);
+        box-shadow: 0 0 60px 24px rgba(255, 215, 0, 1);
+        filter: brightness(1.7);
+    }
+    100% {
+        transform: translate3d(0, -22px, 0) var(--tarot-base-transform) scale(1.12);
+        box-shadow: 0 0 18px 6px rgba(255, 215, 0, 0.5);
+        filter: brightness(1.2);
+    }
+}
+
+
+
