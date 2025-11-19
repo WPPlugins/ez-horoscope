@@ -3,7 +3,7 @@
   "name": "ezhoroscope/tarot-3card-spread",
   "title": "EZ Tarot – 3 Card Spread",
   "category": "widgets",
-  "icon": "cards",
+  "icon": "images-alt2",
   "description": "Interactive 3-card tarot reading powered by EZ Horoscope tarot.js.",
   "attributes": {
     "language": {

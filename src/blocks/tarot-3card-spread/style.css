@@ -77,12 +77,14 @@
 .ez-tarot-spread .deck-container {
     position: relative;
     width: 100%;
-    height: 320px;   /* PERFECT height for your current fan */
+    height: 320px;
+    /* PERFECT height for your current fan */
     display: flex;
     justify-content: center;
     align-items: flex-end;
     overflow: visible;
-    pointer-events: none; /* cards handle clicks */
+    pointer-events: none;
+    /* cards handle clicks */
 }
 
 .ez-tarot-spread .card-face {
@@ -99,6 +101,7 @@
 .ez-tarot-spread .card-front {
     transform: rotateY(180deg);
 }
+
 .ez-tarot-spread .selected-cards {
     margin-top: 40px !important;
 }
@@ -109,6 +112,7 @@
 
 /* MOBILE: Smaller cards + tighter layout */
 @media (max-width: 600px) {
+
     .ez-tarot-spread .card {
         width: 85px;
         height: 150px;
@@ -123,21 +127,45 @@
     }
 
     .selected-cards {
-        margin-top: 0 !important;   /* was 20 or 40 */
-        transform: translateY(-110px); /* pull upward */
+        margin-top: 0 !important;          /* was 20 or 40 */
+        transform: translateY(-110px);     /* pull upward */
+        gap: 6px !important;               /* ⭐ NEW: tighten spacing between slots */
+        flex-direction: column !important; /* ⭐ ensure vertical stacking */
+        align-items: center !important;    /* center slots */
     }
 
+    /* unify both selected-slot blocks into one + add required changes */
     .selected-slot {
         margin-top: 0 !important;
+
+        /* ⭐ NEW: allow wider slots */
+        width: 95% !important;  
+        max-width: 360px;
+
+        /* ⭐ NEW: center them and tighten vertical spacing */
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 4px !important;   /* tighten spacing further */
+    }
+
+    /* prevent mid-word breaks */
+    .selected-slot div {
+        white-space: normal !important;
+        word-break: normal !important;     /* ⭐ FIX: do not break inside words */
+        overflow-wrap: break-word !important;  
+        hyphens: none !important;
+        line-height: 1.35;
+        text-align: center;
     }
 }
+
 
 /* Raise Past / Present / Future slots on DESKTOP */
 @media (min-width: 601px) {
     .selected-cards {
-        margin-top: 0 !important;      /* remove the big gap */
-        transform: translateY(-150px);  /* pull upward */
+        margin-top: 0 !important;
+        /* remove the big gap */
+        transform: translateY(-150px);
+        /* pull upward */
     }
 }
-
-

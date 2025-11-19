@@ -3,7 +3,7 @@
   "name": "ezhoroscope/chinese-horoscope",
   "title": "EZ Chinese Horoscope",
   "category": "widgets",
-  "icon": "layout",
+  "icon": "schedule",
   "description": "Display a Chinese horoscope based on a birthdate.",
   "supports": {
     "html": false

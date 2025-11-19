@@ -3,7 +3,7 @@
   "name": "ezhoroscope/numerology",
   "title": "EZ Numerology",
   "category": "widgets",
-  "icon": "layout",
+  "icon": "calculator",
   "description": "Display a numerology report based on full name and birthdate.",
   "attributes": {
     "language": {
