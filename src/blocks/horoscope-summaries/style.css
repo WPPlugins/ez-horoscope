@@ -1,0 +1,162 @@
+/* -------------------------------------------------------------
+   BASE WRAPPER
+------------------------------------------------------------- */
+.ez-horoscope-summaries {
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: var(--wp--preset--color--background, #fff);
+    color: var(--wp--preset--color--foreground, #111);
+}
+
+/* Ensure consistent spacing between summary items */
+.ezhp-summary-item {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.ezhp-summary-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* -------------------------------------------------------------
+   INLINE IMAGE MODE (same as daily-horoscope block)
+------------------------------------------------------------- */
+.ez-daily-inline-image {
+    position: relative;
+    display: block;
+    max-width: 100%;
+}
+
+.ez-daily-inline-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.ez-daily-inline-image .ez-hero-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+/* Ensure inline image wrap behaves properly */
+.ezhp-summary-item::after,
+.ez-hero-text::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* -------------------------------------------------------------
+   BACKGROUND HERO MODE (matches your existing block)
+------------------------------------------------------------- */
+.ez-horoscope-summaries .ez-hero {
+    position: relative;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    overflow: hidden;
+    z-index: 0;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+
+/* Background overlay */
+.ez-horoscope-summaries .ez-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ez-horoscope-summaries .ez-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 1rem;
+}
+
+/* -------------------------------------------------------------
+   TEXT STYLING INSIDE SUMMARIES
+------------------------------------------------------------- */
+.ezhp-summary-item p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.ezhp-summary-item p#zodiacsign {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.ezhp-summary-item p#dates {
+    font-style: italic;
+    margin-bottom: 1.2rem;
+}
+
+.ezhp-summary-item p#summary {
+    font-size: 1rem;
+}
+
+/* -------------------------------------------------------------
+   "MORE..." LINK STYLING
+------------------------------------------------------------- */
+.ezhp-more-link {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.ezhp-more-link a {
+    display: inline-block;
+    color: var(--wp--preset--color--primary, #0073aa);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ezhp-more-link a:hover {
+    color: var(--wp--preset--color--secondary, #005177);
+    text-decoration: underline;
+}
+
+.ezhp-more-link a:focus {
+    outline: 2px solid var(--wp--preset--color--primary, #0073aa);
+    outline-offset: 2px;
+}
+
+/* RTL support for Arabic, Hebrew, Persian, Urdu */
+[dir="rtl"] .ezhp-more-link,
+.ezhp-more-link:lang(ar),
+.ezhp-more-link:lang(he),
+.ezhp-more-link:lang(fa),
+.ezhp-more-link:lang(ur) {
+    text-align: right;
+}
+
+/* -------------------------------------------------------------
+   MOBILE RESPONSIVENESS
+------------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* Inline images scale better on mobile */
+    .ez-daily-inline-image {
+        max-width: 85% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .ez-daily-inline-image img {
+        width: 100%;
+    }
+
+    /* Background hero height adjustment */
+    .ez-horoscope-summaries .ez-hero {
+        min-height: 220px !important;
+    }
+}

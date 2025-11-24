@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.1.8
+Version: 2.2.1.9
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.1.8' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.1.9' );
 }
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
@@ -1007,5 +1007,50 @@ add_action( 'init', function () {
     $block_path = __DIR__ . '/build/blocks/tarot-3card-spread';
     if ( file_exists( $block_path . '/block.json' ) ) {
         register_block_type( $block_path );
+    }
+} );
+// Horoscope Summaries Block
+add_action( 'init', function () {
+    $ezhp_block_path = __DIR__ . '/build/blocks/horoscope-summaries';
+    if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
+        // Shared stylesheet for both frontend & editor preview iframe
+        wp_register_style(
+            'ezhoroscope-horoscope-summaries-style',
+            plugins_url( 'build/blocks/horoscope-summaries/style-index.css', __FILE__ ),
+            [],
+            filemtime( $ezhp_block_path . '/style-index.css' )
+        );
+        register_block_type( $ezhp_block_path, [
+            'style'           => 'ezhoroscope-horoscope-summaries-style',
+            'editor_style'    => 'ezhoroscope-horoscope-summaries-style',
+            'editor_script'   => 'ezhoroscope-horoscope-summaries-editor',
+            'render_callback' => function ( $attributes, $content ) {
+                ob_start();
+                include __DIR__ . '/build/blocks/horoscope-summaries/render.php';
+                return ob_get_clean();
+            },
+        ] );
+        //error_log('✅ Registered ezhoroscope/horoscope-summaries block');
+    }
+} );
+add_action( 'enqueue_block_editor_assets', function () {
+    $ezhp_handle = 'ezhoroscope-horoscope-summaries-editor';
+    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/horoscope-summaries/index.js';
+    $ezhp_url = plugins_url( 'build/blocks/horoscope-summaries/index.js', __FILE__ );
+    if ( file_exists( $ezhp_path ) ) {
+        wp_enqueue_script(
+            $ezhp_handle,
+            $ezhp_url,
+            [
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n'
+            ],
+            filemtime( $ezhp_path ),
+            true
+        );
+        //error_log('✅ Enqueued Horoscope Summaries block editor script');
     }
 } );

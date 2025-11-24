@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.2.1.8
+Stable tag: 2.2.1.9
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,10 +162,9 @@ Install the Plugin via the WordPress Repository
 3. Search for "EZ Horoscope Plugin."
 4. Click **Install Now**, and then click **Activate**.
 
-To display daily horoscopes, use the shortcode: **[ezhp_ezhoroscope sign="zodiacsign" language="languagecode"]** in your posts or pages.
-Replace **"zodiacsign"** with the desired zodiac sign, replace **languagecode** with your desired language (e.g., **[ezhp_ezhoroscope sign="aquarius" language="fr"]**).
+To display daily horoscopes, use the shortcode: **EZ Horoscope Daily Horoscope Block** in your posts or pages.
 
-To display weekly horoscopes, use the shortcode: **[ezhp_ezweeklyhoroscope sign="zodiacsign" language="languagecode"]**.  
+To display weekly horoscopes, use the shortcode: **EZ Horoscope Weekly Horoscope Block**.  
 
 == Voice Agent Usage ==
 
@@ -204,24 +203,6 @@ To display weekly horoscopes, use the shortcode: **[ezhp_ezweeklyhoroscope sign=
 = Where can I access documentation? =
 Check out our website [ezhoroscope.com](https://ezhoroscope.com) . Each of the sample pages show the shortcodes used to display the content.
 
-
-= How do I display a horoscope for a specific zodiac sign? =
-Use the shortcode **`[ezhp_ezhoroscope sign="zodiac_sign" language="languagecode"]`** in any post or page. Replace `zodiac_sign` with one of the following:
-- aries
-- taurus
-- gemini
-- cancer
-- leo
-- virgo
-- libra
-- scorpio
-- sagittarius
-- capricorn
-- aquarius
-- pisces
-
-Example: **`[ezhp_ezhoroscope sign="leo" language="es"]`** displays the daily horoscope for Leo in Spanish.  **`[ezhp_ezweeklyhoroscope sign="leo" language="bn"]`** displays the weekly horoscope in Bengali.
-
 = How often is the horoscope content updated? =
 The horoscope content is updated daily, ensuring fresh horoscopes are always displayed.
 
@@ -235,6 +216,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.1.9 =
+* Added new block for Horoscope summaries, which are more concise horoscopes
+
 = 2.2 =
 * Added new blocks for Daily Horoscope, Weekly Horoscope, Chinese Horoscope, and individual Horoscope Sections, including full editor previews, hero image controls, and expanded customization options.
 
