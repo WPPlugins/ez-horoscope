@@ -84,6 +84,59 @@ $ezhp_allowed_html = [
 
 /*
 |--------------------------------------------------------------------------
+| "Daily Horoscopes for" Header Translations (45 languages)
+|--------------------------------------------------------------------------
+*/
+$ezhp_header_translations = [
+    'en' => 'Daily Horoscopes for',
+    'fr' => 'Horoscopes du jour pour le',
+    'it' => 'Oroscopo del giorno per il',
+    'de' => 'Tageshoroskop für den',
+    'es' => 'Horóscopos diarios para el',
+    'ar' => 'الأبراج اليومية ليوم',
+    'bn' => 'দৈনিক রাশিফল',
+    'cs' => 'Denní horoskopy pro',
+    'da' => 'Daglige horoskoper for',
+    'el' => 'Ημερήσια ωροσκόπια για',
+    'et' => 'Päevased horoskopid kuupäevaks',
+    'eu' => 'Eguneroko horoskopoak',
+    'fa' => 'فال روزانه برای',
+    'fi' => 'Päivittäiset horoskopit',
+    'he' => 'הורוסקופ יומי ל',
+    'hi' => 'दैनिक राशिफल',
+    'hu' => 'Napi horoszkóp',
+    'id' => 'Horoskop harian untuk',
+    'ja' => '今日の星占い',
+    'ko' => '오늘의 운세',
+    'lt' => 'Dienos horoskopai',
+    'lv' => 'Dienas horoskopi',
+    'ms' => 'Horoskop harian untuk',
+    'nb' => 'Daglige horoskoper for',
+    'nl' => 'Dagelijkse horoscopen voor',
+    'pl' => 'Horoskop dzienny na',
+    'pt' => 'Horóscopo diário para',
+    'ro' => 'Horoscop zilnic pentru',
+    'ru' => 'Гороскоп на',
+    'sq' => 'Horoskopi ditor për',
+    'sv' => 'Dagliga horoskop för',
+    'th' => 'ดวงรายวันสำหรับ',
+    'tl' => 'Pang-araw-araw na horoscope para sa',
+    'tr' => 'Günlük burç yorumları',
+    'uk' => 'Гороскоп на',
+    'ur' => 'آج کا زائچہ',
+    'eo' => 'Ĉiutagaj horoskopoj por',
+    'ga' => 'Horoscopes laethúla do',
+    'gl' => 'Horóscopo diario para',
+    'az' => 'Günlük bürclər',
+    'bg' => 'Дневен хороскоп за',
+    'ca' => 'Horòscop diari per a',
+    'sk' => 'Denný horoskop pre',
+    'sl' => 'Dnevni horoskop za',
+    'zh' => '今日星座运势',
+];
+
+/*
+|--------------------------------------------------------------------------
 | "More..." Translations (45 languages)
 |--------------------------------------------------------------------------
 */
@@ -140,11 +193,13 @@ $ezhp_more_translations = [
 | Sanitize Inputs
 |--------------------------------------------------------------------------
 */
-$ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
-$ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
+$ezhp_language    = sanitize_text_field($attributes['language'] ?? 'en');
+$ezhp_api_key     = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
+$ezhp_show_header = isset($attributes['showHeader']) ? (bool) $attributes['showHeader'] : true;
 
-// Get the translated "More..." text
-$ezhp_more_text = $ezhp_more_translations[$ezhp_language] ?? $ezhp_more_translations['en'];
+// Get the translated texts
+$ezhp_more_text   = $ezhp_more_translations[$ezhp_language] ?? $ezhp_more_translations['en'];
+$ezhp_header_text = $ezhp_header_translations[$ezhp_language] ?? $ezhp_header_translations['en'];
 
 // 12 zodiac images
 $ezhp_images = [
@@ -204,6 +259,7 @@ if ($ezhp_hero_mode === 'background') {
 */
 $ezhp_cache_parts = [
     $ezhp_language,
+    $ezhp_show_header ? '1' : '0',
     $ezhp_hero_mode,
     $ezhp_hero_wrap,
     $ezhp_hero_align,
@@ -265,10 +321,61 @@ if (empty($ezhp_data) || !is_array($ezhp_data)) {
 
 /*
 |--------------------------------------------------------------------------
+| Helper: Format Date Based on Language
+|--------------------------------------------------------------------------
+*/
+if (!function_exists('ezhp_format_date_by_language')) {
+    /**
+     * Format date based on language conventions
+     * 
+     * @param string $ezhp_date_str Date string from API (expected format: Y-m-d or similar)
+     * @param string $ezhp_lang Language code
+     * @return string Formatted date
+     */
+    function ezhp_format_date_by_language($ezhp_date_str, $ezhp_lang) {
+        // Parse the date
+        $ezhp_timestamp = strtotime($ezhp_date_str);
+        if ($ezhp_timestamp === false) {
+            return $ezhp_date_str; // Return original if parsing fails
+        }
+        
+        $ezhp_day   = gmdate('d', $ezhp_timestamp);
+        $ezhp_month = gmdate('m', $ezhp_timestamp);
+        $ezhp_year  = gmdate('Y', $ezhp_timestamp);
+        
+        // Format based on language
+        // English: MM/DD/YYYY
+        if ($ezhp_lang === 'en') {
+            return $ezhp_month . '/' . $ezhp_day . '/' . $ezhp_year;
+        }
+        
+        // Japanese, Chinese, Korean: YYYY/MM/DD
+        if (in_array($ezhp_lang, ['ja', 'zh', 'ko'], true)) {
+            return $ezhp_year . '/' . $ezhp_month . '/' . $ezhp_day;
+        }
+        
+        // All other languages: DD/MM/YYYY
+        return $ezhp_day . '/' . $ezhp_month . '/' . $ezhp_year;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
 | Build Output
 |--------------------------------------------------------------------------
 */
 $ezhp_output = '<div class="ez-horoscope-block ez-horoscope-summaries">';
+
+// Add header if enabled
+if ($ezhp_show_header) {
+    // Get date from first item
+    $ezhp_horoscope_date = '';
+    if (!empty($ezhp_data[0]['horoscopeDate'])) {
+        $ezhp_horoscope_date = ezhp_format_date_by_language($ezhp_data[0]['horoscopeDate'], $ezhp_language);
+    }
+    
+    $ezhp_output .= '<h2 class="ezhp-summaries-header">' . esc_html($ezhp_header_text) . ' ' . esc_html($ezhp_horoscope_date) . '</h2>';
+}
 
 foreach ($ezhp_data as $ezhp_item) {
     if (empty($ezhp_item['zodiacSign']) || empty($ezhp_item['horoscopeText'])) {

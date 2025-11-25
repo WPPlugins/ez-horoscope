@@ -8,6 +8,27 @@
     color: var(--wp--preset--color--foreground, #111);
 }
 
+/* -------------------------------------------------------------
+   HEADER STYLING
+------------------------------------------------------------- */
+.ezhp-summaries-header {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--wp--preset--color--primary, #0073aa);
+    color: var(--wp--preset--color--foreground, #111);
+}
+
+/* RTL support for header */
+[dir="rtl"] .ezhp-summaries-header,
+.ezhp-summaries-header:lang(ar),
+.ezhp-summaries-header:lang(he),
+.ezhp-summaries-header:lang(fa),
+.ezhp-summaries-header:lang(ur) {
+    text-align: right;
+}
+
 /* Ensure consistent spacing between summary items */
 .ezhp-summary-item {
     margin-bottom: 2rem;
@@ -144,6 +165,11 @@
    MOBILE RESPONSIVENESS
 ------------------------------------------------------------- */
 @media (max-width: 600px) {
+    /* Header adjustment */
+    .ezhp-summaries-header {
+        font-size: 1.4rem;
+    }
+
     /* Inline images scale better on mobile */
     .ez-daily-inline-image {
         max-width: 85% !important;

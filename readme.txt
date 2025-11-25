@@ -5,7 +5,7 @@ Tags: horoscope, chinese horoscope, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.2.1.9
+Stable tag: 2.2.1.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -162,9 +162,9 @@ Install the Plugin via the WordPress Repository
 3. Search for "EZ Horoscope Plugin."
 4. Click **Install Now**, and then click **Activate**.
 
-To display daily horoscopes, use the shortcode: **EZ Horoscope Daily Horoscope Block** in your posts or pages.
+To display daily horoscopes for all zodiac signs on one page, use the  **EZ Horoscope Summaries Block** in your posts or pages.
 
-To display weekly horoscopes, use the shortcode: **EZ Horoscope Weekly Horoscope Block**.  
+To display weekly horoscopes, use the **EZ Horoscope Weekly Horoscope Block**.  
 
 == Voice Agent Usage ==
 
@@ -216,6 +216,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.1.10 =
+* Added shortcode support for Horoscope summaries, which are more concise horoscopes
+
 = 2.2.1.9 =
 * Added new block for Horoscope summaries, which are more concise horoscopes
 

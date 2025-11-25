@@ -15,7 +15,8 @@ import {
     Button,
     Spinner,
     Placeholder,
-    BaseControl
+    BaseControl,
+    ToggleControl
 } from '@wordpress/components';
 
 import ServerSideRender from '@wordpress/server-side-render';
@@ -25,6 +26,7 @@ export default function Edit({ attributes, setAttributes }) {
 
     const {
         language = 'en',
+        showHeader = true,
 
         // 12 image attributes
         imageAries = '',
@@ -81,6 +83,7 @@ export default function Edit({ attributes, setAttributes }) {
         return () => clearTimeout(timer);
     }, [
         language,
+        showHeader,
         imageAries, imageTaurus, imageGemini, imageCancer,
         imageLeo, imageVirgo, imageLibra, imageScorpio,
         imageSagittarius, imageCapricorn, imageAquarius, imagePisces,
@@ -316,6 +319,12 @@ export default function Edit({ attributes, setAttributes }) {
                         label="Language"
                         value={language}
                         onChange={(value) => setAttributes({ language: value })}
+                    />
+                    <ToggleControl
+                        label="Show Date Header"
+                        help={showHeader ? 'Displaying "Daily Horoscopes for [date]" header.' : 'Header is hidden.'}
+                        checked={showHeader}
+                        onChange={(value) => setAttributes({ showHeader: value })}
                     />
                 </PanelBody>
 

@@ -10,6 +10,10 @@
       "type": "string",
       "default": "en"
     },
+    "showHeader": {
+      "type": "boolean",
+      "default": true
+    },
     "imageAries": {
       "type": "string",
       "default": ""

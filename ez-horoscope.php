@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.1.9
+Version: 2.2.1.10
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.1.9' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.1.10' );
 }
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
@@ -47,6 +47,7 @@ require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-voice-agent.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-chinese-horoscope.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-numerology.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-zodiac-compatibility.php';
+require_once plugin_dir_path( __FILE__ ) . 'shortcodes/shortcode-horoscope-summaries.php';
 if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
     require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 }
