@@ -3,7 +3,6 @@
   "name": "ezhoroscope/weekly-horoscope",
   "title": "EZ Weekly Horoscope",
   "category": "widgets",
-  "icon": "calendar",
   "description": "Display weekly horoscope for a chosen zodiac sign.",
   "attributes": {
     "sign": {

@@ -1,15 +1,15 @@
 === EZ Horoscope Professional===
 Contributors: ezhoroscope, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
-Tags: horoscope, chinese horoscope, astrology, tarot, numerology
+Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.2.1.10
+Stable tag: 2.2.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create engaging horoscopes with advice, guidance, and accurate cosmic insights to captivate and grow your WordPress audience.
+Astrologically accurate horoscopes with cosmic insights, advice, birth charts, and AI voice agents for chatting about readings.
 
 == Description ==
 [EZ Horoscope](https://ezhoroscope.com/) is the #1 Astrology, Horoscope, Tarot and Numerology platform for WordPress.
@@ -28,7 +28,7 @@ Visitors can interact with your horoscopes by **voice** and text, ask questions,
 
 ⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*
 
-Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components, along with Zodac Sign Compatibility and Numerology reports directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
+Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components, along with Zodac Sign Compatibility, Numerology reports, and the customizable Birth Chart directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
 
 Each block automatically fetches fresh, accurate horoscope content in 45+ languages and displays it instantly in both the editor and on the frontend. You can customize hero images, headings, layout styles, and individual content sections with intuitive controls—all while preserving your site's typography and visual identity. These blocks make professional-grade horoscope pages accessible to everyone, empowering creators to launch stunning astrology content in minutes while boosting engagement, page views, and ad revenue effortlessly.
 
@@ -36,38 +36,44 @@ Each block automatically fetches fresh, accurate horoscope content in 45+ langua
 
 Upgrade to the Premium license for enhanced customization, premium content, and **awesome features**.
 
-Here’s what’s included:
+✅ Included: Daily & Weekly Horoscopes
+Automatically updated in 45+ languages—no writing required. (Standalone value: $19/mo)
 
-✅ **Included: Daily & Weekly Horoscopes**  
-Automatically updated in 45+ languages—no writing required. *(Standalone value: $19/mo)*
+🐉 Included: Detailed Chinese Horoscopes
+Authentic daily and yearly readings based on the Chinese zodiac. (Standalone value: $14/mo)
 
-🐉 **Included: Detailed Chinese Horoscopes**  
-Authentic daily and yearly readings based on the Chinese zodiac. *(Standalone value: $14/mo)*
+🔮 Included: Tarot Card Readings
+Beautiful and accurate card spreads to deepen audience engagement. (Standalone value: $17/mo)
 
-🔮 **Included: Tarot Card Readings**  
-Beautiful and accurate card spreads to deepen audience engagement. *(Standalone value: $17/mo)*
+🔢 Included: Full Numerology Reports
+Generate personalized life path, destiny, and soul number insights. (Standalone value: $25/mo)
 
-🔢 **Included: Full Numerology Reports**  
-Generate personalized life path, destiny, and soul number insights. *(Standalone value: $25/mo)*
+❤️ Included: Sun Sign Compatibility Reports
+Interactive compatibility insights that keep readers coming back. (Standalone value: $15/mo)
 
-❤️ **Included: Sun Sign Compatibility Reports**  
-Interactive compatibility insights that keep readers coming back. *(Standalone value: $15/mo)*
+🪐 Included: Personalized Birth Chart Generator
+Create stunning natal charts with customizable colors, styles, and full multilingual support in 45+ languages. (Standalone value: $29/mo)
 
-🚀 **Included: Full Access to the EZ Horoscope Astrology API**  
-Use our API to power your own applications, custom widgets, and more. *(Standalone value: $99/mo)*
+📝 Included: AI-Powered Horoscope Summaries
+Concise, engaging daily summaries generated from detailed horoscope data—translated into 45+ languages automatically. (Standalone value: $12/mo)
 
-🗣️ **Included: AI Voice Agent Integration**  
-Embed a “Talk to our AI” widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. *(Requires an active Brilyi subscription, standalone value: $49/mo)*
+🚀 Included: Full Access to the EZ Horoscope Astrology API
+Use our API to power your own applications, custom widgets, and more. (Standalone value: $99/mo)
 
-**All together, these features represent over $209/month in combined value—delivered for just $14.99/month.**
-
-**For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
+🗣️ Included: AI Voice Agent Integration
+Embed a "Talk to our AI" widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. (Requires an active Brilyi subscription, standalone value: $49/mo)
 
 - ✏️ Advanced shortcode control for full layout customization  
 - 🎨 Flexible design options to match your site perfectly  
 - 🔒 Disable all affiliate links and calls-to-action  
 - 🧘 No API fees, no upsells, no astrology knowledge required  
 - 💸 14-day free trial + 30-day money-back guarantee
+
+**All together, these features represent over $279/month in combined value—delivered for just $14.99/month.**
+
+**For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
+
+
 
 To see examples of what you can do with the Premium version, [click here](https://ezhoroscope.com/professional-version/).
 Also check out this demo site to see more of what is possible with this plugin: [ImmortalUnion.Com](https://immortalunion.com/).
@@ -176,26 +182,20 @@ To display weekly horoscopes, use the **EZ Horoscope Weekly Horoscope Block**.
 6. Check out our [youtube channel](https://www.youtube.com/@ezhoroscope) for videos on how to use.
 
 == Screenshots ==
-1. **Settings Page**
-   ![Settings Page](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-1.png)
-   *Background Color* The background color of the displayed horoscope can be controlled using this setting.
-   *Font* The font of the horoscope can be controlled using this setting.
-   *Font Size* The font size of the horoscope can be controlled using this setting.
+1. **Daily Horoscope Summaries**
+   *Zodiac Images* Set the image for each zodiac sign.
+   *Link* Define a link to the detailed horoscope page for that zodiac sign
 
-2. **Shortcode Usage**
-   ![Settings Page](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-2.png)
-   *This is an example of the short code usage on a page to display a horoscope for the leo zodiac sign.*
+2. **Birth Chart**
+   *Birth charts are fully customizable*
 
-3. **Example Horoscope**
-   ![Example Horoscope](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-3.png)
-   *This is an example of what a typical daily horoscope looks like displayed on the page using the short code*
+3. **Chinese Horoscope**
+   *This is an example of the chinese horoscope in the Astro Theme*
 
 4. **Numerology Example**
-   ![Example Horoscope](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-4.png)
    *This is an example of what a numerology page looks like with the custom settings applied*
 
 5. **Tarot Example**
-   ![Example Horoscope](https://www.enneagramzoom.com/images/wordpress-plugins/screenshot-5.png)
    *This is an example of what a tarot card page looks like with the custom settings applied*
 
 == Frequently Asked Questions ==
@@ -216,6 +216,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.2.0 =
+* Added fully customizable birth chart block
+
 = 2.2.1.10 =
 * Added shortcode support for Horoscope summaries, which are more concise horoscopes
 

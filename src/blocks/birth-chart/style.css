@@ -1,0 +1,194 @@
+/* ===========================================
+   BIRTH CHART BLOCK STYLES
+   =========================================== */
+
+/* FORM (uses theme fonts + colors) */
+.birth-chart-block .ezhp-form {
+    margin: 1.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: transparent !important;
+}
+
+.birth-chart-block .ezhp-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.birth-chart-block .ezhp-label {
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+}
+
+/* LOCATION INPUT */
+.birth-chart-block .ezhp-form input[type="text"] {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: 1px solid currentColor;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    max-width: 400px;
+}
+
+/* DATETIME INPUT (native datetime-local with flatpickr enhancement) */
+.birth-chart-block .ezhp-form input.ezhp-datetime-input,
+.birth-chart-block .ezhp-form input[type="datetime-local"] {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: 1px solid currentColor;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    max-width: 400px;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Ensure the input is visible */
+.birth-chart-block .ezhp-form input.ezhp-datetime-input {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 40px;
+}
+
+/* Legacy datetime-local support */
+.birth-chart-block .ezhp-form input[type="datetime-local"] {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 40px;
+}
+
+/* Flatpickr calendar styling overrides */
+.flatpickr-calendar {
+    font-family: inherit;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    background: #007cba;
+    border-color: #007cba;
+}
+
+.flatpickr-months .flatpickr-month {
+    background: #007cba;
+    color: #fff;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+    background: #007cba;
+}
+
+.flatpickr-weekdays {
+    background: #007cba;
+}
+
+.flatpickr-weekday {
+    color: #fff;
+}
+
+/* BUTTON */
+.birth-chart-block .ezhp-form button.ezhp-fetch-button {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: 1px solid currentColor;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.birth-chart-block .ezhp-form button.ezhp-fetch-button:hover {
+    opacity: 0.8;
+}
+
+/* Ensure button inherits all theme styles */
+.birth-chart-block .ezhp-form .wp-element-button {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: inherit;
+    padding: var(--wp--custom--button--padding, 0.5rem 1rem);
+    border-radius: inherit;
+}
+
+.birth-chart-block .ezhp-form .wp-element-button {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* RESULT CONTAINER */
+.birth-chart-block .birth-chart-result {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+/* CHART IMAGE */
+.birth-chart-block .ezhp-chart-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* LOADING STATE */
+.birth-chart-block .ezhp-loading {
+    padding: 2rem;
+    color: inherit;
+    opacity: 0.7;
+}
+
+/* ERROR STATE */
+.birth-chart-block .ezhp-error {
+    padding: 1rem;
+    color: #d63638;
+    background: rgba(214, 54, 56, 0.1);
+    border-radius: 4px;
+}
+
+/* ===========================================
+   EDITOR PREVIEW STYLES
+   =========================================== */
+
+.birth-chart-block .birth-chart-preview {
+    min-height: 200px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.birth-chart-block .birth-chart-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===========================================
+   RESPONSIVE STYLES
+   =========================================== */
+
+@media (min-width: 600px) {
+    .birth-chart-block .ezhp-form {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+    .birth-chart-block .ezhp-form-row {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .birth-chart-block .ezhp-form button.ezhp-fetch-button {
+        align-self: flex-end;
+    }
+}

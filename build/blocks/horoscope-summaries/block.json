@@ -3,7 +3,6 @@
   "name": "ezhoroscope/horoscope-summaries",
   "title": "EZ Horoscope Summaries",
   "category": "widgets",
-  "icon": "grid-view",
   "description": "Display all 12 horoscope summaries for a selected language.",
   "attributes": {
     "language": {

@@ -3,7 +3,6 @@
   "name": "ezhoroscope/daily-horoscope",
   "title": "EZ Daily Horoscope",
   "category": "widgets",
-  "icon": "layout",
   "description": "Display today's horoscope for a chosen zodiac sign.",
   "attributes": {
     "sign": {

@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.1.10
+Version: 2.2.2.0
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.1.10' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.0' );
 }
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
@@ -47,6 +47,7 @@ require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-voice-agent.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-chinese-horoscope.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-numerology.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-zodiac-compatibility.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/api-birth-chart.php';
 require_once plugin_dir_path( __FILE__ ) . 'shortcodes/shortcode-horoscope-summaries.php';
 if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
     require_once dirname( __FILE__ ) . '/vendor/autoload.php';
@@ -1053,5 +1054,38 @@ add_action( 'enqueue_block_editor_assets', function () {
             true
         );
         //error_log('✅ Enqueued Horoscope Summaries block editor script');
+    }
+} );
+// Birth Chart Block
+add_action( 'init', function () {
+    $ezhp_block_path = __DIR__ . '/build/blocks/birth-chart';
+    if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
+        register_block_type( $ezhp_block_path );
+    }
+} );
+add_action( 'wp_enqueue_scripts', function () {
+    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/birth-chart/frontend.js';
+    if ( file_exists( $ezhp_path ) ) {
+        wp_enqueue_script(
+            'ezhp-birth-chart-frontend',
+            plugin_dir_url( __FILE__ ) . 'build/blocks/birth-chart/frontend.js',
+            ['wp-element'],
+            filemtime( $ezhp_path ),
+            true
+        );
+    }
+} );
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/birth-chart/frontend.js';
+        if ( file_exists( $ezhp_path ) ) {
+            wp_enqueue_script(
+                'ezhp-birth-chart-frontend',
+                plugin_dir_url( __FILE__ ) . 'build/blocks/birth-chart/frontend.js',
+                ['wp-element'],
+                filemtime( $ezhp_path ),
+                true
+            );
+        }
     }
 } );
