@@ -3,9 +3,9 @@ Contributors: ezhoroscope, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
 Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.0
+Stable tag: 2.2.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Astrologically accurate horoscopes with cosmic insights, advice, birth charts, a
 **Transform Your WordPress Site with Outstanding Astrology Content**
 Everything you need to create fantastic astrology, tarot, and numerology content with accurate and engaging horoscopes updated daily.
 
-⏱️ Quick setup – live in minutes
+⏱️ Quick setup – live in minutes.  Includes automation to generate all horoscope pages with one button click.
 🔮 Seamlessly integrates horoscopes, tarot readings, and numerology insights
 🎨 Customize the look and feel to match your site
 🌍 Horoscope content available in 45+ languages
@@ -40,7 +40,7 @@ Upgrade to the Premium license for enhanced customization, premium content, and 
 Automatically updated in 45+ languages—no writing required. (Standalone value: $19/mo)
 
 🐉 Included: Detailed Chinese Horoscopes
-Authentic daily and yearly readings based on the Chinese zodiac. (Standalone value: $14/mo)
+Authentic daily readings based on the Chinese zodiac. (Standalone value: $14/mo)
 
 🔮 Included: Tarot Card Readings
 Beautiful and accurate card spreads to deepen audience engagement. (Standalone value: $17/mo)
@@ -54,7 +54,7 @@ Interactive compatibility insights that keep readers coming back. (Standalone va
 🪐 Included: Personalized Birth Chart Generator
 Create stunning natal charts with customizable colors, styles, and full multilingual support in 45+ languages. (Standalone value: $29/mo)
 
-📝 Included: AI-Powered Horoscope Summaries
+📝 Included: Horoscope Summaries
 Concise, engaging daily summaries generated from detailed horoscope data—translated into 45+ languages automatically. (Standalone value: $12/mo)
 
 🚀 Included: Full Access to the EZ Horoscope Astrology API
@@ -216,8 +216,12 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.2.1 =
+* Tested in WordPress 6.9
+* Added Automation that generates 17 pages of horoscope content, including horoscope summaries, 12 daily horoscopes, Chinese horoscope, Numerology, Zodiac Compatibility.
+
 = 2.2.2.0 =
-* Added fully customizable birth chart block
+* Added fully customizable birth chart block.
 
 = 2.2.1.10 =
 * Added shortcode support for Horoscope summaries, which are more concise horoscopes

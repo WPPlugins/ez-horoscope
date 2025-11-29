@@ -14,12 +14,13 @@ function ezhp_settings_page()
         <h1><?php esc_html_e('EZ Horoscope Settings', 'ez-horoscope'); ?></h1>
 
         <h2 class="nav-tab-wrapper">
-            <a href="#ezhp-tab-horoscope" class="nav-tab nav-tab-active"><?php esc_html_e('Horoscope', 'ez-horoscope'); ?></a>
-            <a href="#ezhp-tab-voice" class="nav-tab"><?php esc_html_e('Voice Agents', 'ez-horoscope'); ?></a>
+            <a href="#ezhp-tab-automation" class="nav-tab nav-tab-active"><?php esc_html_e('Automation', 'ez-horoscope'); ?></a>            
+            <a href="#ezhp-tab-voice" class="nav-tab"><?php esc_html_e('AI Voice Agents', 'ez-horoscope'); ?></a>
+            <a href="#ezhp-tab-horoscope" class="nav-tab"><?php esc_html_e('Legacy Settings', 'ez-horoscope'); ?></a>
         </h2>
 
         <!-- TAB 1: Horoscope Settings -->
-        <div id="ezhp-tab-horoscope" class="ezhp-tab-content" style="display:block;">
+        <div id="ezhp-tab-horoscope" class="ezhp-tab-content" style="display:none;">
             <p>
                 <strong><span style="background-color: #fff59d; padding: 2px 4px;">
                         These settings are for the legacy shortcodes. Use the EZ Horoscope Blocks for up-to-date features and functionality.
@@ -136,6 +137,279 @@ function ezhp_settings_page()
 
         </div>
 
+        <!-- TAB 3: Automation Settings -->
+        <!-- TAB 1: Automation Settings -->
+        <div id="ezhp-tab-automation" class="ezhp-tab-content" style="display:block;">
+            <h2><?php esc_html_e('Page Generator', 'ez-horoscope'); ?></h2>
+
+            <?php
+            // Check for existing pages
+            $ezhp_default_slugs = array();
+            $ezhp_existing_pages = array();
+            $ezhp_existing_count = 0;
+            
+            if (function_exists('ezhp_get_default_automation_slugs') && function_exists('ezhp_get_existing_automation_pages')) {
+                $ezhp_default_slugs = ezhp_get_default_automation_slugs();
+                $ezhp_existing_pages = ezhp_get_existing_automation_pages($ezhp_default_slugs);
+                $ezhp_existing_count = count($ezhp_existing_pages);
+            }
+            ?>
+
+            <?php if ($ezhp_existing_count > 0) : ?>
+            <div class="ezhp-existing-pages-notice" style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #72aee6; padding: 12px 16px; margin-bottom: 20px; max-width: 900px;">
+                <h3 style="margin: 0 0 10px 0; font-size: 14px;">
+                    <?php
+                    printf(
+                        /* translators: %d: number of existing pages */
+                        esc_html(_n(
+                            '%d page has already been created:',
+                            '%d pages have already been created:',
+                            $ezhp_existing_count,
+                            'ez-horoscope'
+                        )),
+                        esc_html($ezhp_existing_count)
+                    );
+                    ?>
+                </h3>
+                <table class="widefat striped" style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th><?php esc_html_e('Page Title', 'ez-horoscope'); ?></th>
+                            <th><?php esc_html_e('Slug', 'ez-horoscope'); ?></th>
+                            <th><?php esc_html_e('Actions', 'ez-horoscope'); ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($ezhp_existing_pages as $ezhp_existing_slug => $ezhp_existing_page) : ?>
+                        <tr>
+                            <td><?php echo esc_html($ezhp_existing_page['title']); ?></td>
+                            <td><code><?php echo esc_html($ezhp_existing_page['slug']); ?></code></td>
+                            <td>
+                                <a href="<?php echo esc_url($ezhp_existing_page['url']); ?>" target="_blank"><?php esc_html_e('View', 'ez-horoscope'); ?></a>
+                                |
+                                <a href="<?php echo esc_url($ezhp_existing_page['edit']); ?>" target="_blank"><?php esc_html_e('Edit', 'ez-horoscope'); ?></a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php endif; ?>
+
+            <p style="max-width:800px;">
+                <?php esc_html_e('Quickly create all the pages you need for your horoscope website. Customize the page titles and slugs below, then click "Create Pages" to generate them automatically. Each page will contain the appropriate EZ Horoscope block, ready to display content.', 'ez-horoscope'); ?>
+            </p>
+            <p style="max-width:800px;">
+                <?php esc_html_e('Uncheck any pages you don\'t want to create. If a page with the same slug already exists, a number will be appended (e.g., daily-horoscope-2).', 'ez-horoscope'); ?>
+            </p>
+
+            <div id="ezhp-automation-messages"></div>
+
+            <p style="margin-top: 20px; margin-bottom: 10px;">
+                <a href="#" id="ezhp-select-all-new" class="button button-small"><?php esc_html_e('Select New Pages', 'ez-horoscope'); ?></a>
+                <a href="#" id="ezhp-select-all" class="button button-small"><?php esc_html_e('Select All', 'ez-horoscope'); ?></a>
+                <a href="#" id="ezhp-deselect-all" class="button button-small"><?php esc_html_e('Deselect All', 'ez-horoscope'); ?></a>
+            </p>
+
+            <table class="widefat ezhp-automation-table" style="max-width: 900px; margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;"><?php esc_html_e('Create?', 'ez-horoscope'); ?></th>
+                        <th style="width: 250px;"><?php esc_html_e('Page Title', 'ez-horoscope'); ?></th>
+                        <th style="width: 250px;"><?php esc_html_e('Slug', 'ez-horoscope'); ?></th>
+                        <th style="width: 200px;"><?php esc_html_e('Block', 'ez-horoscope'); ?></th>
+                    </tr>
+                </thead>
+                <tbody id="ezhp-automation-grid">
+                    <?php
+                    $ezhp_pages_to_create = array(
+                        array(
+                            'title' => __('Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'daily-horoscope',
+                            'block' => 'horoscope-summaries',
+                            'sign'  => '',
+                        ),
+                        array(
+                            'title' => __('Aries Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'aries-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'aries',
+                        ),
+                        array(
+                            'title' => __('Taurus Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'taurus-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'taurus',
+                        ),
+                        array(
+                            'title' => __('Gemini Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'gemini-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'gemini',
+                        ),
+                        array(
+                            'title' => __('Cancer Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'cancer-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'cancer',
+                        ),
+                        array(
+                            'title' => __('Leo Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'leo-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'leo',
+                        ),
+                        array(
+                            'title' => __('Virgo Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'virgo-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'virgo',
+                        ),
+                        array(
+                            'title' => __('Libra Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'libra-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'libra',
+                        ),
+                        array(
+                            'title' => __('Scorpio Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'scorpio-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'scorpio',
+                        ),
+                        array(
+                            'title' => __('Sagittarius Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'sagittarius-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'sagittarius',
+                        ),
+                        array(
+                            'title' => __('Capricorn Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'capricorn-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'capricorn',
+                        ),
+                        array(
+                            'title' => __('Aquarius Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'aquarius-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'aquarius',
+                        ),
+                        array(
+                            'title' => __('Pisces Daily Horoscope', 'ez-horoscope'),
+                            'slug'  => 'pisces-daily-horoscope',
+                            'block' => 'daily-horoscope',
+                            'sign'  => 'pisces',
+                        ),
+                        array(
+                            'title' => __('Chinese Horoscope', 'ez-horoscope'),
+                            'slug'  => 'chinese-horoscope',
+                            'block' => 'chinese-horoscope',
+                            'sign'  => '',
+                        ),
+                        array(
+                            'title' => __('Numerology', 'ez-horoscope'),
+                            'slug'  => 'numerology',
+                            'block' => 'numerology',
+                            'sign'  => '',
+                        ),
+                        array(
+                            'title' => __('Tarot Reading', 'ez-horoscope'),
+                            'slug'  => 'tarot-reading',
+                            'block' => 'tarot-3card-spread',
+                            'sign'  => '',
+                        ),
+                      
+                        array(
+                            'title' => __('Zodiac Compatibility', 'ez-horoscope'),
+                            'slug'  => 'zodiac-compatibility',
+                            'block' => 'zodiac-compatibility',
+                            'sign'  => '',
+                        ),
+                    );
+
+                    foreach ($ezhp_pages_to_create as $ezhp_index => $ezhp_page) :
+                    ?>
+                        <tr data-index="<?php echo esc_attr($ezhp_index); ?>">
+                            <td style="text-align: center;">
+                            <?php $ezhp_page_exists = isset($ezhp_existing_pages[$ezhp_page['slug']]); ?>
+                            <input type="checkbox" 
+                                   name="ezhp_pages[<?php echo esc_attr($ezhp_index); ?>][create]" 
+                                   class="ezhp-create-checkbox" 
+                                   <?php checked(!$ezhp_page_exists); ?>>
+                        </td>
+                            <td>
+                                <input type="text"
+                                    name="ezhp_pages[<?php echo esc_attr($ezhp_index); ?>][title]"
+                                    value="<?php echo esc_attr($ezhp_page['title']); ?>"
+                                    class="regular-text ezhp-title-input"
+                                    style="width: 100%;">
+                            </td>
+                            <td>
+                            <input type="text" 
+                                   name="ezhp_pages[<?php echo esc_attr($ezhp_index); ?>][slug]" 
+                                   value="<?php echo esc_attr($ezhp_page['slug']); ?>" 
+                                   class="regular-text ezhp-slug-input" 
+                                   style="width: 100%;">
+                            <input type="hidden" 
+                                   name="ezhp_pages[<?php echo esc_attr($ezhp_index); ?>][block]" 
+                                   value="<?php echo esc_attr($ezhp_page['block']); ?>">
+                            <input type="hidden" 
+                                   name="ezhp_pages[<?php echo esc_attr($ezhp_index); ?>][sign]" 
+                                   value="<?php echo esc_attr($ezhp_page['sign']); ?>">
+                            <?php if ($ezhp_page_exists) : ?>
+                            <span class="ezhp-page-exists-badge" style="display: inline-block; margin-top: 4px; padding: 2px 6px; background: #dff0d8; color: #3c763d; font-size: 11px; border-radius: 3px;">
+                                <?php esc_html_e('Exists', 'ez-horoscope'); ?>
+                            </span>
+                            <?php endif; ?>
+                        </td>
+                            <td>
+                                <code><?php echo esc_html($ezhp_page['block']); ?></code>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 20px;">
+                <button type="button" class="button button-primary" id="ezhp-create-pages-btn">
+                    <?php esc_html_e('Create Pages', 'ez-horoscope'); ?>
+                </button>
+                <span id="ezhp-automation-spinner" class="spinner" style="float: none; margin-top: 0;"></span>
+            </p>
+
+            <div id="ezhp-automation-results" style="margin-top: 20px; max-width: 900px;"></div>
+
+            <!-- Results Modal -->
+            <div id="ezhp-automation-modal" class="ezhp-modal" style="display:none;">
+                <div class="ezhp-modal-overlay"></div>
+                <div class="ezhp-modal-container">
+                    <div class="ezhp-modal-header">
+                        <h2><?php esc_html_e('Pages Created', 'ez-horoscope'); ?></h2>
+                        <button type="button" class="ezhp-modal-close" aria-label="<?php esc_attr_e('Close', 'ez-horoscope'); ?>">&times;</button>
+                    </div>
+                    <div class="ezhp-modal-body">
+                        <div id="ezhp-modal-summary"></div>
+                        <table class="widefat striped" id="ezhp-modal-results-table">
+                            <thead>
+                                <tr>
+                                    <th><?php esc_html_e('Page Title', 'ez-horoscope'); ?></th>
+                                    <th><?php esc_html_e('Slug', 'ez-horoscope'); ?></th>
+                                    <th><?php esc_html_e('Status', 'ez-horoscope'); ?></th>
+                                    <th><?php esc_html_e('Actions', 'ez-horoscope'); ?></th>
+                                </tr>
+                            </thead>
+                            <tbody id="ezhp-modal-results-body">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="ezhp-modal-footer">
+                        <button type="button" class="button button-primary ezhp-modal-close"><?php esc_html_e('Close', 'ez-horoscope'); ?></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <script>
@@ -162,7 +436,7 @@ function ezhp_settings_page()
             if (savedTab && $(savedTab).length) {
                 showTab(savedTab);
             } else {
-                showTab('#ezhp-tab-horoscope'); // default to Horoscope if nothing saved
+                showTab('#ezhp-tab-automation');  // default to Horoscope if nothing saved
             }
         })(jQuery);
     </script>

@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.0
+Version: 2.2.2.1
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,8 +38,10 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.0' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.1' );
 }
+// Include Automation functionality (must be before settings page)
+require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-automation.php';
 // Include the tabbed settings page
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-settings-page.php';
 // Include Voice Agent functionality
@@ -170,6 +172,43 @@ if ( function_exists( 'ezhp_fs' ) ) {
             // Pass saved agentId to JS
             wp_localize_script( 'ezhp-voice-agent-admin', 'ezhpVoiceAgent', array(
                 'savedAgentId' => get_option( 'ezhp_voice_agent_id', '' ),
+            ) );
+            // Automation tab JS
+            wp_enqueue_script(
+                'ezhp-automation-admin',
+                plugins_url( '/js/automation.js', __FILE__ ),
+                array('jquery'),
+                EZHP_PLUGIN_VERSION,
+                true
+            );
+            // Pass AJAX URL, nonce, and translatable strings to JS
+            /* translators: %s: page title */
+            $ezhp_slug_required_text = __( 'Slug is required for: %s', 'ez-horoscope' );
+            /* translators: %s: page slug */
+            $ezhp_title_required_text = __( 'Title is required for: %s', 'ez-horoscope' );
+            /* translators: %d: number of pages created */
+            $ezhp_pages_created_text = __( '%d page(s) created successfully.', 'ez-horoscope' );
+            wp_localize_script( 'ezhp-automation-admin', 'ezhpAutomation', array(
+                'ajaxurl' => admin_url( 'admin-ajax.php' ),
+                'nonce'   => wp_create_nonce( 'ezhp_automation_nonce' ),
+                'strings' => array(
+                    'slugRequired'  => $ezhp_slug_required_text,
+                    'titleRequired' => $ezhp_title_required_text,
+                    'confirmCreate' => __( 'Are you sure you want to create the selected pages?', 'ez-horoscope' ),
+                    'pagesCreated'  => $ezhp_pages_created_text,
+                    'unknownError'  => __( 'An unknown error occurred.', 'ez-horoscope' ),
+                    'ajaxError'     => __( 'AJAX request failed', 'ez-horoscope' ),
+                    'resultsTitle'  => __( 'Results', 'ez-horoscope' ),
+                    'created'       => __( 'Created', 'ez-horoscope' ),
+                    'errors'        => __( 'Errors', 'ez-horoscope' ),
+                    'pageTitle'     => __( 'Page Title', 'ez-horoscope' ),
+                    'status'        => __( 'Status', 'ez-horoscope' ),
+                    'actions'       => __( 'Actions', 'ez-horoscope' ),
+                    'statusCreated' => __( 'Created', 'ez-horoscope' ),
+                    'statusError'   => __( 'Error', 'ez-horoscope' ),
+                    'view'          => __( 'View', 'ez-horoscope' ),
+                    'edit'          => __( 'Edit', 'ez-horoscope' ),
+                ),
             ) );
         }
     }
