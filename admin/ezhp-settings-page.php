@@ -143,14 +143,21 @@ function ezhp_settings_page()
             <h2><?php esc_html_e('Page Generator', 'ez-horoscope'); ?></h2>
 
             <?php
-            // Check for existing pages
-            $ezhp_default_slugs = array();
+            // Get the current language (default to English)
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading URL parameter for display purposes only, not processing form data
+            $ezhp_current_lang = isset($_GET['lang']) ? sanitize_text_field(wp_unslash($_GET['lang'])) : 'en';
+            
+            // Get page configurations for the current language
+            $ezhp_pages_config = array();
             $ezhp_existing_pages = array();
             $ezhp_existing_count = 0;
             
-            if (function_exists('ezhp_get_default_automation_slugs') && function_exists('ezhp_get_existing_automation_pages')) {
-                $ezhp_default_slugs = ezhp_get_default_automation_slugs();
-                $ezhp_existing_pages = ezhp_get_existing_automation_pages($ezhp_default_slugs);
+            if (function_exists('ezhp_get_automation_pages_config') && function_exists('ezhp_get_existing_automation_pages')) {
+                $ezhp_pages_config = ezhp_get_automation_pages_config($ezhp_current_lang);
+                
+                // Extract slugs from config to check for existing pages
+                $ezhp_config_slugs = array_column($ezhp_pages_config, 'slug');
+                $ezhp_existing_pages = ezhp_get_existing_automation_pages($ezhp_config_slugs);
                 $ezhp_existing_count = count($ezhp_existing_pages);
             }
             ?>
@@ -203,6 +210,75 @@ function ezhp_settings_page()
                 <?php esc_html_e('Uncheck any pages you don\'t want to create. If a page with the same slug already exists, a number will be appended (e.g., daily-horoscope-2).', 'ez-horoscope'); ?>
             </p>
 
+            <table class="form-table" role="presentation" style="max-width: 900px;">
+                <tr>
+                    <th scope="row">
+                        <label for="ezhp-language-select"><?php esc_html_e('Language', 'ez-horoscope'); ?></label>
+                    </th>
+                    <td>
+                        <?php
+                        $ezhp_languages = array(
+                            'en' => 'English',
+                            'ar' => 'العربية (Arabic)',
+                            'az' => 'Azərbaycan (Azerbaijani)',
+                            'bg' => 'Български (Bulgarian)',
+                            'bn' => 'বাংলা (Bengali)',
+                            'ca' => 'Català (Catalan)',
+                            'cs' => 'Čeština (Czech)',
+                            'da' => 'Dansk (Danish)',
+                            'de' => 'Deutsch (German)',
+                            'el' => 'Ελληνικά (Greek)',
+                            'eo' => 'Esperanto',
+                            'es' => 'Español (Spanish)',
+                            'et' => 'Eesti (Estonian)',
+                            'eu' => 'Euskara (Basque)',
+                            'fa' => 'فارسی (Persian)',
+                            'fi' => 'Suomi (Finnish)',
+                            'fr' => 'Français (French)',
+                            'ga' => 'Gaeilge (Irish)',
+                            'gl' => 'Galego (Galician)',
+                            'he' => 'עברית (Hebrew)',
+                            'hi' => 'हिन्दी (Hindi)',
+                            'hu' => 'Magyar (Hungarian)',
+                            'id' => 'Bahasa Indonesia (Indonesian)',
+                            'it' => 'Italiano (Italian)',
+                            'ja' => '日本語 (Japanese)',
+                            'ko' => '한국어 (Korean)',
+                            'lt' => 'Lietuvių (Lithuanian)',
+                            'lv' => 'Latviešu (Latvian)',
+                            'ms' => 'Bahasa Melayu (Malay)',
+                            'nb' => 'Norsk Bokmål (Norwegian)',
+                            'nl' => 'Nederlands (Dutch)',
+                            'pl' => 'Polski (Polish)',
+                            'pt' => 'Português (Portuguese)',
+                            'ro' => 'Română (Romanian)',
+                            'ru' => 'Русский (Russian)',
+                            'sk' => 'Slovenčina (Slovak)',
+                            'sl' => 'Slovenščina (Slovenian)',
+                            'sq' => 'Shqip (Albanian)',
+                            'sv' => 'Svenska (Swedish)',
+                            'th' => 'ไทย (Thai)',
+                            'tl' => 'Tagalog (Filipino)',
+                            'tr' => 'Türkçe (Turkish)',
+                            'uk' => 'Українська (Ukrainian)',
+                            'ur' => 'اردو (Urdu)',
+                            'zh' => '中文 (Chinese)',
+                        );
+                        ?>
+                        <select id="ezhp-language-select" name="ezhp_language" style="min-width: 250px;">
+                            <?php foreach ($ezhp_languages as $ezhp_lang_code => $ezhp_lang_name) : ?>
+                                <option value="<?php echo esc_attr($ezhp_lang_code); ?>" <?php selected($ezhp_lang_code, $ezhp_current_lang); ?>>
+                                    <?php echo esc_html($ezhp_lang_name); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="description">
+                            <?php esc_html_e('Select the language for the horoscope content and page headings.', 'ez-horoscope'); ?>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+
             <div id="ezhp-automation-messages"></div>
 
             <p style="margin-top: 20px; margin-bottom: 10px;">
@@ -222,113 +298,7 @@ function ezhp_settings_page()
                 </thead>
                 <tbody id="ezhp-automation-grid">
                     <?php
-                    $ezhp_pages_to_create = array(
-                        array(
-                            'title' => __('Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'daily-horoscope',
-                            'block' => 'horoscope-summaries',
-                            'sign'  => '',
-                        ),
-                        array(
-                            'title' => __('Aries Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'aries-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'aries',
-                        ),
-                        array(
-                            'title' => __('Taurus Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'taurus-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'taurus',
-                        ),
-                        array(
-                            'title' => __('Gemini Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'gemini-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'gemini',
-                        ),
-                        array(
-                            'title' => __('Cancer Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'cancer-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'cancer',
-                        ),
-                        array(
-                            'title' => __('Leo Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'leo-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'leo',
-                        ),
-                        array(
-                            'title' => __('Virgo Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'virgo-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'virgo',
-                        ),
-                        array(
-                            'title' => __('Libra Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'libra-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'libra',
-                        ),
-                        array(
-                            'title' => __('Scorpio Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'scorpio-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'scorpio',
-                        ),
-                        array(
-                            'title' => __('Sagittarius Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'sagittarius-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'sagittarius',
-                        ),
-                        array(
-                            'title' => __('Capricorn Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'capricorn-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'capricorn',
-                        ),
-                        array(
-                            'title' => __('Aquarius Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'aquarius-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'aquarius',
-                        ),
-                        array(
-                            'title' => __('Pisces Daily Horoscope', 'ez-horoscope'),
-                            'slug'  => 'pisces-daily-horoscope',
-                            'block' => 'daily-horoscope',
-                            'sign'  => 'pisces',
-                        ),
-                        array(
-                            'title' => __('Chinese Horoscope', 'ez-horoscope'),
-                            'slug'  => 'chinese-horoscope',
-                            'block' => 'chinese-horoscope',
-                            'sign'  => '',
-                        ),
-                        array(
-                            'title' => __('Numerology', 'ez-horoscope'),
-                            'slug'  => 'numerology',
-                            'block' => 'numerology',
-                            'sign'  => '',
-                        ),
-                        array(
-                            'title' => __('Tarot Reading', 'ez-horoscope'),
-                            'slug'  => 'tarot-reading',
-                            'block' => 'tarot-3card-spread',
-                            'sign'  => '',
-                        ),
-                      
-                        array(
-                            'title' => __('Zodiac Compatibility', 'ez-horoscope'),
-                            'slug'  => 'zodiac-compatibility',
-                            'block' => 'zodiac-compatibility',
-                            'sign'  => '',
-                        ),
-                    );
-
-                    foreach ($ezhp_pages_to_create as $ezhp_index => $ezhp_page) :
+                    foreach ($ezhp_pages_config as $ezhp_index => $ezhp_page) :
                     ?>
                         <tr data-index="<?php echo esc_attr($ezhp_index); ?>">
                             <td style="text-align: center;">

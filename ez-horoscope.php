@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.1
+Version: 2.2.2.2
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.1' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.2' );
 }
 // Include Automation functionality (must be before settings page)
 require_once plugin_dir_path( __FILE__ ) . 'admin/ezhp-automation.php';
@@ -188,10 +188,14 @@ if ( function_exists( 'ezhp_fs' ) ) {
             $ezhp_title_required_text = __( 'Title is required for: %s', 'ez-horoscope' );
             /* translators: %d: number of pages created */
             $ezhp_pages_created_text = __( '%d page(s) created successfully.', 'ez-horoscope' );
+            // Get current language from URL parameter
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading URL parameter for display purposes only, not processing form data
+            $ezhp_current_lang = ( isset( $_GET['lang'] ) ? sanitize_text_field( wp_unslash( $_GET['lang'] ) ) : 'en' );
             wp_localize_script( 'ezhp-automation-admin', 'ezhpAutomation', array(
-                'ajaxurl' => admin_url( 'admin-ajax.php' ),
-                'nonce'   => wp_create_nonce( 'ezhp_automation_nonce' ),
-                'strings' => array(
+                'ajaxurl'  => admin_url( 'admin-ajax.php' ),
+                'nonce'    => wp_create_nonce( 'ezhp_automation_nonce' ),
+                'language' => $ezhp_current_lang,
+                'strings'  => array(
                     'slugRequired'  => $ezhp_slug_required_text,
                     'titleRequired' => $ezhp_title_required_text,
                     'confirmCreate' => __( 'Are you sure you want to create the selected pages?', 'ez-horoscope' ),

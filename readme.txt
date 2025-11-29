@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.1
+Stable tag: 2.2.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Astrologically accurate horoscopes with cosmic insights, advice, birth charts, a
 **Transform Your WordPress Site with Outstanding Astrology Content**
 Everything you need to create fantastic astrology, tarot, and numerology content with accurate and engaging horoscopes updated daily.
 
-⏱️ Quick setup – live in minutes.  Includes automation to generate all horoscope pages with one button click.
+⏱️ Quick setup – live in minutes.  Includes automation to generate all horoscope pages in the language of your choice with one button click.
 🔮 Seamlessly integrates horoscopes, tarot readings, and numerology insights
 🎨 Customize the look and feel to match your site
 🌍 Horoscope content available in 45+ languages
@@ -210,12 +210,15 @@ The horoscope content is updated daily, ensuring fresh horoscopes are always dis
 Yes, the iframe containing the horoscope content adjusts to fit mobile and desktop screens.
 
 = What languages are available? =
-We support 45 different languages.
+We support 43 different languages.
 Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) page to see the supported languages and language codes
 Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.2.2 =
+* Added localization for automation.
+
 = 2.2.2.1 =
 * Tested in WordPress 6.9
 * Added Automation that generates 17 pages of horoscope content, including horoscope summaries, 12 daily horoscopes, Chinese horoscope, Numerology, Zodiac Compatibility.

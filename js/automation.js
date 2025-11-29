@@ -131,6 +131,13 @@
         }
 
         /**
+         * Get selected language
+         */
+        function getSelectedLanguage() {
+            return $('#ezhp-language-select').val() || 'en';
+        }
+
+        /**
          * Show a message in the messages area
          */
         function showMessage(type, message) {
@@ -265,7 +272,8 @@
                 data: {
                     action: 'ezhp_create_pages',
                     nonce: ezhpAutomation.nonce,
-                    pages: pages
+                    pages: pages,
+                    language: getSelectedLanguage()
                 },
                 success: function(response) {
                     if (response.success) {
@@ -309,6 +317,27 @@
          */
         $('.ezhp-slug-input, .ezhp-title-input').on('input', function() {
             $(this).css('border-color', '');
+        });
+
+        /**
+         * Handle language change - reload page with new language parameter
+         */
+        $('#ezhp-language-select').on('change', function() {
+            var selectedLang = $(this).val();
+            var currentUrl = window.location.href;
+            
+            // Remove existing lang parameter if present
+            var baseUrl = currentUrl.split('?')[0];
+            var params = new URLSearchParams(window.location.search);
+            
+            // Set the new language
+            params.set('lang', selectedLang);
+            
+            // Keep the user on the automation tab
+            localStorage.setItem('ezhp-active-tab', '#ezhp-tab-automation');
+            
+            // Reload with new language
+            window.location.href = baseUrl + '?' + params.toString();
         });
     });
 })(jQuery);
