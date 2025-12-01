@@ -1,6 +1,11 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('tarot-3card-spread', $attributes);
+}
+
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
 
 ?>

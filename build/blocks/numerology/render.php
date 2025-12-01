@@ -1,6 +1,11 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('numerology', $attributes);
+}
+
 echo "<!-- NUMEROLOGY BLOCK ACTIVE -->";
 
 /* ---------------------------------------------------------

@@ -1,6 +1,11 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('daily-horoscope', $attributes);
+}
+
 // 🔹 Sanitize inputs
 $ezhp_sign     = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
@@ -19,6 +24,8 @@ $ezhp_cache_key = 'ezhp_daily_' . md5(
     ($attributes['heroImageMaxWidth'] ?? '') . '_' .
     ($attributes['suppressHeading'] ?? '')
 );
+
+
 
 
 // 🔹 Try cached data first (after key built with all hero settings)

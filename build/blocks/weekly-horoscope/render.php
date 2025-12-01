@@ -1,9 +1,16 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('weekly-horoscope', $attributes);
+}
+
+
 $ezhp_sign = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
 $ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
+
 
 $ezhp_api_url = sprintf(
     'https://api.ezhoroscope.com/api/Horoscope/western-weekly?zodiacSign=%s&apikey=%s&language=%s',

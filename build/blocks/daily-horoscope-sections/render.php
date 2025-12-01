@@ -1,6 +1,11 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('horoscope-section', $attributes);
+}
+
 $ezhp_sign     = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_section  = sanitize_text_field($attributes['section'] ?? 'guidance');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');

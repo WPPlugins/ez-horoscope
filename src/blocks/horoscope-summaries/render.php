@@ -4,6 +4,11 @@
  */
 defined('ABSPATH') || exit;
 
+// Track block usage (first render only)
+if (function_exists('ezhp_track_block_usage')) {
+    ezhp_track_block_usage('horoscope-summaries', $attributes);
+}
+
 /*
 |--------------------------------------------------------------------------
 | Allowed HTML Tags for wp_kses (includes inline styles)

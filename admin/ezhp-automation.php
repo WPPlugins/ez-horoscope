@@ -8,6 +8,153 @@ if (! defined('ABSPATH')) {
 add_action('wp_ajax_ezhp_create_pages', 'ezhp_ajax_create_pages');
 
 /**
+ * Track block usage (first render only per block type per site)
+ *
+ * @param string $ezhp_block_name The block name (e.g., "daily-horoscope").
+ * @param array  $ezhp_attributes The block attributes.
+ * @return void
+ */
+function ezhp_track_block_usage($ezhp_block_name, $ezhp_attributes = array())
+{
+    // Option name to track which blocks have been recorded
+    $ezhp_option_name = 'ezhp_tracked_blocks';
+    
+    // Get already tracked blocks
+    $ezhp_tracked_blocks = get_option($ezhp_option_name, array());
+    
+    // Skip if this block type has already been tracked
+    if (in_array($ezhp_block_name, $ezhp_tracked_blocks, true)) {
+        return;
+    }
+    
+    // Get the activation GUID
+    $ezhp_activation_guid = get_option('ezhp_horoscope_activation_guid', '');
+    
+    // Skip tracking if no activation GUID
+    if (empty($ezhp_activation_guid)) {
+        return;
+    }
+    
+    // Build tracking data based on block type
+    $ezhp_event_data = array();
+    
+    switch ($ezhp_block_name) {
+        case 'daily-horoscope':
+        case 'weekly-horoscope':
+            $ezhp_event_data = array(
+                'sign'     => isset($ezhp_attributes['sign']) ? $ezhp_attributes['sign'] : 'aries',
+                'language' => isset($ezhp_attributes['language']) ? $ezhp_attributes['language'] : 'en',
+            );
+            break;
+            
+        case 'horoscope-summaries':
+        case 'chinese-horoscope':
+        case 'numerology':
+        case 'tarot-3card-spread':
+        case 'zodiac-compatibility':
+        case 'birth-chart':
+            $ezhp_event_data = array(
+                'language' => isset($ezhp_attributes['language']) ? $ezhp_attributes['language'] : 'en',
+            );
+            break;
+            
+        default:
+            $ezhp_event_data = array();
+    }
+    
+    // Prepare the tracking data
+    $ezhp_tracking_data = array(
+        'activationGuid' => $ezhp_activation_guid,
+        'eventType'      => 'Block',
+        'eventAction'    => 'FirstRender',
+        'eventValue'     => $ezhp_block_name,
+        'eventData'      => wp_json_encode($ezhp_event_data),
+        'domainName'     => get_site_url(),
+        'pluginVersion'  => defined('EZHP_PLUGIN_VERSION') ? EZHP_PLUGIN_VERSION : null,
+    );
+    
+    // Send the tracking request (non-blocking)
+    $ezhp_response = wp_remote_post('https://www.enneagramzoom.com/api/PluginUsageTracking', array(
+        'method'    => 'POST',
+        'body'      => wp_json_encode($ezhp_tracking_data),
+        'headers'   => array(
+            'Content-Type' => 'application/json',
+        ),
+        'timeout'   => 5,
+        'blocking'  => false,
+    ));
+    
+    // Mark this block as tracked (even if request fails, to avoid repeated attempts)
+    $ezhp_tracked_blocks[] = $ezhp_block_name;
+    update_option($ezhp_option_name, $ezhp_tracked_blocks);
+}
+
+/**
+ * Send tracking event to the API
+ *
+ * @param string $ezhp_event_type The event type (e.g., "Automation").
+ * @param string $ezhp_event_action The event action (e.g., "PagesCreated").
+ * @param string $ezhp_event_value Optional event value.
+ * @param array  $ezhp_event_data Optional additional data.
+ * @return bool True if successful, false otherwise.
+ */
+function ezhp_track_usage_event($ezhp_event_type, $ezhp_event_action, $ezhp_event_value = null, $ezhp_event_data = null)
+{
+    // Get the activation GUID
+    $ezhp_activation_guid = get_option('ezhp_horoscope_activation_guid', '');
+    
+    // Skip tracking if no activation GUID
+    if (empty($ezhp_activation_guid)) {
+        return false;
+    }
+    
+    // Prepare the tracking data
+    $ezhp_tracking_data = array(
+        'activationGuid' => $ezhp_activation_guid,
+        'eventType'      => $ezhp_event_type,
+        'eventAction'    => $ezhp_event_action,
+        'eventValue'     => $ezhp_event_value,
+        'eventData'      => $ezhp_event_data ? wp_json_encode($ezhp_event_data) : null,
+        'domainName'     => get_site_url(),
+        'pluginVersion'  => defined('EZHP_PLUGIN_VERSION') ? EZHP_PLUGIN_VERSION : null,
+    );
+    
+    // Send the tracking request
+    $ezhp_response = wp_remote_post('https://www.enneagramzoom.com/api/PluginUsageTracking', array(
+        'method'  => 'POST',
+        'body'    => wp_json_encode($ezhp_tracking_data),
+        'headers' => array(
+            'Content-Type' => 'application/json',
+        ),
+        'timeout' => 10,
+    ));
+    
+    // Check if request was successful
+    if (is_wp_error($ezhp_response)) {
+        return false;
+    }
+    
+    $ezhp_response_code = wp_remote_retrieve_response_code($ezhp_response);
+    return $ezhp_response_code >= 200 && $ezhp_response_code < 300;
+}
+
+
+/**
+ * Get default zodiac image URL
+ *
+ * @param string $ezhp_sign The zodiac sign (lowercase).
+ * @return string Image URL.
+ */
+function ezhp_get_default_zodiac_image_url( $ezhp_sign ) {
+    if ( ! defined( 'EZHP_PLUGIN_URL' ) ) {
+        return '';
+    }
+    
+    $ezhp_sign_lower = strtolower( $ezhp_sign );
+    return EZHP_PLUGIN_URL . 'assets/images/zodiac/ez-' . $ezhp_sign_lower . '.jpg';
+}
+
+/**
  * Get translated heading text for automation pages
  *
  * @param string $ezhp_key The heading key (chinese-horoscope, numerology, tarot-reading, zodiac-compatibility).
@@ -1124,6 +1271,29 @@ function ezhp_ajax_create_pages()
         }
     }
 
+    // Track usage if pages were created
+    if ($ezhp_created_count > 0) {
+        // Collect created page slugs for tracking
+        $ezhp_created_slugs = array();
+        foreach ($ezhp_results as $ezhp_result) {
+            if ($ezhp_result['status'] === 'created' && !empty($ezhp_result['slug'])) {
+                $ezhp_created_slugs[] = $ezhp_result['slug'];
+            }
+        }
+        
+        // Send tracking event
+        ezhp_track_usage_event(
+            'Automation',
+            'PagesCreated',
+            $ezhp_language,
+            array(
+                'pagesCreated' => $ezhp_created_count,
+                'language'     => $ezhp_language,
+                'pages'        => $ezhp_created_slugs,
+            )
+        );
+    }
+
     wp_send_json_success(array(
         'results' => $ezhp_results,
         'summary' => array(
@@ -1191,11 +1361,10 @@ function ezhp_slug_exists($ezhp_slug)
  * @param string $ezhp_language Language code for the block content.
  * @return string Block content.
  */
-function ezhp_build_block_content($ezhp_block_type, $ezhp_sign, $ezhp_sign_slugs, $ezhp_language = 'en')
-{
-    switch ($ezhp_block_type) {
+function ezhp_build_block_content( $ezhp_block_type, $ezhp_sign, $ezhp_sign_slugs, $ezhp_language = 'en' ) {
+    switch ( $ezhp_block_type ) {
         case 'horoscope-summaries':
-            $ezhp_attributes = array('language' => $ezhp_language);
+            $ezhp_attributes = array( 'language' => $ezhp_language );
             
             // Add link attributes for each zodiac sign
             $ezhp_signs = array(
@@ -1203,59 +1372,63 @@ function ezhp_build_block_content($ezhp_block_type, $ezhp_sign, $ezhp_sign_slugs
                 'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces'
             );
             
-            foreach ($ezhp_signs as $ezhp_sign_name) {
-                $ezhp_link_key = 'link' . ucfirst($ezhp_sign_name);
-                if (isset($ezhp_sign_slugs[$ezhp_sign_name])) {
-                    $ezhp_attributes[$ezhp_link_key] = '/' . $ezhp_sign_slugs[$ezhp_sign_name] . '/';
+            foreach ( $ezhp_signs as $ezhp_sign_name ) {
+                // Add link attribute
+                $ezhp_link_key = 'link' . ucfirst( $ezhp_sign_name );
+                if ( isset( $ezhp_sign_slugs[ $ezhp_sign_name ] ) ) {
+                    $ezhp_attributes[ $ezhp_link_key ] = '/' . $ezhp_sign_slugs[ $ezhp_sign_name ] . '/';
                 }
+                
+                // Add image attribute
+                $ezhp_image_key = 'image' . ucfirst( $ezhp_sign_name );
+                $ezhp_attributes[ $ezhp_image_key ] = ezhp_get_default_zodiac_image_url( $ezhp_sign_name );
             }
             
-            return '<!-- wp:ezhoroscope/horoscope-summaries ' . wp_json_encode($ezhp_attributes) . ' /-->';
+            return '<!-- wp:ezhoroscope/horoscope-summaries ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'daily-horoscope':
             $ezhp_attributes = array(
-                'sign'     => $ezhp_sign,
-                'language' => $ezhp_language,
+                'sign'        => $ezhp_sign,
+                'language'    => $ezhp_language,
+                'heroImageUrl' => ezhp_get_default_zodiac_image_url( $ezhp_sign ),
             );
-            return '<!-- wp:ezhoroscope/daily-horoscope ' . wp_json_encode($ezhp_attributes) . ' /-->';
+            return '<!-- wp:ezhoroscope/daily-horoscope ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'chinese-horoscope':
-            $ezhp_attributes = array('language' => $ezhp_language);
-            $ezhp_heading_text = ezhp_get_translated_heading('chinese-horoscope', $ezhp_language);
+            $ezhp_attributes = array( 'language' => $ezhp_language );
+            $ezhp_heading_text = ezhp_get_translated_heading( 'chinese-horoscope', $ezhp_language );
             return '<!-- wp:heading {"level":1} -->' . "\n" .
-                   '<h1 class="wp-block-heading">' . esc_html($ezhp_heading_text) . '</h1>' . "\n" .
+                   '<h1 class="wp-block-heading">' . esc_html( $ezhp_heading_text ) . '</h1>' . "\n" .
                    '<!-- /wp:heading -->' . "\n\n" .
-                   '<!-- wp:ezhoroscope/chinese-horoscope ' . wp_json_encode($ezhp_attributes) . ' /-->';
+                   '<!-- wp:ezhoroscope/chinese-horoscope ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'numerology':
-            $ezhp_attributes = array('language' => $ezhp_language);
-            $ezhp_heading_text = ezhp_get_translated_heading('numerology', $ezhp_language);
+            $ezhp_attributes = array( 'language' => $ezhp_language );
+            $ezhp_heading_text = ezhp_get_translated_heading( 'numerology', $ezhp_language );
             return '<!-- wp:heading {"level":1} -->' . "\n" .
-                   '<h1 class="wp-block-heading">' . esc_html($ezhp_heading_text) . '</h1>' . "\n" .
+                   '<h1 class="wp-block-heading">' . esc_html( $ezhp_heading_text ) . '</h1>' . "\n" .
                    '<!-- /wp:heading -->' . "\n\n" .
-                   '<!-- wp:ezhoroscope/numerology ' . wp_json_encode($ezhp_attributes) . ' /-->';
+                   '<!-- wp:ezhoroscope/numerology ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'tarot-3card-spread':
-            $ezhp_attributes = array('language' => $ezhp_language);
-            $ezhp_heading_text = ezhp_get_translated_heading('tarot-reading', $ezhp_language);
+            $ezhp_attributes = array( 'language' => $ezhp_language );
+            $ezhp_heading_text = ezhp_get_translated_heading( 'tarot-reading', $ezhp_language );
             return '<!-- wp:heading {"level":1} -->' . "\n" .
-                   '<h1 class="wp-block-heading">' . esc_html($ezhp_heading_text) . '</h1>' . "\n" .
+                   '<h1 class="wp-block-heading">' . esc_html( $ezhp_heading_text ) . '</h1>' . "\n" .
                    '<!-- /wp:heading -->' . "\n\n" .
-                   '<!-- wp:ezhoroscope/tarot-3card-spread ' . wp_json_encode($ezhp_attributes) . ' /-->';
+                   '<!-- wp:ezhoroscope/tarot-3card-spread ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'zodiac-compatibility':
-            $ezhp_attributes = array('language' => $ezhp_language);
-            $ezhp_heading_text = ezhp_get_translated_heading('zodiac-compatibility', $ezhp_language);
+            $ezhp_attributes = array( 'language' => $ezhp_language );
+            $ezhp_heading_text = ezhp_get_translated_heading( 'zodiac-compatibility', $ezhp_language );
             return '<!-- wp:heading {"level":1} -->' . "\n" .
-                   '<h1 class="wp-block-heading">' . esc_html($ezhp_heading_text) . '</h1>' . "\n" .
+                   '<h1 class="wp-block-heading">' . esc_html( $ezhp_heading_text ) . '</h1>' . "\n" .
                    '<!-- /wp:heading -->' . "\n\n" .
-                   '<!-- wp:ezhoroscope/zodiac-compatibility ' . wp_json_encode($ezhp_attributes) . ' /-->';
+                   '<!-- wp:ezhoroscope/zodiac-compatibility ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         default:
             return '';
     }
-
- 
 }
 
    /**

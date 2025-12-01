@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.2
+Stable tag: 2.2.2.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,7 +152,9 @@ The following links are to pages on our site and are examples of the content, gr
 By activating this plugin, you agree to share the following data with us:
 - The URL of the website where the plugin is activated.
 - The date and time of plugin activation.
-This data is used solely for tracking plugin activations and improving our services. We do not collect any personal user information.
+- The block name and parameters when one of our blocks is first added to a page.
+- Usage of the page generator including which pages were generated.
+This data is used solely for tracking plugin activations, functionality adoption, and improving our services. We do not collect any personal user information.
 
 For more information, please see our privacy policy at:
 https://www.enneagramzoom.com/Home/Privacy
@@ -216,6 +218,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.2.3 =
+* Added default zodiac images for horoscope summaries and daily horoscope page generation.
+
 = 2.2.2.2 =
 * Added localization for automation.
 
@@ -276,7 +281,3 @@ Language translation for sun sign compatibility coming soon.
 * Initial release of the EZ Horoscope Plugin.
 * Display daily horoscope content via an iframe.
 
-== Upgrade Notice ==
-
-= 1.8 =
-Premium version users - Please upgrade to version 1.8 for new features including Tarot Cards and Numerology.
