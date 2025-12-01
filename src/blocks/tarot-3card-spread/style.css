@@ -15,20 +15,16 @@
     margin-bottom: 10px;
 }
 
+/* FIX: Remove theme's gold background from header area */
+.ez-tarot-spread .header-area {
+    background: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
 .ez-tarot-spread .header-area h1 {
     font-size: 1.8rem;
     margin-bottom: 10px;
-}
-
-/* Allow buttons to inherit the theme completely */
-.ez-tarot-spread button {
-    all: unset;
-    cursor: pointer;
-}
-
-/* Restore minimal accessibility */
-.ez-tarot-spread button {
-    display: inline-block;
 }
 
 .selected-cards {
@@ -38,12 +34,41 @@
     justify-content: center;
 }
 
-.selected-slot {
+/* FIX: Consistent slot sizing (265px) for selected cards */
+.selected-slot,
+.ez-tarot-spread .selected-slot {
     border: 1px solid #ddd;
     padding: 10px;
     border-radius: 6px;
-    width: 150px;
+    width: 265px !important;
+    min-width: 265px !important;
+    max-width: 265px !important;
     text-align: center;
+}
+
+/* FIX: Constrain images inside slots */
+.ez-tarot-spread .selected-slot img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* FIX: Prevent mid-word breaks in card names */
+.ez-tarot-spread .selected-slot h3 {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+}
+
+/* Bold the Past / Present / Future labels */
+.ez-tarot-spread .position-label,
+.ez-tarot-spread .selected-slot .position-label,
+.selected-slot .position-label,
+.position-label {
+    font-weight: 700 !important;
+    font-weight: bold !important;
 }
 
 .reading-container {
@@ -69,6 +94,7 @@
     pointer-events: auto;
     transform-origin: center bottom;
     transition: transform 0.6s ease;
+    --tarot-base-transform: none;
 }
 
 /* ------------------------------------------
@@ -127,31 +153,29 @@
     }
 
     .selected-cards {
-        margin-top: 0 !important;          /* was 20 or 40 */
-        transform: translateY(-110px);     /* pull upward */
-        gap: 6px !important;               /* ⭐ NEW: tighten spacing between slots */
-        flex-direction: column !important; /* ⭐ ensure vertical stacking */
-        align-items: center !important;    /* center slots */
+        margin-top: 0 !important;
+        transform: translateY(-110px);
+        gap: 6px !important;
+        flex-direction: column !important;
+        align-items: center !important;
     }
 
-    /* unify both selected-slot blocks into one + add required changes */
-    .selected-slot {
+    /* FIX: Mobile slot sizing override */
+    .selected-slot,
+    .ez-tarot-spread .selected-slot {
         margin-top: 0 !important;
-
-        /* ⭐ NEW: allow wider slots */
         width: 95% !important;  
-        max-width: 360px;
-
-        /* ⭐ NEW: center them and tighten vertical spacing */
+        max-width: 360px !important;
+        min-width: unset !important;
         margin-left: auto;
         margin-right: auto;
-        margin-bottom: 4px !important;   /* tighten spacing further */
+        margin-bottom: 4px !important;
     }
 
     /* prevent mid-word breaks */
     .selected-slot div {
         white-space: normal !important;
-        word-break: normal !important;     /* ⭐ FIX: do not break inside words */
+        word-break: normal !important;
         overflow-wrap: break-word !important;  
         hyphens: none !important;
         line-height: 1.35;
@@ -159,25 +183,18 @@
     }
 }
 
-
 /* Raise Past / Present / Future slots on DESKTOP */
 @media (min-width: 601px) {
     .selected-cards {
         margin-top: 0 !important;
-        /* remove the big gap */
         transform: translateY(-150px);
-        /* pull upward */
     }
 }
 
 /* ⭐ TRUE VISIBLE TAROT CLICK FEEDBACK ⭐ */
 
-.card {
-    --tarot-base-transform: none; /* default fallback */
-}
-
 /* We dynamically store the card's actual fan transform before animating */
-.ez-card-click-feedback {
+.ez-tarot-spread .ez-card-click-feedback {
     animation: ez-tarot-click 0.42s ease-out forwards;
 }
 
@@ -203,6 +220,3 @@
         filter: brightness(1.2);
     }
 }
-
-
-
