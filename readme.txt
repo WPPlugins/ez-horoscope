@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.4
+Stable tag: 2.2.2.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -218,6 +218,9 @@ Language translation for sun sign compatibility coming soon.
 
 
 == Changelog ==
+= 2.2.2.5 =
+* Fixes for Tarot.js errors.
+
 = 2.2.2.4 =
 * Fixes for Tarot card styling.
 

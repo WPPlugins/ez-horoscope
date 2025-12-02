@@ -1,6 +1,9 @@
 <?php
 defined('ABSPATH') || exit;
 
+// Enqueue tarot.js only when this block is rendered
+wp_enqueue_script('ezhp-tarot-js');
+
 // Track block usage (first render only)
 if (function_exists('ezhp_track_block_usage')) {
     ezhp_track_block_usage('tarot-3card-spread', $attributes);

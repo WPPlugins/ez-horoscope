@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.4
+Version: 2.2.2.5
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.4' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.5' );
 }
 if ( !defined( 'EZHP_PLUGIN_URL' ) ) {
     define( 'EZHP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -1035,11 +1035,11 @@ add_action( 'enqueue_block_assets', function () {
     }
 } );
 /**
- * Tarot JS + global variables (correct WordPress-safe version)
+ * Tarot JS + global variables (only register, enqueue from block render.php)
  */
 add_action( 'wp_enqueue_scripts', function () {
-    // Load main tarot script
-    wp_enqueue_script(
+    // Register (not enqueue) main tarot script
+    wp_register_script(
         'ezhp-tarot-js',
         plugins_url( 'js/tarot.js', __FILE__ ),
         array(),
