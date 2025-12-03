@@ -13,6 +13,10 @@
       "type": "boolean",
       "default": false
     },
+    "suppressPromotionalContent": {
+      "type": "boolean",
+      "default": false
+    },
     "heroImageUrl": {
       "type": "string",
       "default": ""

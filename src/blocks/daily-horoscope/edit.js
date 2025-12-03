@@ -15,6 +15,7 @@ export default function Edit({ attributes, setAttributes }) {
         sign = 'aries',
         language = 'en',
         suppressHeading = false,
+        suppressPromotionalContent = false,
         heroImageUrl = '',
         heroImageAlt = '',
         heroImageDisplayMode = 'background',
@@ -105,6 +106,12 @@ export default function Edit({ attributes, setAttributes }) {
                         label="Hide Horoscope Heading (H1)"
                         checked={suppressHeading}
                         onChange={(value) => setAttributes({ suppressHeading: !!value })}
+                    />
+                    <ToggleControl
+                        label="Hide Promotional Content"
+                        checked={suppressPromotionalContent}
+                        onChange={(value) => setAttributes({ suppressPromotionalContent: !!value })}
+                        help="Only available for premium subscribers."
                     />
                 </PanelBody>
 
@@ -255,7 +262,8 @@ export default function Edit({ attributes, setAttributes }) {
                             attributes.heroImageTextWrap,
                             attributes.heroImageOverlayOpacity,
                             attributes.heroImageOverlayColor,
-                            attributes.heroImageMaxWidth
+                            attributes.heroImageMaxWidth,
+                            attributes.suppressPromotionalContent
                         ].join('-')}
                     />
                 </div>

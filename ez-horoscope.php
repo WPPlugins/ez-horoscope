@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.5
+Version: 2.2.2.6
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.5' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.6' );
 }
 if ( !defined( 'EZHP_PLUGIN_URL' ) ) {
     define( 'EZHP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -1012,26 +1012,6 @@ add_action( 'init', function () {
     $ezhp_block_path = __DIR__ . '/build/blocks/zodiac-compatibility';
     if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
         register_block_type( $ezhp_block_path );
-    }
-} );
-add_action( 'wp_enqueue_scripts', function () {
-    wp_enqueue_script(
-        'ezhp-zodiac-compatibility-frontend',
-        plugin_dir_url( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js',
-        ['wp-element'],
-        filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js' ),
-        true
-    );
-} );
-add_action( 'enqueue_block_assets', function () {
-    if ( !is_admin() ) {
-        wp_enqueue_script(
-            'ezhp-zodiac-compatibility-frontend',
-            plugin_dir_url( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js',
-            ['wp-element'],
-            filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/zodiac-compatibility/frontend.js' ),
-            true
-        );
     }
 } );
 /**
