@@ -52,9 +52,118 @@
     "language": {
       "type": "string",
       "default": "en"
+    },
+    "cta1Enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta1Text": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1ImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1ImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1Url": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1LinkType": {
+      "type": "string",
+      "default": "button"
+    },
+    "cta1LinkText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1ImageClickable": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta1ElementId": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2Enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta2Text": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2ImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2ImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2Url": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2LinkType": {
+      "type": "string",
+      "default": "button"
+    },
+    "cta2LinkText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2ImageClickable": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta2ElementId": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3Enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta3Text": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3ImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3ImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3Url": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3LinkType": {
+      "type": "string",
+      "default": "button"
+    },
+    "cta3LinkText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3ImageClickable": {
+      "type": "boolean",
+      "default": false
+    },
+    "cta3ElementId": {
+      "type": "string",
+      "default": ""
     }
   },
   "editorScript": "file:./index.js",
+  "viewScript": "file:./frontend.js",
   "style": "file:./style-index.css",
   "render": "file:./render.php",
   "save": "file:./save.js"

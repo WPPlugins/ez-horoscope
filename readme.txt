@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.6
+Stable tag: 2.2.2.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,11 +121,11 @@ Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horosc
 - Complete control over page design
 - No affiliate promotions or links
 
-**Premium Content Features**
+**Premium Only Features**
 
-- Professional Tarot card readings (English, with more languages coming soon!)
-- Comprehensive Numerology calculations (English, with more languages coming soon!)
-- Sun Sign Compatibility Reports (English, with more languages coming soon!)
+- Disable promotional links
+- Add your own call to actions using images, links, and or buttons (Currently available for Daily Horoscope and Moon Phase)
+
 
 
 Your horoscope pages maintain professional accuracy while matching your site's unique style. All content updates automatically daily, ensuring fresh astrological insights for your visitors.
@@ -203,32 +203,56 @@ To display weekly horoscopes, use the **EZ Horoscope Weekly Horoscope Block**.
 == Frequently Asked Questions ==
 
 = Where can I access documentation? =
-Check out our website [ezhoroscope.com](https://ezhoroscope.com) . Each of the sample pages show the shortcodes used to display the content.
+Full documentation is available at [ezhoroscope.com](https://ezhoroscope.com).  
+Each sample page includes the shortcodes used to display horoscope content.
+
+= Why are there promotional links in the horoscope content? =
+The free version occasionally includes affiliate links or promotions.  
+This helps cover the cost of servers, API infrastructure, and ongoing development so we can continue offering high-quality horoscopes for free.
+
+= How do I remove the promotional links? =
+The premium version includes simple on/off switches in the block editor that let you disable all promotional links with a single click.
+
+= Can I add my own CTAs and affiliate links? =
+Yes! The premium version includes customizable CTA fields that allow you to insert your own affiliate URLs, product promotions, or internal links.
 
 = How often is the horoscope content updated? =
-The horoscope content is updated daily starting at 03:00 UTC time including translations, ensuring fresh horoscopes are always displayed.
+Horoscopes are updated every day starting at **03:00 UTC**, including translations.  
+Your visitors will always see fresh, up-to-date content.
 
 = Is the plugin mobile responsive? =
-Yes!
+Yes! All blocks are fully responsive and adapt naturally to mobile layouts.
 
-= How can I customize the look of the pages to match my theme? =
-Customization options are available in the block editor. You can add images set their alignment and text wrapping, hide headers, and more. 
-You can also use CSS, here is our [css guide](https://ezhoroscope.com/how-to-style-the-individual-daily-horoscope-pages/)
+= How can I customize the look to match my theme? =
+You can customize images, alignment, text wrapping, headings, and more directly in the block editor.  
+Additional styling can be applied via custom CSS—see our guide:  
+[Styling Daily Horoscope Pages](https://ezhoroscope.com/how-to-style-the-individual-daily-horoscope-pages/)
 
 = What languages are available? =
-We support 43 different languages.
-Visit our [ezhoroscope instructions](https://ezhoroscope.com/documentation/) page to see the supported languages and language codes
-Language translation for sun sign compatibility coming soon.
+We currently support **43 languages**.  
+Visit our documentation page for the full list of languages and codes:  
+[Supported Languages](https://ezhoroscope.com/documentation/)  
+Sun sign compatibility translations are coming soon.
 
 = What is an AI Voice Agent? =
-[AI voice agents](https://ezhoroscope.com/astrology-voice-ai-for-wordpress/) are conversational AIs that your users can talk to and get astrology readings and more.  
-See how we use them as course instructors for our [astrology course](https://ezhoroscope.com/astrology-course/) and build your own.
+[AI Voice Agents](https://ezhoroscope.com/astrology-voice-ai-for-wordpress/) are conversational assistants your visitors can speak to directly.  
+They can provide astrology readings, answer questions, guide users through courses, and more.  
+See how we use them in our [astrology course](https://ezhoroscope.com/astrology-course/)—you can build your own agent as well.
 
-= I don't see what I need, can you build it for me? =
-Yes! Create a support request in the [forum](https://wordpress.org/support/plugin/ez-horoscope/).  We are here to serve you!
+= I don't see what I need—can you build it for me? =
+Yes! We welcome feature requests.  
+Please submit your request in the support forum:  
+https://wordpress.org/support/plugin/ez-horoscope/  
+We’re here to help you create the perfect astrology experience for your site!
+
 
 
 == Changelog ==
+= 2.2.2.7 =
+* Added moon phase block.
+* Added CTA features for moon phase block and daily horoscope block.
+* Added unicode zodiac emoji symbols to zodiac compatibility.
+
 = 2.2.2.6 =
 * Internal fixes for multiple compatibility reports being generated.
 * Added suppress promotional content toggle to Daily Horoscope Block for premium users.

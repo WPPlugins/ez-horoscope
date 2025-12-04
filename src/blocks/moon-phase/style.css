@@ -1,0 +1,199 @@
+.ez-moon-phase-widget {
+    padding: 1.5rem;
+    border-radius: var(--wp--preset--radius--small, 8px);
+    background-color: var(--wp--preset--color--background, #fff);
+    color: var(--wp--preset--color--foreground, #333);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Moon phase display */
+.ez-moon-phase-display {
+    margin-bottom: 1.5rem;
+}
+
+.ez-moon-phase-image {
+    display: block;
+    margin: 0 auto 1rem auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.ez-moon-phase-emoji {
+    display: block;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.ez-moon-phase-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+    color: var(--wp--preset--color--foreground, #333);
+}
+
+/* Zodiac dropdown */
+.ez-moon-phase-zodiac-select {
+    margin-bottom: 1.5rem;
+}
+
+.ez-moon-zodiac-dropdown {
+    width: 100%;
+    max-width: 280px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--wp--preset--color--primary, #6b5ce7);
+    border-radius: 8px;
+    background-color: var(--wp--preset--color--background, #fff);
+    color: var(--wp--preset--color--foreground, #333);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ez-moon-zodiac-dropdown:hover {
+    border-color: var(--wp--preset--color--primary, #5a4bd1);
+}
+
+.ez-moon-zodiac-dropdown:focus {
+    outline: none;
+    border-color: var(--wp--preset--color--primary, #5a4bd1);
+    box-shadow: 0 0 0 3px rgba(107, 92, 231, 0.2);
+}
+
+/* Moon content container */
+.ez-moon-content-container {
+    text-align: left;
+}
+
+.ez-moon-content-loading {
+    text-align: center;
+    padding: 1rem;
+    color: var(--wp--preset--color--secondary, #666);
+    font-style: italic;
+}
+
+.ez-moon-content-result {
+    line-height: 1.7;
+}
+
+.ez-moon-content-result p {
+    margin-bottom: 1rem;
+}
+
+.ez-moon-content-result p:last-child {
+    margin-bottom: 0;
+}
+
+/* Error state */
+.ez-moon-phase-error {
+    padding: 1rem;
+    background-color: #fff3f3;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    color: #c62828;
+    text-align: center;
+}
+
+/* CTA styles */
+.ez-moon-cta {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background-color: transparent;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.ez-moon-cta-text {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--wp--preset--color--foreground, #333);
+}
+
+.ez-moon-cta-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 1rem auto;
+    border-radius: 8px;
+}
+
+.ez-moon-cta-image-link {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.ez-moon-cta-image-link img {
+    transition: opacity 0.2s ease;
+}
+
+.ez-moon-cta-image-link:hover img {
+    opacity: 0.9;
+}
+
+.ez-moon-cta-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ez-moon-cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ez-moon-cta-link {
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: underline;
+    color: var(--wp--preset--color--primary, #6b5ce7);
+}
+
+.ez-moon-cta-link:hover {
+    text-decoration: none;
+}
+
+/* RTL support for Arabic, Hebrew, Urdu, Persian */
+[dir="rtl"] .ez-moon-zodiac-dropdown,
+.ez-moon-phase-widget[data-language="ar"] .ez-moon-zodiac-dropdown,
+.ez-moon-phase-widget[data-language="he"] .ez-moon-zodiac-dropdown,
+.ez-moon-phase-widget[data-language="ur"] .ez-moon-zodiac-dropdown,
+.ez-moon-phase-widget[data-language="fa"] .ez-moon-zodiac-dropdown {
+    background-position: left 1rem center;
+    text-align: right;
+}
+
+.ez-moon-phase-widget[data-language="ar"] .ez-moon-content-result,
+.ez-moon-phase-widget[data-language="he"] .ez-moon-content-result,
+.ez-moon-phase-widget[data-language="ur"] .ez-moon-content-result,
+.ez-moon-phase-widget[data-language="fa"] .ez-moon-content-result {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .ez-moon-phase-widget {
+        padding: 1rem;
+    }
+
+    .ez-moon-zodiac-dropdown {
+        max-width: 100%;
+    }
+
+    .ez-moon-phase-text {
+        font-size: 1rem;
+    }
+
+    .ez-moon-cta {
+        padding: 1rem;
+    }
+}

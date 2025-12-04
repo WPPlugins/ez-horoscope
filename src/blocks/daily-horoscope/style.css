@@ -10,7 +10,6 @@
   margin-bottom: 0.5em;
 }
 
-/* --- HERO SECTION (background mode) --- */
 .ez-hero {
   position: relative;
   background-size: cover;
@@ -47,7 +46,6 @@
   z-index: 20;
 }
 
-/* --- INLINE HERO VARIANT (used when heroImageDisplayMode = "inline") --- */
 .ez-daily-inline-image {
   position: relative;
   display: inline-block;
@@ -61,7 +59,6 @@
   border-radius: 8px;
 }
 
-/* Inline overlay sits on top of image, preserving roundness */
 .ez-daily-inline-image .ez-hero-overlay {
   position: absolute;
   inset: 0;
@@ -70,16 +67,9 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-/* Restore normal flow for inline image wrapping */
 .ez-horoscope-block .ez-hero-text,
 .ez-horoscope-block .ez-daily-inline-image {
   display: block !important;
-}
-
-/* Ensure floated inline image actually wraps text */
-.ez-daily-inline-image img {
-  display: block;
-  height: auto;
 }
 
 .ez-daily-inline-image {
@@ -89,18 +79,13 @@
 .ez-hero-text::after {
   content: "";
   display: block;
-  clear: both; /* Clear floated image at end of text */
+  clear: both;
 }
-/* --------------------------------------------- */
-/* FIX: Enable text wrapping inside hero content  */
-/* --------------------------------------------- */
 
-/* Turn off flex layout inside .ez-hero when inline mode is used */
 .ez-horoscope-block .ez-hero.has-inline-image {
   display: block !important;
 }
 
-/* Ensure paragraphs flow around floated images */
 .ez-hero-text {
   display: block !important;
 }
@@ -109,12 +94,70 @@
   overflow: visible;
 }
 
-/* Clear floats after content */
-.ez-hero-text::after {
-  content: "";
-  display: block;
-  clear: both;
-}
 .ez-editor-bg-preview {
-    pointer-events: none;
+  pointer-events: none;
+}
+
+.ez-daily-cta {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background-color: transparent;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.ez-daily-cta-text {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--wp--preset--color--foreground, #333);
+}
+
+.ez-daily-cta-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1rem auto;
+  border-radius: 8px;
+}
+
+.ez-daily-cta-image-link {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.ez-daily-cta-image-link img {
+  transition: opacity 0.2s ease;
+}
+
+.ez-daily-cta-image-link:hover img {
+  opacity: 0.9;
+}
+
+.ez-daily-cta-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  background-color: var(--wp--preset--color--primary, #6b5ce7);
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ez-daily-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: #fff;
+}
+
+.ez-daily-cta-link {
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  color: var(--wp--preset--color--primary, #6b5ce7);
+}
+
+.ez-daily-cta-link:hover {
+  text-decoration: none;
 }
