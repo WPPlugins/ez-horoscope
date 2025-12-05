@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0
-Stable tag: 2.2.2.7
+Stable tag: 2.2.2.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -248,6 +248,9 @@ We’re here to help you create the perfect astrology experience for your site!
 
 
 == Changelog ==
+= 2.2.2.8 =
+* Added block options to control visibility of daily horoscope sections.
+
 = 2.2.2.7 =
 * Added moon phase block.
 * Added CTA features for moon phase block and daily horoscope block.

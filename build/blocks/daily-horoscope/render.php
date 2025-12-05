@@ -11,6 +11,24 @@ $ezhp_sign     = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
 $ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
 
+// Section visibility attributes
+$ezhp_show_hero       = isset($attributes['showHeroSection']) ? (bool) $attributes['showHeroSection'] : true;
+$ezhp_show_guidance   = isset($attributes['showGuidanceSection']) ? (bool) $attributes['showGuidanceSection'] : true;
+$ezhp_show_advice     = isset($attributes['showAdviceSection']) ? (bool) $attributes['showAdviceSection'] : true;
+$ezhp_show_conclusion = isset($attributes['showConclusionSection']) ? (bool) $attributes['showConclusionSection'] : true;
+
+// Planet visibility attributes
+$ezhp_show_moon    = isset($attributes['showMoonItem']) ? (bool) $attributes['showMoonItem'] : true;
+$ezhp_show_sun     = isset($attributes['showSunItem']) ? (bool) $attributes['showSunItem'] : true;
+$ezhp_show_mars    = isset($attributes['showMarsItem']) ? (bool) $attributes['showMarsItem'] : true;
+$ezhp_show_mercury = isset($attributes['showMercuryItem']) ? (bool) $attributes['showMercuryItem'] : true;
+$ezhp_show_jupiter = isset($attributes['showJupiterItem']) ? (bool) $attributes['showJupiterItem'] : true;
+$ezhp_show_venus   = isset($attributes['showVenusItem']) ? (bool) $attributes['showVenusItem'] : true;
+$ezhp_show_saturn  = isset($attributes['showSaturnItem']) ? (bool) $attributes['showSaturnItem'] : true;
+$ezhp_show_neptune = isset($attributes['showNeptuneItem']) ? (bool) $attributes['showNeptuneItem'] : true;
+$ezhp_show_uranus  = isset($attributes['showUranusItem']) ? (bool) $attributes['showUranusItem'] : true;
+$ezhp_show_pluto   = isset($attributes['showPlutoItem']) ? (bool) $attributes['showPlutoItem'] : true;
+
 // CTA attributes (sanitized)
 $ezhp_cta1_enabled         = !empty($attributes['cta1Enabled']);
 $ezhp_cta1_text            = sanitize_text_field($attributes['cta1Text'] ?? '');
@@ -57,6 +75,23 @@ $ezhp_cache_key_parts = $ezhp_sign . '_' .
     ($attributes['heroImageMaxWidth'] ?? '') . '_' .
     ($attributes['suppressHeading'] ?? '') . '_' .
     ($attributes['suppressPromotionalContent'] ?? '');
+
+// Add section visibility to cache key
+$ezhp_cache_key_parts .= '_' .
+    ($ezhp_show_hero ? '1' : '0') . '_' .
+    ($ezhp_show_guidance ? '1' : '0') . '_' .
+    ($ezhp_show_advice ? '1' : '0') . '_' .
+    ($ezhp_show_conclusion ? '1' : '0') . '_' .
+    ($ezhp_show_moon ? '1' : '0') . '_' .
+    ($ezhp_show_sun ? '1' : '0') . '_' .
+    ($ezhp_show_mars ? '1' : '0') . '_' .
+    ($ezhp_show_mercury ? '1' : '0') . '_' .
+    ($ezhp_show_jupiter ? '1' : '0') . '_' .
+    ($ezhp_show_venus ? '1' : '0') . '_' .
+    ($ezhp_show_saturn ? '1' : '0') . '_' .
+    ($ezhp_show_neptune ? '1' : '0') . '_' .
+    ($ezhp_show_uranus ? '1' : '0') . '_' .
+    ($ezhp_show_pluto ? '1' : '0');
 
 // Add CTA settings to cache key for premium users
 if ($ezhp_is_premium) {
@@ -241,6 +276,184 @@ if ($ezhp_is_premium) {
         $ezhp_html = preg_replace('/<div\s+[^>]*data-elementid\s*=\s*["\']cb-[^"\']*["\'][^>]*>.*?<\/div>/is', '', $ezhp_html);
         $ezhp_html = preg_replace('/<p\s+[^>]*data-elementid\s*=\s*["\']cb-[^"\']*["\'][^>]*>.*?<\/p>/is', '', $ezhp_html);
     }
+}
+
+// ———————————————————————————————
+// Section and Planet visibility using DOMDocument
+// ———————————————————————————————
+$ezhp_needs_dom_processing = !$ezhp_show_hero || !$ezhp_show_guidance || !$ezhp_show_advice || 
+    !$ezhp_show_conclusion || !$ezhp_show_moon || !$ezhp_show_sun || !$ezhp_show_mars || 
+    !$ezhp_show_mercury || !$ezhp_show_jupiter || !$ezhp_show_venus || !$ezhp_show_saturn || 
+    !$ezhp_show_neptune || !$ezhp_show_uranus || !$ezhp_show_pluto;
+
+if ($ezhp_needs_dom_processing) {
+    // Suppress DOMDocument warnings for HTML5 elements
+    $ezhp_libxml_previous_state = libxml_use_internal_errors(true);
+    
+    $ezhp_dom = new DOMDocument();
+    // Load HTML with UTF-8 encoding
+    $ezhp_dom->loadHTML(
+        '<?xml encoding="UTF-8">' . $ezhp_html,
+        LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+    );
+    
+    // Clear any libxml errors
+    libxml_clear_errors();
+    libxml_use_internal_errors($ezhp_libxml_previous_state);
+    
+    $ezhp_xpath = new DOMXPath($ezhp_dom);
+    
+    // Array of elements to remove
+    $ezhp_elements_to_remove = array();
+    
+    // ———————————————————————————————
+    // Section visibility
+    // ———————————————————————————————
+    
+    // Hide Hero Section
+    if (!$ezhp_show_hero) {
+        $ezhp_hero_sections = $ezhp_xpath->query('//section[contains(@class, "ez-hero")]');
+        foreach ($ezhp_hero_sections as $ezhp_node) {
+            $ezhp_elements_to_remove[] = $ezhp_node;
+        }
+    }
+    
+    // Hide Guidance Section
+    if (!$ezhp_show_guidance) {
+        $ezhp_guidance_node = $ezhp_dom->getElementById('guidance-section');
+        if ($ezhp_guidance_node) {
+            $ezhp_elements_to_remove[] = $ezhp_guidance_node;
+        }
+    }
+    
+    // Hide Advice Section
+    if (!$ezhp_show_advice) {
+        $ezhp_advice_node = $ezhp_dom->getElementById('advice-section');
+        if ($ezhp_advice_node) {
+            $ezhp_elements_to_remove[] = $ezhp_advice_node;
+        }
+    }
+    
+    // Hide Conclusion Section
+    if (!$ezhp_show_conclusion) {
+        $ezhp_conclusion_node = $ezhp_dom->getElementById('conclusion-section');
+        if ($ezhp_conclusion_node) {
+            $ezhp_elements_to_remove[] = $ezhp_conclusion_node;
+        }
+    }
+    
+    // ———————————————————————————————
+    // Planet visibility
+    // ———————————————————————————————
+    
+    // Hide Moon Item
+    if (!$ezhp_show_moon) {
+        $ezhp_moon_node = $ezhp_dom->getElementById('moon-item');
+        if ($ezhp_moon_node) {
+            $ezhp_elements_to_remove[] = $ezhp_moon_node;
+        }
+    }
+    
+    // Hide Sun Item
+    if (!$ezhp_show_sun) {
+        $ezhp_sun_node = $ezhp_dom->getElementById('sun-item');
+        if ($ezhp_sun_node) {
+            $ezhp_elements_to_remove[] = $ezhp_sun_node;
+        }
+    }
+    
+    // Hide Mars Item
+    if (!$ezhp_show_mars) {
+        $ezhp_mars_node = $ezhp_dom->getElementById('mars-item');
+        if ($ezhp_mars_node) {
+            $ezhp_elements_to_remove[] = $ezhp_mars_node;
+        }
+    }
+    
+    // Hide Mercury Item
+    if (!$ezhp_show_mercury) {
+        $ezhp_mercury_node = $ezhp_dom->getElementById('mercury-item');
+        if ($ezhp_mercury_node) {
+            $ezhp_elements_to_remove[] = $ezhp_mercury_node;
+        }
+    }
+    
+    // Hide Jupiter Item
+    if (!$ezhp_show_jupiter) {
+        $ezhp_jupiter_node = $ezhp_dom->getElementById('jupiter-item');
+        if ($ezhp_jupiter_node) {
+            $ezhp_elements_to_remove[] = $ezhp_jupiter_node;
+        }
+    }
+    
+    // Hide Venus Item
+    if (!$ezhp_show_venus) {
+        $ezhp_venus_node = $ezhp_dom->getElementById('venus-item');
+        if ($ezhp_venus_node) {
+            $ezhp_elements_to_remove[] = $ezhp_venus_node;
+        }
+    }
+    
+    // Hide Saturn Item
+    if (!$ezhp_show_saturn) {
+        $ezhp_saturn_node = $ezhp_dom->getElementById('saturn-item');
+        if ($ezhp_saturn_node) {
+            $ezhp_elements_to_remove[] = $ezhp_saturn_node;
+        }
+    }
+    
+    // Hide Neptune Item
+    if (!$ezhp_show_neptune) {
+        $ezhp_neptune_node = $ezhp_dom->getElementById('neptune-item');
+        if ($ezhp_neptune_node) {
+            $ezhp_elements_to_remove[] = $ezhp_neptune_node;
+        }
+    }
+    
+    // Hide Uranus Item
+    if (!$ezhp_show_uranus) {
+        $ezhp_uranus_node = $ezhp_dom->getElementById('uranus-item');
+        if ($ezhp_uranus_node) {
+            $ezhp_elements_to_remove[] = $ezhp_uranus_node;
+        }
+    }
+    
+    // Hide Pluto Item
+    if (!$ezhp_show_pluto) {
+        $ezhp_pluto_node = $ezhp_dom->getElementById('pluto-item');
+        if ($ezhp_pluto_node) {
+            $ezhp_elements_to_remove[] = $ezhp_pluto_node;
+        }
+    }
+    
+    // ———————————————————————————————
+    // Check if all planets hidden - remove flexbox section
+    // ———————————————————————————————
+    $ezhp_all_planets_hidden = !$ezhp_show_moon && !$ezhp_show_sun && !$ezhp_show_mars &&
+        !$ezhp_show_mercury && !$ezhp_show_jupiter && !$ezhp_show_venus &&
+        !$ezhp_show_saturn && !$ezhp_show_neptune && !$ezhp_show_uranus && !$ezhp_show_pluto;
+
+    if ($ezhp_all_planets_hidden) {
+        $ezhp_flexbox_sections = $ezhp_xpath->query('//section[contains(@class, "eztype-flexbox-section")]');
+        foreach ($ezhp_flexbox_sections as $ezhp_node) {
+            $ezhp_elements_to_remove[] = $ezhp_node;
+        }
+    }
+    
+    // ———————————————————————————————
+    // Remove all collected elements
+    // ———————————————————————————————
+    foreach ($ezhp_elements_to_remove as $ezhp_element) {
+        if ($ezhp_element && $ezhp_element->parentNode) {
+            $ezhp_element->parentNode->removeChild($ezhp_element);
+        }
+    }
+    
+    // Get the processed HTML back
+    $ezhp_html = $ezhp_dom->saveHTML();
+    
+    // Remove the XML declaration we added
+    $ezhp_html = preg_replace('/^<\?xml encoding="UTF-8"\?>\s*/i', '', $ezhp_html);
 }
 
 // ———————————————————————————————

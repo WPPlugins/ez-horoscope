@@ -26,6 +26,22 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageOverlayOpacity = 50,
         heroImageOverlayColor = 'black',
         heroImageMaxWidth = '40%',
+        // Section visibility
+        showHeroSection = true,
+        showGuidanceSection = true,
+        showAdviceSection = true,
+        showConclusionSection = true,
+        // Planet visibility
+        showMoonItem = true,
+        showSunItem = true,
+        showMarsItem = true,
+        showMercuryItem = true,
+        showJupiterItem = true,
+        showVenusItem = true,
+        showSaturnItem = true,
+        showNeptuneItem = true,
+        showUranusItem = true,
+        showPlutoItem = true,
         // CTA 1
         cta1Enabled = false,
         cta1Text = '',
@@ -92,6 +108,20 @@ export default function Edit({ attributes, setAttributes }) {
         fontSize: '12px'
     };
 
+    const sectionDividerStyle = {
+        borderTop: '1px solid #ddd',
+        marginTop: '16px',
+        paddingTop: '16px',
+    };
+
+    const sectionLabelStyle = {
+        fontSize: '11px',
+        fontWeight: '600',
+        textTransform: 'uppercase',
+        color: '#757575',
+        marginBottom: '12px',
+    };
+
     useEffect(() => {
         if (heroImageDisplayMode !== "background" || !heroImageUrl) return;
 
@@ -155,6 +185,95 @@ export default function Edit({ attributes, setAttributes }) {
                         checked={suppressPromotionalContent}
                         onChange={(value) => setAttributes({ suppressPromotionalContent: !!value })}
                         help="Only available for premium subscribers."
+                    />
+                </PanelBody>
+
+                {/* Section Visibility */}
+                <PanelBody title="Section Visibility" initialOpen={false}>
+                    <p style={{ fontSize: '12px', color: '#757575', marginBottom: '16px' }}>
+                        Toggle which sections of the horoscope to display.
+                    </p>
+
+                    <div style={sectionLabelStyle}>Main Sections</div>
+
+                    <ToggleControl
+                        label="Show Hero Section"
+                        checked={showHeroSection}
+                        onChange={(value) => setAttributes({ showHeroSection: value })}
+                        help="The introductory section with title and overview."
+                    />
+                    <ToggleControl
+                        label="Show Guidance Section"
+                        checked={showGuidanceSection}
+                        onChange={(value) => setAttributes({ showGuidanceSection: value })}
+                        help="Celestial Guidance For Your Day."
+                    />
+                    <ToggleControl
+                        label="Show Advice Section"
+                        checked={showAdviceSection}
+                        onChange={(value) => setAttributes({ showAdviceSection: value })}
+                        help="Today's Cosmic Advice with exercises."
+                    />
+                    <ToggleControl
+                        label="Show Conclusion Section"
+                        checked={showConclusionSection}
+                        onChange={(value) => setAttributes({ showConclusionSection: value })}
+                        help="Cosmic Reflection summary."
+                    />
+
+                    <div style={sectionDividerStyle}>
+                        <div style={sectionLabelStyle}>Planetary Influences</div>
+                    </div>
+
+                    <ToggleControl
+                        label="Show Moon"
+                        checked={showMoonItem}
+                        onChange={(value) => setAttributes({ showMoonItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Sun"
+                        checked={showSunItem}
+                        onChange={(value) => setAttributes({ showSunItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Mars"
+                        checked={showMarsItem}
+                        onChange={(value) => setAttributes({ showMarsItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Mercury"
+                        checked={showMercuryItem}
+                        onChange={(value) => setAttributes({ showMercuryItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Jupiter"
+                        checked={showJupiterItem}
+                        onChange={(value) => setAttributes({ showJupiterItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Venus"
+                        checked={showVenusItem}
+                        onChange={(value) => setAttributes({ showVenusItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Saturn"
+                        checked={showSaturnItem}
+                        onChange={(value) => setAttributes({ showSaturnItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Neptune"
+                        checked={showNeptuneItem}
+                        onChange={(value) => setAttributes({ showNeptuneItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Uranus"
+                        checked={showUranusItem}
+                        onChange={(value) => setAttributes({ showUranusItem: value })}
+                    />
+                    <ToggleControl
+                        label="Show Pluto"
+                        checked={showPlutoItem}
+                        onChange={(value) => setAttributes({ showPlutoItem: value })}
                     />
                 </PanelBody>
 
@@ -684,7 +803,21 @@ export default function Edit({ attributes, setAttributes }) {
                             attributes.heroImageOverlayOpacity,
                             attributes.heroImageOverlayColor,
                             attributes.heroImageMaxWidth,
-                            attributes.suppressPromotionalContent
+                            attributes.suppressPromotionalContent,
+                            attributes.showHeroSection,
+                            attributes.showGuidanceSection,
+                            attributes.showAdviceSection,
+                            attributes.showConclusionSection,
+                            attributes.showMoonItem,
+                            attributes.showSunItem,
+                            attributes.showMarsItem,
+                            attributes.showMercuryItem,
+                            attributes.showJupiterItem,
+                            attributes.showVenusItem,
+                            attributes.showSaturnItem,
+                            attributes.showNeptuneItem,
+                            attributes.showUranusItem,
+                            attributes.showPlutoItem,
                         ].join('-')}
                     />
                 </div>

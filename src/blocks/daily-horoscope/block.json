@@ -54,6 +54,63 @@
       "default": "en"
     },
 
+    "showHeroSection": {
+      "type": "boolean",
+      "default": true
+    },
+    "showGuidanceSection": {
+      "type": "boolean",
+      "default": true
+    },
+    "showAdviceSection": {
+      "type": "boolean",
+      "default": true
+    },
+    "showConclusionSection": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMoonItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSunItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMarsItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMercuryItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showJupiterItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showVenusItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSaturnItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showNeptuneItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showUranusItem": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPlutoItem": {
+      "type": "boolean",
+      "default": true
+    },
+
     "cta1Enabled": {
       "type": "boolean",
       "default": false
