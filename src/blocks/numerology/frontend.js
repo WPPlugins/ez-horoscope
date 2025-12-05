@@ -1,4 +1,4 @@
-import { EZHP_NUMEROLOGY_I18N } from './i18n';
+import { EZHP_NUMEROLOGY_I18N, isRtlLanguage } from './i18n';
 
 window.addEventListener('load', ezhp_bindNumerologyBlocks);
 
@@ -17,6 +17,9 @@ function ezhp_bindNumerologyBlocks() {
 
         const lang = block.dataset.ezhpLang || 'en';
         const t = EZHP_NUMEROLOGY_I18N[lang] || EZHP_NUMEROLOGY_I18N.en;
+
+        // RTL detection (check data attribute or derive from language)
+        const isRtl = block.dataset.ezhpRtl === '1' || isRtlLanguage(lang);
 
         // Apply translations to UI elements
         const label = block.querySelector('label');
@@ -118,10 +121,19 @@ function ezhp_bindNumerologyBlocks() {
                     const wrap = block.dataset.heroWrap || 'none';
                     const maxWidth = block.dataset.heroMaxWidth || '40%';
 
-                    const floatCSS =
-                        wrap === 'left' ? 'float:left;margin:0 1rem 1rem 0;' :
-                            wrap === 'right' ? 'float:right;margin:0 0 1rem 1rem;' :
-                                'display:block;margin:0 auto 1rem auto;';
+                    // Flip float directions for RTL
+                    let floatCSS;
+                    if (wrap === 'left') {
+                        floatCSS = isRtl
+                            ? 'float:right;margin:0 0 1rem 1rem;'
+                            : 'float:left;margin:0 1rem 1rem 0;';
+                    } else if (wrap === 'right') {
+                        floatCSS = isRtl
+                            ? 'float:left;margin:0 1rem 1rem 0;'
+                            : 'float:right;margin:0 0 1rem 1rem;';
+                    } else {
+                        floatCSS = 'display:block;margin:0 auto 1rem auto;';
+                    }
 
                     const inlineImg = `
                         <div class="ez-daily-inline-image" style="max-width:${maxWidth};position:relative;">

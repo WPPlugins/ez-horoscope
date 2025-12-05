@@ -54,3 +54,10 @@ export const EZHP_I18N = {
 export function ezhp_t(lang, key) {
     return EZHP_I18N[lang]?.[key] || EZHP_I18N['en'][key];
 }
+
+// RTL language codes
+const RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'];
+
+export function ezhp_isRTL(lang) {
+    return RTL_LANGUAGES.includes(lang);
+}

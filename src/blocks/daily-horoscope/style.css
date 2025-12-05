@@ -43,6 +43,7 @@
 
 .ez-hero-content {
   position: relative;
+  padding: 0;
   z-index: 20;
 }
 
@@ -103,7 +104,22 @@
   padding: 1.5rem;
   background-color: transparent;
   border-radius: 8px;
+}
+
+.ez-daily-cta-left {
+  text-align: left;
+}
+
+.ez-daily-cta-center {
   text-align: center;
+}
+
+.ez-daily-cta-right {
+  text-align: right;
+}
+
+.ez-daily-cta-header {
+  margin: 0 0 0.75rem 0;
 }
 
 .ez-daily-cta-text {
@@ -118,6 +134,16 @@
   height: auto;
   margin: 0 auto 1rem auto;
   border-radius: 8px;
+}
+
+.ez-daily-cta-left .ez-daily-cta-image {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.ez-daily-cta-right .ez-daily-cta-image {
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .ez-daily-cta-image-link {

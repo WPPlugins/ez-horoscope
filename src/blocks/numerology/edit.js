@@ -15,7 +15,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { useState, useEffect } from '@wordpress/element';
-import { EZHP_NUMEROLOGY_I18N } from './i18n';
+import { EZHP_NUMEROLOGY_I18N, isRtlLanguage } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -31,6 +31,9 @@ export default function Edit({ attributes, setAttributes }) {
     // Translation object
     const t = EZHP_NUMEROLOGY_I18N[language] || EZHP_NUMEROLOGY_I18N.en;
 
+    // RTL detection
+    const isRtl = isRtlLanguage(language);
+
     // EDITOR-ONLY STATES
     const [loading, setLoading] = useState(false);
     const [previewHtml, setPreviewHtml] = useState('');
@@ -45,7 +48,8 @@ export default function Edit({ attributes, setAttributes }) {
             rawHtml,
             attributes,
             editorFullName,
-            editorBirthDate
+            editorBirthDate,
+            isRtl
         );
         setPreviewHtml(finalHtml);
     }, [
@@ -59,16 +63,18 @@ export default function Edit({ attributes, setAttributes }) {
         attributes.heroImageAlignment,
         attributes.heroImageOverlayOpacity,
         attributes.heroImageOverlayColor,
-        attributes.heroImageMaxWidth
+        attributes.heroImageMaxWidth,
+        isRtl
     ]);
 
     const blockProps = useBlockProps({
-        className: 'ez-horoscope-block',
+        className: `ez-horoscope-block${isRtl ? ' is-rtl' : ''}`,
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
+        dir: isRtl ? 'rtl' : 'ltr',
     });
 
     // Build Hero Section
-    function buildHero(raw, attributes, fullName, birthDate) {
+    function buildHero(raw, attributes, fullName, birthDate, isRtl = false) {
         if (!raw) return '';
 
         // Parse HTML
@@ -118,10 +124,19 @@ export default function Edit({ attributes, setAttributes }) {
             const wrap = attributes.heroImageTextWrap || 'none';
             const maxWidth = attributes.heroImageMaxWidth || '40%';
 
-            const floatCSS =
-                wrap === 'left' ? 'float:left;margin:0 1rem 1rem 0;' :
-                    wrap === 'right' ? 'float:right;margin:0 0 1rem 1rem;' :
-                        'display:block;margin:0 auto 1rem auto;';
+            // Flip float directions for RTL
+            let floatCSS;
+            if (wrap === 'left') {
+                floatCSS = isRtl
+                    ? 'float:right;margin:0 0 1rem 1rem;'
+                    : 'float:left;margin:0 1rem 1rem 0;';
+            } else if (wrap === 'right') {
+                floatCSS = isRtl
+                    ? 'float:left;margin:0 1rem 1rem 0;'
+                    : 'float:right;margin:0 0 1rem 1rem;';
+            } else {
+                floatCSS = 'display:block;margin:0 auto 1rem auto;';
+            }
 
             const inlineImg = `
                 <div class="ez-daily-inline-image" style="max-width:${maxWidth};position:relative;">
@@ -366,7 +381,7 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(e) => setEditorFullName(e.target.value)}
                         style={{
                             width: '200px',
-                            marginRight: '10px',
+                            marginInlineEnd: '10px',
                             padding: '6px',
                             borderRadius: '4px',
                             border: '1px solid #ccc'
@@ -379,7 +394,7 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(e) => setEditorBirthDate(e.target.value)}
                         style={{
                             width: '150px',
-                            marginRight: '10px',
+                            marginInlineEnd: '10px',
                             padding: '6px',
                             borderRadius: '4px',
                             border: '1px solid #ccc'

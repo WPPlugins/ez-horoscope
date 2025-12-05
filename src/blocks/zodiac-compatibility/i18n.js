@@ -3,6 +3,14 @@
    Used by zodiac compatibility block UI and dropdowns.
 --------------------------------------------------------- */
 
+// RTL language codes
+export const EZHP_RTL_LANGUAGES = ['ar', 'fa', 'he', 'ur'];
+
+// Helper function to check if a language is RTL
+export function isRtlLanguage(lang) {
+    return EZHP_RTL_LANGUAGES.includes(lang);
+}
+
 export const EZHP_UI = {
     en: {
         yourSign: "Your Sign:",

@@ -27,7 +27,7 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-/* Overlay color variants — match daily behavior but scoped to weekly */
+/* Overlay color variants – match daily behavior but scoped to weekly */
 .ez-weekly-overlay.light {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
@@ -95,3 +95,104 @@
 .editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="90"] { background-color: rgba(0, 0, 0, 0.90); }
 .editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="100"] { background-color: rgba(0, 0, 0, 1.00); }
 
+
+/* -------------------- RTL SUPPORT -------------------- */
+
+/* RTL base styles */
+.ez-horoscope-block.ez-horoscope-rtl,
+.ez-horoscope-block[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* RTL text alignment for content sections */
+.ez-horoscope-block.ez-horoscope-rtl .eztype-flexbox-section,
+.ez-horoscope-block.ez-horoscope-rtl .eztype-flexbox-content,
+.ez-horoscope-block.ez-horoscope-rtl .eztype-flexbox-heading,
+.ez-horoscope-block.ez-horoscope-rtl p,
+.ez-horoscope-block[dir="rtl"] .eztype-flexbox-section,
+.ez-horoscope-block[dir="rtl"] .eztype-flexbox-content,
+.ez-horoscope-block[dir="rtl"] .eztype-flexbox-heading,
+.ez-horoscope-block[dir="rtl"] p {
+  text-align: right;
+  direction: rtl;
+}
+
+/* RTL headings */
+.ez-horoscope-block.ez-horoscope-rtl h1,
+.ez-horoscope-block.ez-horoscope-rtl h2,
+.ez-horoscope-block.ez-horoscope-rtl h3,
+.ez-horoscope-block[dir="rtl"] h1,
+.ez-horoscope-block[dir="rtl"] h2,
+.ez-horoscope-block[dir="rtl"] h3 {
+  text-align: right;
+}
+
+/* RTL list styles */
+.ez-horoscope-block.ez-horoscope-rtl ul,
+.ez-horoscope-block.ez-horoscope-rtl ol,
+.ez-horoscope-block[dir="rtl"] ul,
+.ez-horoscope-block[dir="rtl"] ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.ez-horoscope-block.ez-horoscope-rtl li,
+.ez-horoscope-block[dir="rtl"] li {
+  text-align: right;
+}
+
+/* RTL hero section */
+.ez-horoscope-block.ez-horoscope-rtl .ez-hero,
+.ez-horoscope-block.ez-horoscope-rtl .ez-hero-text,
+.ez-horoscope-block[dir="rtl"] .ez-hero,
+.ez-horoscope-block[dir="rtl"] .ez-hero-text {
+  text-align: right;
+}
+
+/* RTL flexbox section alignment */
+.ez-horoscope-block.ez-horoscope-rtl .eztype-flexbox-item,
+.ez-horoscope-block[dir="rtl"] .eztype-flexbox-item {
+  text-align: right;
+}
+
+/* Ensure proper unicode-bidi for mixed content */
+.ez-horoscope-block.ez-horoscope-rtl,
+.ez-horoscope-block[dir="rtl"] {
+  unicode-bidi: embed;
+}
+
+/* RTL support for any inline zodiac emojis or icons */
+.ez-horoscope-block.ez-horoscope-rtl .zodiac-emoji,
+.ez-horoscope-block.ez-horoscope-rtl .zodiac-icon,
+.ez-horoscope-block[dir="rtl"] .zodiac-emoji,
+.ez-horoscope-block[dir="rtl"] .zodiac-icon {
+  margin-left: 0.25rem;
+  margin-right: 0;
+}
+
+/* === RTL Editor Preview Support === */
+
+/* RTL in Gutenberg editor */
+.editor-styles-wrapper .ez-horoscope-block.ez-horoscope-rtl,
+.editor-styles-wrapper .ez-horoscope-block[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.editor-styles-wrapper .ez-horoscope-block.ez-horoscope-rtl .eztype-flexbox-content,
+.editor-styles-wrapper .ez-horoscope-block.ez-horoscope-rtl p,
+.editor-styles-wrapper .ez-horoscope-block[dir="rtl"] .eztype-flexbox-content,
+.editor-styles-wrapper .ez-horoscope-block[dir="rtl"] p {
+  text-align: right;
+  direction: rtl;
+}
+
+.editor-styles-wrapper .ez-horoscope-block.ez-horoscope-rtl h1,
+.editor-styles-wrapper .ez-horoscope-block.ez-horoscope-rtl h2,
+.editor-styles-wrapper .ez-horoscope-block[dir="rtl"] h1,
+.editor-styles-wrapper .ez-horoscope-block[dir="rtl"] h2 {
+  text-align: right;
+}

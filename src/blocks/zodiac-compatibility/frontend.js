@@ -1,4 +1,4 @@
-import { EZHP_UI, EZHP_ZODIAC } from './i18n';
+import { EZHP_UI, EZHP_ZODIAC, isRtlLanguage } from './i18n';
 window.addEventListener('load', ezhp_bindCompatibilityBlocks);
 
 function ezhp_bindCompatibilityBlocks() {
@@ -14,6 +14,13 @@ function ezhp_bindCompatibilityBlocks() {
 
         // Determine language FIRST (must come before any translation!)
         const currentLang = ezhp_block.dataset.ezhpLang || 'en';
+
+        // Apply RTL direction if needed
+        if (isRtlLanguage(currentLang)) {
+            ezhp_block.setAttribute('dir', 'rtl');
+        } else {
+            ezhp_block.setAttribute('dir', 'ltr');
+        }
 
         // Apply translated UI labels
         const ezhp_labelYour = ezhp_block.querySelector('.ezhp-label-your');

@@ -21,6 +21,11 @@ $ezhp_opacity   = floatval($attributes['heroImageOverlayOpacity'] ?? 50);
 $ezhp_color_raw = sanitize_text_field($attributes['heroImageOverlayColor'] ?? 'black');
 $ezhp_max_width = sanitize_text_field($attributes['heroImageMaxWidth'] ?? '40%');
 
+// RTL language detection
+$ezhp_rtl_languages = ['ar', 'he', 'fa', 'ur'];
+$ezhp_is_rtl = in_array($ezhp_language, $ezhp_rtl_languages, true);
+$ezhp_dir = $ezhp_is_rtl ? 'rtl' : 'ltr';
+
 $ezhp_result_html = "";
 
 /* ---------------------------------------------------------
@@ -30,6 +35,7 @@ $ezhp_result_html = "";
 
 $ezhp_output  = '<div 
     class="wp-block ez-horoscope-block chinese-horoscope-block"
+    dir="' . esc_attr($ezhp_dir) . '"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
     data-hero-mode="' . esc_attr($ezhp_hero_mode) . '"
     data-hero-url="' . esc_url($ezhp_hero_url) . '"
@@ -60,6 +66,7 @@ echo wp_kses(
     [
         'div' => [
             'class' => [],
+            'dir' => [],
             'data-ezhp-lang' => [],
             'data-hero-mode' => [],
             'data-hero-url' => [],
@@ -69,7 +76,7 @@ echo wp_kses(
             'data-hero-opacity' => [],
             'data-hero-color' => [],
             'data-hero-max-width' => [],
-            'data-hide-heading' => [],   // <-- ADD THIS
+            'data-hide-heading' => [],
         ],
         'input' => [
             'type' => [],
@@ -83,5 +90,3 @@ echo wp_kses(
         ]
     ]
 );
-
-

@@ -9,6 +9,14 @@ if ( function_exists( 'ezhp_track_block_usage' ) ) {
 $ezhp_language = sanitize_text_field( $attributes['language'] ?? 'en' );
 $ezhp_image_size = absint( $attributes['imageSize'] ?? 100 );
 $ezhp_api_key = sanitize_text_field( get_option( 'ezhp_horoscope_activation_guid', '' ) );
+// RTL languages
+$ezhp_rtl_languages = array(
+    'ar',
+    'he',
+    'ur',
+    'fa'
+);
+$ezhp_is_rtl = in_array( $ezhp_language, $ezhp_rtl_languages, true );
 // CTA attributes
 $ezhp_is_rest = defined( 'REST_REQUEST' ) && REST_REQUEST;
 $ezhp_cta_enabled = false;
@@ -27,6 +35,7 @@ $ezhp_allowed_html = array(
     'div'    => array(
         'class'                    => array(),
         'style'                    => array(),
+        'dir'                      => array(),
         'data-language'            => array(),
         'data-apikey'              => array(),
         'data-cta-enabled'         => array(),
@@ -477,11 +486,11 @@ $ezhp_zodiac_translations = array(
     'pt' => array(
         'aries'       => 'Áries',
         'taurus'      => 'Touro',
-        'gemini'      => 'Gêmeos',
-        'cancer'      => 'Câncer',
+        'gemini'      => 'Gémeos',
+        'cancer'      => 'Caranguejo',
         'leo'         => 'Leão',
         'virgo'       => 'Virgem',
-        'libra'       => 'Libra',
+        'libra'       => 'Balança',
         'scorpio'     => 'Escorpião',
         'sagittarius' => 'Sagitário',
         'capricorn'   => 'Capricórnio',
@@ -645,9 +654,9 @@ $ezhp_zodiac_translations = array(
     'gl' => array(
         'aries'       => 'Aries',
         'taurus'      => 'Tauro',
-        'gemini'      => 'Xémeos',
+        'gemini'      => 'Xémini',
         'cancer'      => 'Cancro',
-        'leo'         => 'León',
+        'leo'         => 'Leo',
         'virgo'       => 'Virgo',
         'libra'       => 'Libra',
         'scorpio'     => 'Escorpión',
@@ -759,23 +768,23 @@ $ezhp_select_translations = array(
     'fi' => 'Valitse merkkisi',
     'he' => 'בחר את המזל שלך',
     'hi' => 'अपनी राशि चुनें',
-    'hu' => 'Válassza ki a csillagjegyét',
-    'id' => 'Pilih zodiak Anda',
-    'ja' => '星座を選択',
-    'ko' => '별자리를 선택하세요',
+    'hu' => 'Válaszd ki a jegyedet',
+    'id' => 'Pilih tanda Anda',
+    'ja' => 'あなたの星座を選択してください',
+    'ko' => '당신의 별자리를 선택하세요',
     'lt' => 'Pasirinkite savo ženklą',
     'lv' => 'Izvēlieties savu zīmi',
-    'ms' => 'Pilih zodiak anda',
+    'ms' => 'Pilih tanda anda',
     'nb' => 'Velg ditt tegn',
     'nl' => 'Selecteer uw teken',
     'pl' => 'Wybierz swój znak',
     'pt' => 'Selecione seu signo',
-    'ro' => 'Selectează zodia ta',
+    'ro' => 'Selectați semnul dvs',
     'ru' => 'Выберите свой знак',
     'sq' => 'Zgjidhni shenjën tuaj',
     'sv' => 'Välj ditt tecken',
     'th' => 'เลือกราศีของคุณ',
-    'tl' => 'Piliin ang iyong zodiac',
+    'tl' => 'Piliin ang iyong tanda',
     'tr' => 'Burcunuzu seçin',
     'uk' => 'Виберіть свій знак',
     'ur' => 'اپنا برج منتخب کریں',
@@ -851,6 +860,9 @@ $ezhp_zodiac_labels = $ezhp_zodiac_translations[$ezhp_language] ?? $ezhp_zodiac_
 $ezhp_select_label = $ezhp_select_translations[$ezhp_language] ?? $ezhp_select_translations['en'];
 // Build output with CTA data attributes
 $ezhp_output = '<div class="ez-moon-phase-widget"';
+if ( $ezhp_is_rtl ) {
+    $ezhp_output .= ' dir="rtl"';
+}
 $ezhp_output .= ' data-language="' . esc_attr( $ezhp_language ) . '"';
 $ezhp_output .= ' data-apikey="' . esc_attr( $ezhp_api_key ) . '"';
 $ezhp_output .= ' data-cta-enabled="' . (( $ezhp_cta_enabled ? 'true' : 'false' )) . '"';

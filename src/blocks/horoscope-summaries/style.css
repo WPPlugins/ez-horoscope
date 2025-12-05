@@ -162,6 +162,73 @@
 }
 
 /* -------------------------------------------------------------
+   RTL (RIGHT-TO-LEFT) LANGUAGE SUPPORT
+------------------------------------------------------------- */
+
+/* Base RTL wrapper styling */
+.ez-horoscope-summaries[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+/* RTL text alignment for all content */
+[dir="rtl"] .ezhp-summary-item,
+[dir="rtl"] .ez-hero-content,
+[dir="rtl"] .ez-hero-text {
+    text-align: right;
+}
+
+/* RTL paragraph alignment */
+[dir="rtl"] .ezhp-summary-item p {
+    text-align: right;
+}
+
+/* RTL inline image positioning - flip float directions */
+[dir="rtl"] .ez-daily-inline-image {
+    /* Center alignment stays the same */
+}
+
+/* When image floats left in RTL, it should be on the right (start) side */
+[dir="rtl"] .ez-daily-inline-image img[style*="float:left"] {
+    float: right !important;
+    margin: 0 0 1rem 1rem !important;
+}
+
+/* When image floats right in RTL, it should be on the left (end) side */
+[dir="rtl"] .ez-daily-inline-image img[style*="float:right"] {
+    float: left !important;
+    margin: 0 1rem 1rem 0 !important;
+}
+
+/* RTL hero background alignment adjustments */
+[dir="rtl"] .ez-hero-bg-wrapper[data-pos="left"] {
+    background-position: right !important;
+}
+
+[dir="rtl"] .ez-hero-bg-wrapper[data-pos="right"] {
+    background-position: left !important;
+}
+
+/* RTL "More..." link */
+[dir="rtl"] .ezhp-more-link {
+    text-align: right;
+}
+
+[dir="rtl"] .ezhp-more-link a {
+    direction: rtl;
+}
+
+/* RTL header */
+[dir="rtl"] .ezhp-summaries-header {
+    text-align: right;
+}
+
+/* RTL border adjustments if needed */
+[dir="rtl"] .ezhp-summaries-header {
+    border-bottom: 2px solid var(--wp--preset--color--primary, #0073aa);
+}
+
+/* -------------------------------------------------------------
    MOBILE RESPONSIVENESS
 ------------------------------------------------------------- */
 @media (max-width: 600px) {
@@ -184,5 +251,17 @@
     /* Background hero height adjustment */
     .ez-horoscope-summaries .ez-hero {
         min-height: 220px !important;
+    }
+
+    /* RTL mobile - center images instead of float */
+    [dir="rtl"] .ez-daily-inline-image {
+        max-width: 85% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    [dir="rtl"] .ez-daily-inline-image img {
+        float: none !important;
+        margin: 0 auto 1rem !important;
     }
 }

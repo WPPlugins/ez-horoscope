@@ -65,6 +65,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    padding: 0 !important;
 
     /* REMOVE background color so theme controls it */
     background: none !important;
@@ -73,7 +74,7 @@
 .ez-hero-content {
     position: relative;
     z-index: 10;
-    padding: 1rem;
+    padding: 0 !important;
     color: inherit;
 }
 
@@ -115,4 +116,35 @@
     -webkit-appearance: none;
 }
 
+/* ===========================================
+   RTL SUPPORT
+   =========================================== */
 
+/* Ensure text aligns properly based on direction */
+.chinese-horoscope-block[dir="rtl"],
+.chinese-horoscope-block[dir="rtl"] .chinese-horoscope,
+.chinese-horoscope[dir="rtl"] {
+    text-align: right;
+}
+
+.chinese-horoscope-block[dir="ltr"],
+.chinese-horoscope-block[dir="ltr"] .chinese-horoscope,
+.chinese-horoscope[dir="ltr"] {
+    text-align: left;
+}
+
+/* RTL-aware form layout (flexbox auto-handles direction) */
+.chinese-horoscope-block[dir="rtl"] .ezhp-form {
+    flex-direction: row;
+}
+
+/* RTL float adjustments for inline images */
+.chinese-horoscope-block[dir="rtl"] .ez-daily-inline-image[style*="float:left"] {
+    float: right !important;
+    margin: 0 0 1rem 1rem !important;
+}
+
+.chinese-horoscope-block[dir="rtl"] .ez-daily-inline-image[style*="float:right"] {
+    float: left !important;
+    margin: 0 1rem 1rem 0 !important;
+}

@@ -11,6 +11,10 @@ $ezhp_sign     = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
 $ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
 
+// RTL language detection
+$ezhp_rtl_languages = array('ar', 'he', 'fa', 'ur', 'yi', 'ps', 'sd');
+$ezhp_is_rtl = in_array($ezhp_language, $ezhp_rtl_languages, true);
+
 // Section visibility attributes
 $ezhp_show_hero       = isset($attributes['showHeroSection']) ? (bool) $attributes['showHeroSection'] : true;
 $ezhp_show_guidance   = isset($attributes['showGuidanceSection']) ? (bool) $attributes['showGuidanceSection'] : true;
@@ -31,6 +35,8 @@ $ezhp_show_pluto   = isset($attributes['showPlutoItem']) ? (bool) $attributes['s
 
 // CTA attributes (sanitized)
 $ezhp_cta1_enabled         = !empty($attributes['cta1Enabled']);
+$ezhp_cta1_header_text     = sanitize_text_field($attributes['cta1HeaderText'] ?? '');
+$ezhp_cta1_header_level    = sanitize_text_field($attributes['cta1HeaderLevel'] ?? 'h3');
 $ezhp_cta1_text            = sanitize_text_field($attributes['cta1Text'] ?? '');
 $ezhp_cta1_image_url       = esc_url($attributes['cta1ImageUrl'] ?? '');
 $ezhp_cta1_image_alt       = sanitize_text_field($attributes['cta1ImageAlt'] ?? '');
@@ -39,8 +45,11 @@ $ezhp_cta1_link_type       = sanitize_text_field($attributes['cta1LinkType'] ?? 
 $ezhp_cta1_link_text       = sanitize_text_field($attributes['cta1LinkText'] ?? '');
 $ezhp_cta1_image_clickable = !empty($attributes['cta1ImageClickable']);
 $ezhp_cta1_element_id      = sanitize_html_class($attributes['cta1ElementId'] ?? '');
+$ezhp_cta1_alignment       = sanitize_text_field($attributes['cta1Alignment'] ?? 'center');
 
 $ezhp_cta2_enabled         = !empty($attributes['cta2Enabled']);
+$ezhp_cta2_header_text     = sanitize_text_field($attributes['cta2HeaderText'] ?? '');
+$ezhp_cta2_header_level    = sanitize_text_field($attributes['cta2HeaderLevel'] ?? 'h3');
 $ezhp_cta2_text            = sanitize_text_field($attributes['cta2Text'] ?? '');
 $ezhp_cta2_image_url       = esc_url($attributes['cta2ImageUrl'] ?? '');
 $ezhp_cta2_image_alt       = sanitize_text_field($attributes['cta2ImageAlt'] ?? '');
@@ -49,8 +58,11 @@ $ezhp_cta2_link_type       = sanitize_text_field($attributes['cta2LinkType'] ?? 
 $ezhp_cta2_link_text       = sanitize_text_field($attributes['cta2LinkText'] ?? '');
 $ezhp_cta2_image_clickable = !empty($attributes['cta2ImageClickable']);
 $ezhp_cta2_element_id      = sanitize_html_class($attributes['cta2ElementId'] ?? '');
+$ezhp_cta2_alignment       = sanitize_text_field($attributes['cta2Alignment'] ?? 'center');
 
 $ezhp_cta3_enabled         = !empty($attributes['cta3Enabled']);
+$ezhp_cta3_header_text     = sanitize_text_field($attributes['cta3HeaderText'] ?? '');
+$ezhp_cta3_header_level    = sanitize_text_field($attributes['cta3HeaderLevel'] ?? 'h3');
 $ezhp_cta3_text            = sanitize_text_field($attributes['cta3Text'] ?? '');
 $ezhp_cta3_image_url       = esc_url($attributes['cta3ImageUrl'] ?? '');
 $ezhp_cta3_image_alt       = sanitize_text_field($attributes['cta3ImageAlt'] ?? '');
@@ -59,6 +71,7 @@ $ezhp_cta3_link_type       = sanitize_text_field($attributes['cta3LinkType'] ?? 
 $ezhp_cta3_link_text       = sanitize_text_field($attributes['cta3LinkText'] ?? '');
 $ezhp_cta3_image_clickable = !empty($attributes['cta3ImageClickable']);
 $ezhp_cta3_element_id      = sanitize_html_class($attributes['cta3ElementId'] ?? '');
+$ezhp_cta3_alignment       = sanitize_text_field($attributes['cta3Alignment'] ?? 'center');
 
 // Check if user can use premium code
 $ezhp_is_premium = function_exists('ezhp_fs') && ezhp_fs()->can_use_premium_code__premium_only();
@@ -97,6 +110,8 @@ $ezhp_cache_key_parts .= '_' .
 if ($ezhp_is_premium) {
     $ezhp_cache_key_parts .= '_' .
         ($ezhp_cta1_enabled ? '1' : '0') . '_' .
+        $ezhp_cta1_header_text . '_' .
+        $ezhp_cta1_header_level . '_' .
         $ezhp_cta1_text . '_' .
         $ezhp_cta1_image_url . '_' .
         $ezhp_cta1_url . '_' .
@@ -104,7 +119,10 @@ if ($ezhp_is_premium) {
         $ezhp_cta1_link_text . '_' .
         ($ezhp_cta1_image_clickable ? '1' : '0') . '_' .
         $ezhp_cta1_element_id . '_' .
+        $ezhp_cta1_alignment . '_' .
         ($ezhp_cta2_enabled ? '1' : '0') . '_' .
+        $ezhp_cta2_header_text . '_' .
+        $ezhp_cta2_header_level . '_' .
         $ezhp_cta2_text . '_' .
         $ezhp_cta2_image_url . '_' .
         $ezhp_cta2_url . '_' .
@@ -112,14 +130,18 @@ if ($ezhp_is_premium) {
         $ezhp_cta2_link_text . '_' .
         ($ezhp_cta2_image_clickable ? '1' : '0') . '_' .
         $ezhp_cta2_element_id . '_' .
+        $ezhp_cta2_alignment . '_' .
         ($ezhp_cta3_enabled ? '1' : '0') . '_' .
+        $ezhp_cta3_header_text . '_' .
+        $ezhp_cta3_header_level . '_' .
         $ezhp_cta3_text . '_' .
         $ezhp_cta3_image_url . '_' .
         $ezhp_cta3_url . '_' .
         $ezhp_cta3_link_type . '_' .
         $ezhp_cta3_link_text . '_' .
         ($ezhp_cta3_image_clickable ? '1' : '0') . '_' .
-        $ezhp_cta3_element_id;
+        $ezhp_cta3_element_id . '_' .
+        $ezhp_cta3_alignment;
 }
 
 $ezhp_cache_key = 'ezhp_daily_' . md5($ezhp_cache_key_parts);
@@ -478,6 +500,8 @@ if ($ezhp_should_output_cta) {
     // CTA 1 data attributes
     if ($ezhp_cta1_enabled) {
         $ezhp_cta_data_attrs .= ' data-cta1-enabled="1"';
+        $ezhp_cta_data_attrs .= ' data-cta1-header-text="' . esc_attr($ezhp_cta1_header_text) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta1-header-level="' . esc_attr($ezhp_cta1_header_level) . '"';
         $ezhp_cta_data_attrs .= ' data-cta1-text="' . esc_attr($ezhp_cta1_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta1-image-url="' . esc_attr($ezhp_cta1_image_url) . '"';
         $ezhp_cta_data_attrs .= ' data-cta1-image-alt="' . esc_attr($ezhp_cta1_image_alt) . '"';
@@ -486,11 +510,14 @@ if ($ezhp_should_output_cta) {
         $ezhp_cta_data_attrs .= ' data-cta1-link-text="' . esc_attr($ezhp_cta1_link_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta1-image-clickable="' . ($ezhp_cta1_image_clickable ? '1' : '0') . '"';
         $ezhp_cta_data_attrs .= ' data-cta1-element-id="' . esc_attr($ezhp_cta1_element_id) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta1-alignment="' . esc_attr($ezhp_cta1_alignment) . '"';
     }
 
     // CTA 2 data attributes
     if ($ezhp_cta2_enabled) {
         $ezhp_cta_data_attrs .= ' data-cta2-enabled="1"';
+        $ezhp_cta_data_attrs .= ' data-cta2-header-text="' . esc_attr($ezhp_cta2_header_text) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta2-header-level="' . esc_attr($ezhp_cta2_header_level) . '"';
         $ezhp_cta_data_attrs .= ' data-cta2-text="' . esc_attr($ezhp_cta2_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta2-image-url="' . esc_attr($ezhp_cta2_image_url) . '"';
         $ezhp_cta_data_attrs .= ' data-cta2-image-alt="' . esc_attr($ezhp_cta2_image_alt) . '"';
@@ -499,11 +526,14 @@ if ($ezhp_should_output_cta) {
         $ezhp_cta_data_attrs .= ' data-cta2-link-text="' . esc_attr($ezhp_cta2_link_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta2-image-clickable="' . ($ezhp_cta2_image_clickable ? '1' : '0') . '"';
         $ezhp_cta_data_attrs .= ' data-cta2-element-id="' . esc_attr($ezhp_cta2_element_id) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta2-alignment="' . esc_attr($ezhp_cta2_alignment) . '"';
     }
 
     // CTA 3 data attributes
     if ($ezhp_cta3_enabled) {
         $ezhp_cta_data_attrs .= ' data-cta3-enabled="1"';
+        $ezhp_cta_data_attrs .= ' data-cta3-header-text="' . esc_attr($ezhp_cta3_header_text) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta3-header-level="' . esc_attr($ezhp_cta3_header_level) . '"';
         $ezhp_cta_data_attrs .= ' data-cta3-text="' . esc_attr($ezhp_cta3_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta3-image-url="' . esc_attr($ezhp_cta3_image_url) . '"';
         $ezhp_cta_data_attrs .= ' data-cta3-image-alt="' . esc_attr($ezhp_cta3_image_alt) . '"';
@@ -512,13 +542,15 @@ if ($ezhp_should_output_cta) {
         $ezhp_cta_data_attrs .= ' data-cta3-link-text="' . esc_attr($ezhp_cta3_link_text) . '"';
         $ezhp_cta_data_attrs .= ' data-cta3-image-clickable="' . ($ezhp_cta3_image_clickable ? '1' : '0') . '"';
         $ezhp_cta_data_attrs .= ' data-cta3-element-id="' . esc_attr($ezhp_cta3_element_id) . '"';
+        $ezhp_cta_data_attrs .= ' data-cta3-alignment="' . esc_attr($ezhp_cta3_alignment) . '"';
     }
 }
 
 // ———————————————————————————————
 // Wrap & output safely
 // ———————————————————————————————
-$ezhp_output  = '<div class="ez-horoscope-block"' . $ezhp_cta_data_attrs . '>';
+$ezhp_dir_attr = $ezhp_is_rtl ? ' dir="rtl"' : '';
+$ezhp_output  = '<div class="ez-horoscope-block"' . $ezhp_dir_attr . $ezhp_cta_data_attrs . '>';
 $ezhp_output .= $ezhp_html;
 $ezhp_output .= '</div>';
 

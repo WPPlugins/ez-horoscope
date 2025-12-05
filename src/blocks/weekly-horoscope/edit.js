@@ -15,6 +15,20 @@ import {
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
+// RTL language codes
+const RTL_LANGUAGES = [
+    'ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi', 'ku', 'dv', 'ug',
+    'arc', 'azb', 'ckb', 'mzn', 'pnb', 'ks', 'glk', 'bal', 'bqi',
+    'luz', 'gbz', 'khw', 'lrc', 'prd', 'sdh', 'skr'
+];
+
+// Check if language code is RTL
+const isRtlLanguage = (lang) => {
+    if (!lang) return false;
+    const baseLang = lang.toLowerCase().split('-')[0];
+    return RTL_LANGUAGES.includes(baseLang);
+};
+
 export default function Edit({ attributes, setAttributes }) {
     const {
         sign = 'aries',
@@ -29,6 +43,8 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageOverlayColor = 'black',
         heroImageMaxWidth = '40%',
     } = attributes;
+
+    const isRtl = isRtlLanguage(language);
 
     const signs = [
         { label: 'Aries', value: 'aries' },
@@ -46,8 +62,9 @@ export default function Edit({ attributes, setAttributes }) {
     ];
 
     const blockProps = useBlockProps({
-        className: 'ez-horoscope-block',
+        className: `ez-horoscope-block${isRtl ? ' ez-horoscope-rtl' : ''}`,
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
+        dir: isRtl ? 'rtl' : undefined,
     });
 
     return (
@@ -65,7 +82,7 @@ export default function Edit({ attributes, setAttributes }) {
                         label="Language"
                         value={language}
                         onChange={(value) => setAttributes({ language: value })}
-                        help="Enter language code (e.g., en, es, fr, de)"
+                        help={`Enter language code (e.g., en, es, fr, de, ar, he)${isRtl ? ' — RTL detected' : ''}`}
                     />
                     <ToggleControl
                         label="Hide Horoscope Heading (H1)"
@@ -158,6 +175,7 @@ export default function Edit({ attributes, setAttributes }) {
                                 { label: 'Wrap Right', value: 'right' },
                             ]}
                             onChange={(value) => setAttributes({ heroImageTextWrap: value })}
+                            help={isRtl ? 'Note: Left/Right will be mirrored for RTL languages' : ''}
                         />
                     )}
 
@@ -168,7 +186,7 @@ export default function Edit({ attributes, setAttributes }) {
                         min={0}
                         max={100}
                         step={5}
-                        help="Adjust overlay transparency (0% transparent – 100% opaque)."
+                        help="Adjust overlay transparency (0% transparent — 100% opaque)."
                     />
 
                     <SelectControl
@@ -199,8 +217,10 @@ export default function Edit({ attributes, setAttributes }) {
                     block="ezhoroscope/weekly-horoscope"
                     attributes={attributes}
                     LoadingResponsePlaceholder={() => (
-                        <p style={{ textAlign: 'center', opacity: 0.7 }}>Loading preview…</p>
-                    )}
+    <p style={{ textAlign: isRtl ? 'right' : 'center', opacity: 0.7 }}>
+        Loading preview…
+    </p>
+)}
                 />
             </div>
         </>

@@ -113,6 +113,14 @@
       "type": "boolean",
       "default": false
     },
+    "cta1HeaderText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta1HeaderLevel": {
+      "type": "string",
+      "default": "h3"
+    },
     "cta1Text": {
       "type": "string",
       "default": ""
@@ -145,9 +153,21 @@
       "type": "string",
       "default": ""
     },
+    "cta1Alignment": {
+      "type": "string",
+      "default": "center"
+    },
     "cta2Enabled": {
       "type": "boolean",
       "default": false
+    },
+    "cta2HeaderText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta2HeaderLevel": {
+      "type": "string",
+      "default": "h3"
     },
     "cta2Text": {
       "type": "string",
@@ -181,9 +201,21 @@
       "type": "string",
       "default": ""
     },
+    "cta2Alignment": {
+      "type": "string",
+      "default": "center"
+    },
     "cta3Enabled": {
       "type": "boolean",
       "default": false
+    },
+    "cta3HeaderText": {
+      "type": "string",
+      "default": ""
+    },
+    "cta3HeaderLevel": {
+      "type": "string",
+      "default": "h3"
     },
     "cta3Text": {
       "type": "string",
@@ -216,6 +248,10 @@
     "cta3ElementId": {
       "type": "string",
       "default": ""
+    },
+    "cta3Alignment": {
+      "type": "string",
+      "default": "center"
     }
   },
   "editorScript": "file:./index.js",

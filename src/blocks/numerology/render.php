@@ -21,12 +21,23 @@ $ezhp_opacity   = floatval($attributes['heroImageOverlayOpacity'] ?? 50);
 $ezhp_color_raw = sanitize_text_field($attributes['heroImageOverlayColor'] ?? 'black');
 $ezhp_max_width = sanitize_text_field($attributes['heroImageMaxWidth'] ?? '40%');
 
+/* ---------------------------------------------------------
+   RTL DETECTION
+--------------------------------------------------------- */
+$ezhp_rtl_languages = ['ar', 'he', 'fa', 'ur', 'ps', 'yi', 'ku', 'dv', 'sd', 'ug'];
+$ezhp_base_lang = strtolower(explode('-', explode('_', $ezhp_language)[0])[0]);
+$ezhp_is_rtl = in_array($ezhp_base_lang, $ezhp_rtl_languages, true);
+$ezhp_dir = $ezhp_is_rtl ? 'rtl' : 'ltr';
+$ezhp_rtl_class = $ezhp_is_rtl ? ' is-rtl' : '';
+
 /*
     OUTPUT WRAPPER
 */
 $ezhp_output  = '<div 
-    class="wp-block ez-horoscope-block numerology-block"
+    class="wp-block ez-horoscope-block numerology-block' . $ezhp_rtl_class . '"
+    dir="' . esc_attr($ezhp_dir) . '"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
+    data-ezhp-rtl="' . ($ezhp_is_rtl ? '1' : '0') . '"
     data-hero-mode="' . esc_attr($ezhp_hero_mode) . '"
     data-hero-url="' . esc_url($ezhp_hero_url) . '"
     data-hero-alt="' . esc_attr($ezhp_hero_alt) . '"
@@ -86,7 +97,9 @@ echo wp_kses(
     [
         'div' => [
             'class' => [],
+            'dir' => [],
             'data-ezhp-lang' => [],
+            'data-ezhp-rtl' => [],
             'data-hero-mode' => [],
             'data-hero-url' => [],
             'data-hero-alt' => [],

@@ -79,12 +79,13 @@
     flex-direction: column;
     background: inherit !important;
     color: inherit !important;
+    padding: 0;
 }
 
 .ez-hero-content {
     position: relative;
     z-index: 10;
-    padding: 1rem;
+    padding: 0;
     color: inherit !important;
 }
 
@@ -156,3 +157,97 @@
     background: var(--wp--preset--color--primary, #007cba) !important;
 }
 
+/* ===========================================
+   RTL SUPPORT
+=========================================== */
+
+/* Base RTL wrapper */
+.numerology-block[dir="rtl"],
+.numerology-block.is-rtl {
+    text-align: right;
+    direction: rtl;
+}
+
+/* Form layout for RTL */
+.numerology-block[dir="rtl"] .ezhp-form,
+.numerology-block.is-rtl .ezhp-form {
+    flex-direction: row-reverse;
+}
+
+/* Input text alignment for RTL */
+.numerology-block[dir="rtl"] .ezhp-form input[type="text"],
+.numerology-block.is-rtl .ezhp-form input[type="text"] {
+    text-align: right;
+}
+
+/* Date input direction (keep LTR for numbers but align right) */
+.numerology-block[dir="rtl"] .ezhp-form input[type="date"],
+.numerology-block.is-rtl .ezhp-form input[type="date"] {
+    direction: ltr;
+    text-align: right;
+}
+
+/* Labels for RTL */
+.numerology-block[dir="rtl"] label,
+.numerology-block.is-rtl label {
+    text-align: right;
+    width: 100%;
+}
+
+/* Hero section RTL */
+.numerology-block[dir="rtl"] .ez-hero,
+.numerology-block.is-rtl .ez-hero {
+    text-align: right;
+}
+
+.numerology-block[dir="rtl"] .ez-hero-text,
+.numerology-block.is-rtl .ez-hero-text {
+    text-align: right;
+}
+
+/* Numerology result RTL */
+.numerology-block[dir="rtl"] .numerology-result,
+.numerology-block.is-rtl .numerology-result {
+    text-align: right;
+}
+
+/* Titles and headings RTL */
+.numerology-block[dir="rtl"] h2,
+.numerology-block[dir="rtl"] h3,
+.numerology-block.is-rtl h2,
+.numerology-block.is-rtl h3 {
+    text-align: right;
+}
+
+/* Paragraphs RTL */
+.numerology-block[dir="rtl"] p,
+.numerology-block.is-rtl p {
+    text-align: right;
+}
+
+/* Progress bar animation for RTL (slide from right to left) */
+.numerology-block[dir="rtl"] .ezhp-progress-bar,
+.numerology-block.is-rtl .ezhp-progress-bar {
+    animation: ezhp-progress-slide-rtl 1.2s linear infinite;
+}
+
+@keyframes ezhp-progress-slide-rtl {
+    0%   { right: -30%; left: auto; }
+    100% { right: 100%; left: auto; }
+}
+
+/* Lists for RTL */
+.numerology-block[dir="rtl"] ul,
+.numerology-block[dir="rtl"] ol,
+.numerology-block.is-rtl ul,
+.numerology-block.is-rtl ol {
+    padding-right: 1.5rem;
+    padding-left: 0;
+}
+
+.numerology-block[dir="rtl"] li,
+.numerology-block.is-rtl li {
+    text-align: right;
+}
+
+/* Inline image adjustments for RTL are handled dynamically in JS */

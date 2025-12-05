@@ -65,9 +65,15 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageMaxWidth = '40%',
     } = attributes;
 
+    // RTL language detection
+    const rtlLanguages = ['ar', 'he', 'fa', 'ur'];
+    const isRTL = rtlLanguages.includes(language);
+
     const blockProps = useBlockProps({
         className: 'ez-horoscope-block',
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
+        dir: isRTL ? 'rtl' : undefined,
+        lang: isRTL ? language : undefined,
     });
 
     // Track which link control is currently open

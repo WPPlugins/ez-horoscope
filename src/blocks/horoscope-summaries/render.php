@@ -11,6 +11,13 @@ if (function_exists('ezhp_track_block_usage')) {
 
 /*
 |--------------------------------------------------------------------------
+| RTL Languages
+|--------------------------------------------------------------------------
+*/
+$ezhp_rtl_languages = ['ar', 'he', 'fa', 'ur'];
+
+/*
+|--------------------------------------------------------------------------
 | Allowed HTML Tags for wp_kses (includes inline styles)
 |--------------------------------------------------------------------------
 */
@@ -21,10 +28,14 @@ $ezhp_allowed_html = [
         'id'       => true,
         'data-bg'  => true,
         'data-pos' => true,
+        'dir'      => true,
+        'lang'     => true,
     ],
     'section' => [
         'class' => true,
         'style' => true,
+        'dir'   => true,
+        'lang'  => true,
     ],
     'img'     => [
         'src'   => true,
@@ -202,6 +213,9 @@ $ezhp_language    = sanitize_text_field($attributes['language'] ?? 'en');
 $ezhp_api_key     = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
 $ezhp_show_header = isset($attributes['showHeader']) ? (bool) $attributes['showHeader'] : true;
 
+// Determine if the language is RTL
+$ezhp_is_rtl = in_array($ezhp_language, $ezhp_rtl_languages, true);
+
 // Get the translated texts
 $ezhp_more_text   = $ezhp_more_translations[$ezhp_language] ?? $ezhp_more_translations['en'];
 $ezhp_header_text = $ezhp_header_translations[$ezhp_language] ?? $ezhp_header_translations['en'];
@@ -369,7 +383,13 @@ if (!function_exists('ezhp_format_date_by_language')) {
 | Build Output
 |--------------------------------------------------------------------------
 */
-$ezhp_output = '<div class="ez-horoscope-block ez-horoscope-summaries">';
+// Build wrapper attributes with RTL support
+$ezhp_wrapper_attrs = 'class="ez-horoscope-block ez-horoscope-summaries"';
+if ($ezhp_is_rtl) {
+    $ezhp_wrapper_attrs .= ' dir="rtl" lang="' . esc_attr($ezhp_language) . '"';
+}
+
+$ezhp_output = '<div ' . $ezhp_wrapper_attrs . '>';
 
 // Add header if enabled
 if ($ezhp_show_header) {
@@ -407,13 +427,23 @@ foreach ($ezhp_data as $ezhp_item) {
     $ezhp_output .= '<div class="ez-hero-content">';
     $ezhp_output .= '<div class="ez-hero-text">';
     
-    // Inline image
+    // Inline image - adjust float direction for RTL
     if (!empty($ezhp_img_url) && $ezhp_hero_mode === 'inline') {
         $ezhp_float = 'display:block;margin:0 auto 1rem;';
         if ($ezhp_hero_wrap === 'left') {
-            $ezhp_float = 'float:left;margin:0 1rem 1rem 0;';
+            // In RTL, "wrap left" means image floats right (start side)
+            if ($ezhp_is_rtl) {
+                $ezhp_float = 'float:right;margin:0 0 1rem 1rem;';
+            } else {
+                $ezhp_float = 'float:left;margin:0 1rem 1rem 0;';
+            }
         } elseif ($ezhp_hero_wrap === 'right') {
-            $ezhp_float = 'float:right;margin:0 0 1rem 1rem;';
+            // In RTL, "wrap right" means image floats left (end side)
+            if ($ezhp_is_rtl) {
+                $ezhp_float = 'float:left;margin:0 1rem 1rem 0;';
+            } else {
+                $ezhp_float = 'float:right;margin:0 0 1rem 1rem;';
+            }
         }
         
         $ezhp_output .= '<div class="ez-daily-inline-image" style="max-width:' . esc_attr($ezhp_hero_max) . ';">';

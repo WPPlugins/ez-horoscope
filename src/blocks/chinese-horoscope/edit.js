@@ -15,7 +15,7 @@ import {
     ToggleControl
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { ezhp_t } from './i18n';
+import { ezhp_t, ezhp_isRTL } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -353,7 +353,11 @@ export default function Edit({ attributes, setAttributes }) {
             {/* Editor UI */}
             <div {...blockProps}>
 
-                <div className="chinese-horoscope-editor-ui" style={{ marginBottom: '15px' }}>
+                <div 
+                    className="chinese-horoscope-editor-ui" 
+                    style={{ marginBottom: '15px' }}
+                    dir={ezhp_isRTL(language) ? 'rtl' : 'ltr'}
+                >
                     <label style={{ fontWeight: '600' }}>{ezhp_t(language, 'enterBirthdate')}</label>
 
                     <input
@@ -362,7 +366,7 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(e) => setEditorBirthDate(e.target.value)}
                         style={{
                             width: '200px',
-                            marginRight: '10px',
+                            marginInlineEnd: '10px',
                             padding: '6px',
                             borderRadius: '4px',
                             border: '1px solid #ccc'
@@ -379,7 +383,11 @@ export default function Edit({ attributes, setAttributes }) {
                 </div>
 
                 {/* Live Preview */}
-                <div className="chinese-horoscope-result-editor" style={{ padding: '10px' }}>
+                <div 
+                    className="chinese-horoscope-result-editor" 
+                    style={{ padding: '10px' }}
+                    dir={ezhp_isRTL(language) ? 'rtl' : 'ltr'}
+                >
                     {loading && <Spinner />}
                     {!loading && previewHtml && (
                         <div dangerouslySetInnerHTML={{ __html: previewHtml }}></div>

@@ -44,6 +44,8 @@ export default function Edit({ attributes, setAttributes }) {
         showPlutoItem = true,
         // CTA 1
         cta1Enabled = false,
+        cta1HeaderText = '',
+        cta1HeaderLevel = 'h3',
         cta1Text = '',
         cta1ImageUrl = '',
         cta1ImageAlt = '',
@@ -52,8 +54,11 @@ export default function Edit({ attributes, setAttributes }) {
         cta1LinkText = '',
         cta1ImageClickable = false,
         cta1ElementId = '',
+        cta1Alignment = 'center',
         // CTA 2
         cta2Enabled = false,
+        cta2HeaderText = '',
+        cta2HeaderLevel = 'h3',
         cta2Text = '',
         cta2ImageUrl = '',
         cta2ImageAlt = '',
@@ -62,8 +67,11 @@ export default function Edit({ attributes, setAttributes }) {
         cta2LinkText = '',
         cta2ImageClickable = false,
         cta2ElementId = '',
+        cta2Alignment = 'center',
         // CTA 3
         cta3Enabled = false,
+        cta3HeaderText = '',
+        cta3HeaderLevel = 'h3',
         cta3Text = '',
         cta3ImageUrl = '',
         cta3ImageAlt = '',
@@ -72,6 +80,7 @@ export default function Edit({ attributes, setAttributes }) {
         cta3LinkText = '',
         cta3ImageClickable = false,
         cta3ElementId = '',
+        cta3Alignment = 'center',
     } = attributes;
 
     const signs = [
@@ -93,6 +102,18 @@ export default function Edit({ attributes, setAttributes }) {
         { label: 'Button', value: 'button' },
         { label: 'Text Link', value: 'text' },
         { label: 'Image Only', value: 'image' },
+    ];
+
+    const headerLevelOptions = [
+        { label: 'H2', value: 'h2' },
+        { label: 'H3', value: 'h3' },
+        { label: 'H4', value: 'h4' },
+    ];
+
+    const alignmentOptions = [
+        { label: 'Left', value: 'left' },
+        { label: 'Center', value: 'center' },
+        { label: 'Right', value: 'right' },
     ];
 
     const blockProps = useBlockProps({
@@ -410,6 +431,20 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {cta1Enabled && (
                         <>
+                            <TextControl
+                                label="CTA Header"
+                                value={cta1HeaderText}
+                                onChange={(value) => setAttributes({ cta1HeaderText: value })}
+                                placeholder="Your Special Offer"
+                            />
+
+                            <SelectControl
+                                label="Header Level"
+                                value={cta1HeaderLevel}
+                                options={headerLevelOptions}
+                                onChange={(value) => setAttributes({ cta1HeaderLevel: value })}
+                            />
+
                             <TextareaControl
                                 label="CTA Text"
                                 value={cta1Text}
@@ -517,6 +552,13 @@ export default function Edit({ attributes, setAttributes }) {
                                 placeholder="cta-1-custom"
                                 help="Custom ID for styling with CSS."
                             />
+
+                            <SelectControl
+                                label="Alignment"
+                                value={cta1Alignment}
+                                options={alignmentOptions}
+                                onChange={(value) => setAttributes({ cta1Alignment: value })}
+                            />
                         </>
                     )}
                 </PanelBody>
@@ -536,6 +578,20 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {cta2Enabled && (
                         <>
+                            <TextControl
+                                label="CTA Header"
+                                value={cta2HeaderText}
+                                onChange={(value) => setAttributes({ cta2HeaderText: value })}
+                                placeholder="Your Special Offer"
+                            />
+
+                            <SelectControl
+                                label="Header Level"
+                                value={cta2HeaderLevel}
+                                options={headerLevelOptions}
+                                onChange={(value) => setAttributes({ cta2HeaderLevel: value })}
+                            />
+
                             <TextareaControl
                                 label="CTA Text"
                                 value={cta2Text}
@@ -643,6 +699,13 @@ export default function Edit({ attributes, setAttributes }) {
                                 placeholder="cta-2-custom"
                                 help="Custom ID for styling with CSS."
                             />
+
+                            <SelectControl
+                                label="Alignment"
+                                value={cta2Alignment}
+                                options={alignmentOptions}
+                                onChange={(value) => setAttributes({ cta2Alignment: value })}
+                            />
                         </>
                     )}
                 </PanelBody>
@@ -662,6 +725,20 @@ export default function Edit({ attributes, setAttributes }) {
 
                     {cta3Enabled && (
                         <>
+                            <TextControl
+                                label="CTA Header"
+                                value={cta3HeaderText}
+                                onChange={(value) => setAttributes({ cta3HeaderText: value })}
+                                placeholder="Your Special Offer"
+                            />
+
+                            <SelectControl
+                                label="Header Level"
+                                value={cta3HeaderLevel}
+                                options={headerLevelOptions}
+                                onChange={(value) => setAttributes({ cta3HeaderLevel: value })}
+                            />
+
                             <TextareaControl
                                 label="CTA Text"
                                 value={cta3Text}
@@ -768,6 +845,13 @@ export default function Edit({ attributes, setAttributes }) {
                                 onChange={(value) => setAttributes({ cta3ElementId: value })}
                                 placeholder="cta-3-custom"
                                 help="Custom ID for styling with CSS."
+                            />
+
+                            <SelectControl
+                                label="Alignment"
+                                value={cta3Alignment}
+                                options={alignmentOptions}
+                                onChange={(value) => setAttributes({ cta3Alignment: value })}
                             />
                         </>
                     )}

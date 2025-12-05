@@ -6,11 +6,14 @@ if (function_exists('ezhp_track_block_usage')) {
     ezhp_track_block_usage('weekly-horoscope', $attributes);
 }
 
-
 $ezhp_sign = sanitize_text_field($attributes['sign'] ?? 'aries');
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
 $ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
 
+// RTL language detection
+$ezhp_rtl_languages = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi', 'ku', 'dv', 'ug', 'arc', 'azb', 'ckb', 'mzn', 'pnb', 'ks', 'glk', 'bal', 'bqi', 'luz', 'gbz', 'khw', 'lrc', 'prd', 'sdh', 'skr'];
+$ezhp_lang_base = strtolower(explode('-', $ezhp_language)[0]); // Handle variants like ar-SA, he-IL
+$ezhp_is_rtl = in_array($ezhp_lang_base, $ezhp_rtl_languages, true);
 
 $ezhp_api_url = sprintf(
     'https://api.ezhoroscope.com/api/Horoscope/western-weekly?zodiacSign=%s&apikey=%s&language=%s',
@@ -19,14 +22,14 @@ $ezhp_api_url = sprintf(
     rawurlencode($ezhp_language)
 );
 
-// ✅ Build unique transient key (include sign, language, and heading toggle)
+// Build unique transient key (include sign, language, and heading toggle)
 $ezhp_cache_key = 'ezhp_weekly_' . md5(
     $ezhp_sign . '_' .
     $ezhp_language . '_' .
     ($attributes['suppressHeading'] ?? '')
 );
 
-// ✅ Try to load cached data first
+// Try to load cached data first
 $ezhp_cached_body = get_transient($ezhp_cache_key);
 
 if (false === $ezhp_cached_body) {
@@ -44,12 +47,12 @@ if (false === $ezhp_cached_body) {
 
     $ezhp_body = wp_remote_retrieve_body($ezhp_response);
 
-    // ✅ Only cache if body doesn’t contain “error”
+    // Only cache if body doesn't contain "error"
     if (stripos($ezhp_body, 'error') === false && ! empty($ezhp_body)) {
         set_transient($ezhp_cache_key, $ezhp_body, HOUR_IN_SECONDS);
     }
 } else {
-    // ✅ Use cached response
+    // Use cached response
     $ezhp_body = $ezhp_cached_body;
 }
 
@@ -116,14 +119,14 @@ if (!empty($ezhp_hero_url) && isset($ezhp_data['horoscopeText'])) {
                 '/<div([^>]*\bclass="[^"]*eztype-flexbox-item[^"]*"[^>]*\bid="weekly-week-ahead"[^>]*)>/i',
                 function ($ezhp_match) use ($ezhp_style) {
                     if (strpos($ezhp_match[1], 'style=') !== false) {
-                        // Append to existing style attribute (no esc_attr — already sanitized)
+                        // Append to existing style attribute (no esc_attr – already sanitized)
                         return '<div' . preg_replace(
                             '/style="([^"]*)"/i',
                             'style="$1 ' . $ezhp_style . '"',
                             $ezhp_match[1]
                         ) . '>';
                     } else {
-                        // Insert new style attribute (no esc_attr — already sanitized)
+                        // Insert new style attribute (no esc_attr – already sanitized)
                         return '<div' . $ezhp_match[1] . ' style="' . $ezhp_style . '">';
                     }
                 },
@@ -166,11 +169,16 @@ if (!empty($ezhp_hero_url) && isset($ezhp_data['horoscopeText'])) {
             }
         } elseif ($ezhp_hero_mode === 'inline' && !empty($ezhp_hero_url)) {
             // Determine float and margin style based on wrap setting
+            // RTL-aware: swap left/right for RTL languages
             $ezhp_float_style = '';
             if ($ezhp_hero_wrap === 'left') {
-                $ezhp_float_style = 'float:left;margin:0 1rem 1rem 0;';
+                $ezhp_float_style = $ezhp_is_rtl
+                    ? 'float:right;margin:0 0 1rem 1rem;'
+                    : 'float:left;margin:0 1rem 1rem 0;';
             } elseif ($ezhp_hero_wrap === 'right') {
-                $ezhp_float_style = 'float:right;margin:0 0 1rem 1rem;';
+                $ezhp_float_style = $ezhp_is_rtl
+                    ? 'float:left;margin:0 1rem 1rem 0;'
+                    : 'float:right;margin:0 0 1rem 1rem;';
             } else {
                 $ezhp_float_style = 'display:block;margin:0 auto 1rem auto;';
             }
@@ -213,7 +221,7 @@ if (!empty($ezhp_hero_url) && isset($ezhp_data['horoscopeText'])) {
         );
 
         // Optional overlay div
-        // Add overlay div — identical logic to daily version
+        // Add overlay div – identical logic to daily version
         $ezhp_overlay_opacity = isset($attributes['heroImageOverlayOpacity'])
             ? floatval($attributes['heroImageOverlayOpacity'])
             : 50;
@@ -248,11 +256,16 @@ if (!empty($ezhp_hero_url) && isset($ezhp_data['horoscopeText'])) {
         }
     } elseif ($ezhp_hero_mode === 'inline') {
         // Insert inline image into .ez-hero-content
+        // RTL-aware: swap left/right for RTL languages
         $ezhp_float_style = '';
         if ($ezhp_hero_wrap === 'left') {
-            $ezhp_float_style = 'float:left;margin:0 1rem 1rem 0;';
+            $ezhp_float_style = $ezhp_is_rtl
+                ? 'float:right;margin:0 0 1rem 1rem;'
+                : 'float:left;margin:0 1rem 1rem 0;';
         } elseif ($ezhp_hero_wrap === 'right') {
-            $ezhp_float_style = 'float:right;margin:0 0 1rem 1rem;';
+            $ezhp_float_style = $ezhp_is_rtl
+                ? 'float:left;margin:0 1rem 1rem 0;'
+                : 'float:right;margin:0 0 1rem 1rem;';
         } else {
             $ezhp_float_style = 'display:block;margin:0 auto 1rem auto;';
         }
@@ -286,17 +299,19 @@ if ($ezhp_suppress_heading && isset($ezhp_data['horoscopeText'])) {
 }
 
 if (isset($ezhp_data['horoscopeText']) && ! empty($ezhp_data['horoscopeText'])) {
-    // Skip wp_kses here — rgba() styles are safe and will be preserved.
+    // Skip wp_kses here – rgba() styles are safe and will be preserved.
     $ezhp_horoscope_text = $ezhp_data['horoscopeText'];
 } else {
     $ezhp_horoscope_text = esc_html__('No horoscope data available for this week.', 'ez-horoscope');
 }
 
-// Build block HTML safely.
-$ezhp_output  = '<div class="ez-horoscope-block">';
+// Build block HTML with RTL support
+$ezhp_dir_attr = $ezhp_is_rtl ? ' dir="rtl"' : '';
+$ezhp_rtl_class = $ezhp_is_rtl ? ' ez-horoscope-rtl' : '';
+
+$ezhp_output  = '<div class="ez-horoscope-block' . $ezhp_rtl_class . '"' . $ezhp_dir_attr . ' data-language="' . esc_attr($ezhp_language) . '">';
 $ezhp_output .= $ezhp_horoscope_text;
 $ezhp_output .= '</div>';
 
-// Output safely — PHPCS compliant.
-
+// Output safely – PHPCS compliant.
 echo wp_kses_post($ezhp_output);

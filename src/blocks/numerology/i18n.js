@@ -1,3 +1,13 @@
+// RTL language codes
+export const EZHP_RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur', 'ps', 'yi', 'ku', 'dv', 'sd', 'ug'];
+
+// Helper function to check if a language is RTL
+export function isRtlLanguage(lang) {
+    if (!lang) return false;
+    const baseLang = lang.split('-')[0].split('_')[0].toLowerCase();
+    return EZHP_RTL_LANGUAGES.includes(baseLang);
+}
+
 export const EZHP_NUMEROLOGY_I18N = {
     en: {
         enter_name_birthdate: "Enter your full name and birthdate:",

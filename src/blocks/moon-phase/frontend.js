@@ -2,34 +2,47 @@
     'use strict';
 
     /**
+     * RTL language codes
+     */
+    var rtlLanguages = ['ar', 'he', 'ur', 'fa'];
+
+    /**
+     * Check if a language is RTL
+     */
+    function isRtlLanguage(lang) {
+        return rtlLanguages.indexOf(lang) !== -1;
+    }
+
+    /**
      * Initialize moon phase widgets
      * Works on both frontend and in the block editor
      */
     function initMoonPhaseWidgets() {
-        const widgets = document.querySelectorAll('.ez-moon-phase-widget:not([data-ezhp-initialized])');
+        var widgets = document.querySelectorAll('.ez-moon-phase-widget:not([data-ezhp-initialized])');
 
         widgets.forEach(function(widget) {
             widget.setAttribute('data-ezhp-initialized', 'true');
             
-            const dropdown = widget.querySelector('.ez-moon-zodiac-dropdown');
-            const resultEl = widget.querySelector('.ez-moon-content-result');
-            const language = widget.dataset.language || 'en';
+            var dropdown = widget.querySelector('.ez-moon-zodiac-dropdown');
+            var resultEl = widget.querySelector('.ez-moon-content-result');
+            var language = widget.dataset.language || 'en';
+            var isRtl = isRtlLanguage(language) || widget.getAttribute('dir') === 'rtl';
 
             // CTA settings from data attributes
-            const ctaEnabled = widget.dataset.ctaEnabled === 'true';
-            const ctaText = widget.dataset.ctaText || '';
-            const ctaImageUrl = widget.dataset.ctaImageUrl || '';
-            const ctaImageAlt = widget.dataset.ctaImageAlt || '';
-            const ctaUrl = widget.dataset.ctaUrl || '';
-            const ctaLinkType = widget.dataset.ctaLinkType || 'button';
-            const ctaLinkText = widget.dataset.ctaLinkText || '';
-            const ctaImageClickable = widget.dataset.ctaImageClickable === 'true';
-            const ctaElementId = widget.dataset.ctaElementId || '';
+            var ctaEnabled = widget.dataset.ctaEnabled === 'true';
+            var ctaText = widget.dataset.ctaText || '';
+            var ctaImageUrl = widget.dataset.ctaImageUrl || '';
+            var ctaImageAlt = widget.dataset.ctaImageAlt || '';
+            var ctaUrl = widget.dataset.ctaUrl || '';
+            var ctaLinkType = widget.dataset.ctaLinkType || 'button';
+            var ctaLinkText = widget.dataset.ctaLinkText || '';
+            var ctaImageClickable = widget.dataset.ctaImageClickable === 'true';
+            var ctaElementId = widget.dataset.ctaElementId || '';
 
             if (!dropdown || !resultEl) return;
 
             dropdown.addEventListener('change', function() {
-                const zodiacSign = this.value;
+                var zodiacSign = this.value;
 
                 // Clear result if no sign selected
                 if (!zodiacSign) {
@@ -41,7 +54,7 @@
                 resultEl.innerHTML = '<div class="ezhp-progress-container"><div class="ezhp-progress-bar"></div></div>';
 
                 // Build WordPress REST API URL (works in both frontend and editor)
-                const apiUrl = '/wp-json/ezhp/v1/moon-content' +
+                var apiUrl = '/wp-json/ezhp/v1/moon-content' +
                     '?zodiacSign=' + encodeURIComponent(zodiacSign) +
                     '&language=' + encodeURIComponent(language);
 
@@ -72,7 +85,8 @@
                                 ctaLinkType: ctaLinkType,
                                 ctaLinkText: ctaLinkText,
                                 ctaImageClickable: ctaImageClickable,
-                                ctaElementId: ctaElementId
+                                ctaElementId: ctaElementId,
+                                isRtl: isRtl
                             });
                         }
 

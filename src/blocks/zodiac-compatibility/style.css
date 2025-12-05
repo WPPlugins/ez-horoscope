@@ -126,4 +126,42 @@
     100% { left: 100%; }
 }
 
+/* ===========================================
+   RTL (Right-to-Left) SUPPORT
+   =========================================== */
 
+/* RTL text alignment and direction */
+.ezhp-compatibility-block[dir="rtl"] {
+    text-align: right;
+}
+
+.ezhp-compatibility-block[dir="rtl"] .ezhp-form {
+    flex-direction: row-reverse;
+}
+
+/* RTL list indentation */
+.ezhp-compatibility-block[dir="rtl"] ul {
+    margin-left: 0;
+    margin-right: 1.1rem;
+}
+
+/* RTL inline hero image float reversal */
+.ezhp-compatibility-block[dir="rtl"] .ez-inline-hero-img.ez-wrap-left {
+    float: right !important;
+    margin: 0 0 1rem 1rem !important;
+}
+
+.ezhp-compatibility-block[dir="rtl"] .ez-inline-hero-img.ez-wrap-right {
+    float: left !important;
+    margin: 0 1rem 1rem 0 !important;
+}
+
+/* RTL progress bar animation (reverse direction) */
+.ezhp-compatibility-block[dir="rtl"] .ezhp-progress-bar {
+    animation: ezhp-progress-slide-rtl 1.2s linear infinite;
+}
+
+@keyframes ezhp-progress-slide-rtl {
+    0%   { right: -30%; left: auto; }
+    100% { right: 100%; left: auto; }
+}

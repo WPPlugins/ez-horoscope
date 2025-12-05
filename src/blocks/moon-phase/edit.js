@@ -11,6 +11,9 @@ import {
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
+// RTL language codes
+const RTL_LANGUAGES = ['ar', 'he', 'ur', 'fa'];
+
 export default function Edit({ attributes, setAttributes }) {
     const {
         language = 'en',
@@ -33,6 +36,9 @@ export default function Edit({ attributes, setAttributes }) {
         ctaImageClickable = false,
         ctaElementId = '',
     } = attributes;
+
+    // Check if current language is RTL
+    const isRtl = RTL_LANGUAGES.includes(language);
 
     const languages = [
         { label: 'English', value: 'en' },
@@ -102,6 +108,7 @@ export default function Edit({ attributes, setAttributes }) {
     const blockProps = useBlockProps({
         className: 'ez-moon-phase-block',
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
+        dir: isRtl ? 'rtl' : undefined,
     });
 
     const renderImageUpload = (imageKey, label, currentValue) => (

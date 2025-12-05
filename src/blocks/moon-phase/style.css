@@ -42,6 +42,7 @@
     width: 100%;
     max-width: 280px;
     padding: 0.75rem 1rem;
+    padding-right: 2.5rem;
     font-size: 1rem;
     border: 2px solid var(--wp--preset--color--primary, #6b5ce7);
     border-radius: 8px;
@@ -161,22 +162,65 @@
     text-decoration: none;
 }
 
-/* RTL support for Arabic, Hebrew, Urdu, Persian */
-[dir="rtl"] .ez-moon-zodiac-dropdown,
-.ez-moon-phase-widget[data-language="ar"] .ez-moon-zodiac-dropdown,
-.ez-moon-phase-widget[data-language="he"] .ez-moon-zodiac-dropdown,
-.ez-moon-phase-widget[data-language="ur"] .ez-moon-zodiac-dropdown,
-.ez-moon-phase-widget[data-language="fa"] .ez-moon-zodiac-dropdown {
+/* ==========================================================================
+   RTL Support - Using dir="rtl" attribute set by render.php
+   Applies to Arabic (ar), Hebrew (he), Urdu (ur), and Persian (fa)
+   ========================================================================== */
+
+/* Main widget RTL */
+.ez-moon-phase-widget[dir="rtl"] {
+    direction: rtl;
+    text-align: center;
+}
+
+/* Dropdown RTL - swap arrow position and padding */
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-zodiac-dropdown {
     background-position: left 1rem center;
+    padding-right: 1rem;
+    padding-left: 2.5rem;
     text-align: right;
 }
 
-.ez-moon-phase-widget[data-language="ar"] .ez-moon-content-result,
-.ez-moon-phase-widget[data-language="he"] .ez-moon-content-result,
-.ez-moon-phase-widget[data-language="ur"] .ez-moon-content-result,
-.ez-moon-phase-widget[data-language="fa"] .ez-moon-content-result {
+/* Content container RTL */
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-content-container {
+    text-align: right;
+}
+
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-content-result {
     direction: rtl;
     text-align: right;
+}
+
+/* Moon phase text RTL */
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-phase-text {
+    direction: rtl;
+}
+
+/* CTA RTL support */
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-cta {
+    direction: rtl;
+    text-align: center;
+}
+
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-cta-text {
+    direction: rtl;
+    text-align: center;
+}
+
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-cta-button,
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-cta-link {
+    direction: rtl;
+}
+
+/* Error state RTL */
+.ez-moon-phase-widget[dir="rtl"] .ez-moon-phase-error {
+    direction: rtl;
+    text-align: center;
+}
+
+/* Progress bar RTL - animate from right to left */
+.ez-moon-phase-widget[dir="rtl"] .ezhp-progress-bar {
+    animation-direction: reverse;
 }
 
 /* Responsive adjustments */

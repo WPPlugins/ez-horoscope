@@ -16,7 +16,7 @@ import {
 } from '@wordpress/components';
 
 import { useState, useEffect } from '@wordpress/element';
-import { EZHP_UI, EZHP_ZODIAC } from './i18n';
+import { EZHP_UI, EZHP_ZODIAC, isRtlLanguage } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -50,9 +50,13 @@ export default function Edit({ attributes, setAttributes }) {
 
 
 
+    // Determine if RTL
+    const isRtl = isRtlLanguage(language);
+
     const blockProps = useBlockProps({
         className: 'ez-horoscope-block',
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
+        dir: isRtl ? 'rtl' : 'ltr',
     });
 
     /* ---------------------------------------------------------
@@ -215,7 +219,7 @@ export default function Edit({ attributes, setAttributes }) {
             </InspectorControls>
 
             {/* Editor UI */}
-            <div {...useBlockProps()}>
+            <div {...blockProps}>
 
                 <div className="ezhp-form" style={{ marginBottom: '15px' }}>
 

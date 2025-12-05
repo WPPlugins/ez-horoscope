@@ -6,10 +6,20 @@
      */
     function buildCTA(settings, slotNumber) {
         var ctaDiv = document.createElement('div');
-        ctaDiv.className = 'ez-daily-cta ez-daily-cta-' + slotNumber;
+        var alignClass = 'ez-daily-cta-' + (settings.alignment || 'center');
+        ctaDiv.className = 'ez-daily-cta ez-daily-cta-' + slotNumber + ' ' + alignClass;
 
         if (settings.elementId) {
             ctaDiv.id = settings.elementId;
+        }
+
+        if (settings.headerText) {
+            var validLevels = ['h2', 'h3', 'h4'];
+            var level = validLevels.includes(settings.headerLevel) ? settings.headerLevel : 'h3';
+            var header = document.createElement(level);
+            header.className = 'ez-daily-cta-header';
+            header.textContent = settings.headerText;
+            ctaDiv.appendChild(header);
         }
 
         if (settings.text) {
@@ -68,6 +78,8 @@
         }
 
         return {
+            headerText: block.getAttribute('data-cta' + num + '-header-text') || '',
+            headerLevel: block.getAttribute('data-cta' + num + '-header-level') || 'h3',
             text: block.getAttribute('data-cta' + num + '-text') || '',
             imageUrl: block.getAttribute('data-cta' + num + '-image-url') || '',
             imageAlt: block.getAttribute('data-cta' + num + '-image-alt') || '',
@@ -75,7 +87,8 @@
             linkType: block.getAttribute('data-cta' + num + '-link-type') || 'button',
             linkText: block.getAttribute('data-cta' + num + '-link-text') || '',
             imageClickable: block.getAttribute('data-cta' + num + '-image-clickable') === '1',
-            elementId: block.getAttribute('data-cta' + num + '-element-id') || ''
+            elementId: block.getAttribute('data-cta' + num + '-element-id') || '',
+            alignment: block.getAttribute('data-cta' + num + '-alignment') || 'center'
         };
     }
 

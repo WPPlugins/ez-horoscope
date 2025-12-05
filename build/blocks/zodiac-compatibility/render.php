@@ -47,11 +47,17 @@ $ezhp_hero_alt      = esc_attr($attributes['heroImageAlt'] ?? '');
 $ezhp_wrap          = sanitize_text_field($attributes['heroImageTextWrap'] ?? 'none');
 $ezhp_max_width     = sanitize_text_field($attributes['heroImageMaxWidth'] ?? '40%');
 
+// RTL language support
+$ezhp_rtl_languages = ['ar', 'fa', 'he', 'ur'];
+$ezhp_is_rtl        = in_array($ezhp_language, $ezhp_rtl_languages, true);
+$ezhp_dir           = $ezhp_is_rtl ? 'rtl' : 'ltr';
+
 /* ---------------------------------------------------------
    BUILD OUTPUT WRAPPER
 --------------------------------------------------------- */
 $ezhp_output  = '<div 
     class="wp-block ez-horoscope-block ezhp-compatibility-block"
+    dir="' . esc_attr($ezhp_dir) . '"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
     data-hero-url="' . esc_url($ezhp_hero_url) . '"
     data-hero-alt="' . esc_attr($ezhp_hero_alt) . '"
@@ -96,6 +102,7 @@ echo wp_kses(
     [
         'div' => [
             'class' => [],
+            'dir' => [],
             'data-ezhp-lang' => [],
             'data-hero-url' => [],
             'data-hero-alt' => [],

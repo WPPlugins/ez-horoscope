@@ -1,4 +1,4 @@
-import { ezhp_t } from './i18n.js';
+import { ezhp_t, ezhp_isRTL } from './i18n.js';
 
 window.addEventListener('load', ezhp_bindChineseHoroscopeBlocks);
 
@@ -163,8 +163,10 @@ function ezhp_bindChineseHoroscopeBlocks() {
                    FINAL OUTPUT
                 ------------------------------------------------- */
 
+                const dirAttr = ezhp_isRTL(lang) ? 'rtl' : 'ltr';
+
                 resultContainer.innerHTML = `
-                    <section class="chinese-horoscope">
+                    <section class="chinese-horoscope" dir="${dirAttr}">
                         ${heroHTML}
                         ${bodyHtml}
                     </section>
