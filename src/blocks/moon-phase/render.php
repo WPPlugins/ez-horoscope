@@ -811,7 +811,7 @@ if ( !$ezhp_is_rest ) {
     }
 }
 // Fetch moon phase from API
-$ezhp_api_url = sprintf( 'https://api.ezhoroscope.com/api/Astrology/moon-phase-in-zodiac?apikey=%s', rawurlencode( $ezhp_api_key ) );
+$ezhp_api_url = sprintf( 'https://api.ezhoroscope.com/api/Astrology/moon-phase-in-zodiac?apikey=%s&lang=%s', rawurlencode( $ezhp_api_key ), rawurlencode( $ezhp_language ) );
 $ezhp_response = wp_remote_get( $ezhp_api_url, array(
     'timeout' => 20,
     'headers' => array(
