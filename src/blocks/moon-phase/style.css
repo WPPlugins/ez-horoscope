@@ -1,8 +1,12 @@
+/* ===========================================
+   MOON PHASE BLOCK STYLES
+   =========================================== */
+
 .ez-moon-phase-widget {
     padding: 1.5rem;
-    border-radius: var(--wp--preset--radius--small, 8px);
-    background-color: var(--wp--preset--color--background, #fff);
-    color: var(--wp--preset--color--foreground, #333);
+    border-radius: 8px;
+    background: inherit;
+    color: inherit;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
@@ -27,10 +31,11 @@
 }
 
 .ez-moon-phase-text {
+    font: inherit;
     font-size: 1.1rem;
     font-weight: 500;
     margin: 0;
-    color: var(--wp--preset--color--foreground, #333);
+    color: inherit;
 }
 
 /* Zodiac dropdown */
@@ -43,11 +48,12 @@
     max-width: 280px;
     padding: 0.75rem 1rem;
     padding-right: 2.5rem;
+    font: inherit;
     font-size: 1rem;
-    border: 2px solid var(--wp--preset--color--primary, #6b5ce7);
+    border: 2px solid currentColor;
     border-radius: 8px;
-    background-color: var(--wp--preset--color--background, #fff);
-    color: var(--wp--preset--color--foreground, #333);
+    background: inherit;
+    color: inherit;
     cursor: pointer;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
@@ -57,13 +63,12 @@
 }
 
 .ez-moon-zodiac-dropdown:hover {
-    border-color: var(--wp--preset--color--primary, #5a4bd1);
+    opacity: 0.8;
 }
 
 .ez-moon-zodiac-dropdown:focus {
     outline: none;
-    border-color: var(--wp--preset--color--primary, #5a4bd1);
-    box-shadow: 0 0 0 3px rgba(107, 92, 231, 0.2);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
 }
 
 /* Moon content container */
@@ -74,7 +79,8 @@
 .ez-moon-content-loading {
     text-align: center;
     padding: 1rem;
-    color: var(--wp--preset--color--secondary, #666);
+    color: inherit;
+    opacity: 0.7;
     font-style: italic;
 }
 
@@ -100,19 +106,23 @@
     text-align: center;
 }
 
-/* CTA styles */
+/* ===========================================
+   CTA STYLES
+   =========================================== */
+
 .ez-moon-cta {
     margin: 1.5rem 0;
     padding: 1.5rem;
-    background-color: transparent;
+    background: transparent;
     border-radius: 8px;
     text-align: center;
 }
 
 .ez-moon-cta-text {
+    font: inherit;
     font-size: 1.1rem;
     margin-bottom: 1rem;
-    color: var(--wp--preset--color--foreground, #333);
+    color: inherit;
 }
 
 .ez-moon-cta-image {
@@ -138,34 +148,42 @@
 
 .ez-moon-cta-button {
     display: inline-block;
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: 1px solid currentColor;
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
     border-radius: 6px;
+    cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ez-moon-cta-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    opacity: 0.8;
 }
 
 .ez-moon-cta-link {
+    font: inherit;
     font-size: 1rem;
     font-weight: 500;
     text-decoration: underline;
-    color: var(--wp--preset--color--primary, #6b5ce7);
+    color: inherit;
 }
 
 .ez-moon-cta-link:hover {
     text-decoration: none;
+    opacity: 0.8;
 }
 
-/* ==========================================================================
-   RTL Support - Using dir="rtl" attribute set by render.php
+/* ===========================================
+   RTL SUPPORT
    Applies to Arabic (ar), Hebrew (he), Urdu (ur), and Persian (fa)
-   ========================================================================== */
+   =========================================== */
 
 /* Main widget RTL */
 .ez-moon-phase-widget[dir="rtl"] {
@@ -223,7 +241,10 @@
     animation-direction: reverse;
 }
 
-/* Responsive adjustments */
+/* ===========================================
+   RESPONSIVE STYLES
+   =========================================== */
+
 @media (max-width: 480px) {
     .ez-moon-phase-widget {
         padding: 1rem;

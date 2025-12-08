@@ -1,11 +1,11 @@
 === EZ Horoscope Professional===
-Contributors: ezhoroscope, freemius
+Contributors: ezhoroscope
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
 Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
-Requires PHP: 7.0
-Stable tag: 2.2.2.10
+Requires PHP: 7.0 
+Stable tag: 2.2.2.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,7 @@ Bring your horoscopes to life with AI-powered voice agents. EZ Horoscope now int
 
 Visitors can interact with your horoscopes by **voice** and text, ask questions, and receive spoken responses in real time. This feature boosts engagement, keeps readers on your site longer, and creates a modern, interactive astrology experience.  
 
-⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*
+⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*  Premium EZ Horoscope subscribers recieve a FREE Brilyi SEED tier subscription
 
 Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components, along with Zodac Sign Compatibility, Numerology reports, and the customizable Birth Chart directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
 
@@ -63,20 +63,25 @@ Use our API to power your own applications, custom widgets, and more. (Standalon
 🗣️ Included: AI Voice Agent Integration
 Embed a "Talk to our AI" widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. (Requires an active Brilyi subscription, standalone value: $49/mo)
 
+🎁 Included: Free Brilyi Voice AI Tier Subscription
+Your Premium license includes a complimentary Brilyi Seed subscription—create and deploy AI voice agents on your site at no additional cost. Your free subscription remains active as long as your EZ Horoscope Premium license is active. (Standalone value: $19/mo)
+
 - ✏️ Advanced shortcode control for full layout customization  
 - 🎨 Flexible design options to match your site perfectly  
 - 🔒 Disable all affiliate links and calls-to-action  
 - 🧘 No API fees, no upsells, no astrology knowledge required  
 - 💸 14-day free trial + 30-day money-back guarantee
 
-**All together, these features represent over $279/month in combined value—delivered for just $14.99/month.**
+**All together, these features represent over $298/month in combined value—delivered for just $14.99/month.**
 
 **For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
 
 
 
 To see examples of what you can do with the Premium version, [click here](https://ezhoroscope.com/professional-version/).
-Also check out this demo site to see more of what is possible with this plugin: [ImmortalUnion.Com](https://immortalunion.com/).
+Also check out this demo sites to see more of what is possible with this plugin: 
+[ImmortalUnion.Com](https://immortalunion.com/)
+[ImmortalEmbrace.Com](https://immortalembrace.com/)
 
 Our core platform is free and has everything you need to display beautiful and engaging horoscopes for each of the zodiac signs.
 
@@ -245,9 +250,26 @@ Please submit your request in the support forum:
 https://wordpress.org/support/plugin/ez-horoscope/  
 We’re here to help you create the perfect astrology experience for your site!
 
+= How do I activate my free Brilyi subscription? = 
+
+When you purchase or renew your EZ Horoscope Premium license, you'll automatically receive an email with your exclusive promo code and activation instructions. Simply follow these steps:
+
+1. Check your inbox for an email from Brilyi with your unique promo code
+2. Click the link in the email to create your Brilyi account (or log in if you already have one)
+3. Select the "Seed" plan at checkout
+4. Enter your promo code—your total will be $0
+5. Complete checkout and start building AI voice agents!
+
+Your free Brilyi Seed subscription remains active as long as your EZ Horoscope Premium license is active. If your EZ Horoscope subscription is cancelled or expires, your Brilyi promo code will be deactivated, and future Brilyi billing cycles will be charged at the regular rate.
+
+Note: Each promo code is single-use and tied to your EZ Horoscope account. If you didn't receive your activation email, please check your spam folder or contact support.
+
 
 
 == Changelog ==
+= 2.2.2.11 =
+* Fix for moon phase css and readme.txt updates.
+
 = 2.2.2.10 =
 * Fix for moon phase translation.
 
