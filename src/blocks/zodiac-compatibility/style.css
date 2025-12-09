@@ -21,6 +21,13 @@
     border-radius: 4px;
 }
 
+/* Force symbol-compatible fonts for zodiac glyphs */
+.ezhp-compatibility-block select option {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", 
+                 "Noto Sans Symbols", "Segoe UI Emoji", "Apple Color Emoji", 
+                 "Symbola", system-ui, sans-serif;
+}
+
 /* Button inherits theme button styles */
 .ezhp-compatibility-block .wp-element-button,
 .ezhp-compatibility-block .ezhp-fetch-button {

@@ -31,7 +31,7 @@ if (! function_exists('ezhp_render_zodiac_options')) {
 
         $ezhp_html = '';
         foreach ($ezhp_signs as $ezhp_value => $ezhp_label) {
-            $ezhp_html .= '<option value="' . esc_attr($ezhp_value) . '"></option>';
+            $ezhp_html .= '<option value="' . esc_attr($ezhp_value) . '">' . esc_html($ezhp_label) . '</option>';
         }
 
         return $ezhp_html;

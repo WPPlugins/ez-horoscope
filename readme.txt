@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0 
-Stable tag: 2.2.2.11
+Stable tag: 2.2.2.12
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -267,6 +267,9 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 
 
 == Changelog ==
+= 2.2.2.12 =
+* Fixes for Zodiac compatibility select options.
+
 = 2.2.2.11 =
 * Fix for moon phase css and readme.txt updates.
 
