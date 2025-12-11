@@ -11,7 +11,8 @@ import {
     ToggleControl,
     TextControl,
     RangeControl,
-    Button
+    Button,
+    ButtonGroup
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -29,11 +30,113 @@ const isRtlLanguage = (lang) => {
     return RTL_LANGUAGES.includes(baseLang);
 };
 
+// Get default images URL from localized script data
+const getDefaultImagesUrl = () => {
+    if (typeof ezWeeklyHoroscopeData !== 'undefined' && ezWeeklyHoroscopeData.defaultImagesUrl) {
+        return ezWeeklyHoroscopeData.defaultImagesUrl;
+    }
+    return '';
+};
+
+// Map of section keys to default image filenames
+const DEFAULT_IMAGE_FILES = {
+    weekAheadImageUrl: 'stars.jpg',
+    sundayImageUrl: 'sun.jpg',
+    mondayImageUrl: 'moon.jpg',
+    tuesdayImageUrl: 'mars.jpg',
+    wednesdayImageUrl: 'mercury.jpg',
+    thursdayImageUrl: 'jupiter.jpg',
+    fridayImageUrl: 'venus.jpg',
+    saturdayImageUrl: 'saturn.jpg',
+    summaryImageUrl: 'cosmos.jpg',
+};
+
+// Get the default image URL for a given key
+const getDefaultImageUrl = (key) => {
+    const baseUrl = getDefaultImagesUrl();
+    const filename = DEFAULT_IMAGE_FILES[key];
+    if (baseUrl && filename) {
+        return baseUrl + filename;
+    }
+    return '';
+};
+
+// Reusable component for daily image upload - now shows default images
+const DailyImageUpload = ({ label, imageUrl, imageKey, onSelect, onRemove }) => {
+    const defaultImageUrl = getDefaultImageUrl(imageKey);
+    const isUsingDefault = !imageUrl && defaultImageUrl;
+    const displayUrl = imageUrl || defaultImageUrl;
+
+    return (
+        <div style={{ marginBottom: '15px', paddingBottom: '15px', borderBottom: '1px solid #e0e0e0' }}>
+            <p style={{ fontWeight: '600', marginBottom: '8px' }}>
+                {label}
+                {isUsingDefault && (
+                    <span style={{ 
+                        fontWeight: '400', 
+                        fontSize: '11px', 
+                        color: '#757575',
+                        marginLeft: '8px',
+                        backgroundColor: '#f0f0f0',
+                        padding: '2px 6px',
+                        borderRadius: '3px'
+                    }}>
+                        Default
+                    </span>
+                )}
+            </p>
+            <MediaUploadCheck>
+                <MediaUpload
+                    onSelect={onSelect}
+                    allowedTypes={['image']}
+                    render={({ open }) => (
+                        <div>
+                            {displayUrl ? (
+                                <>
+                                    <img
+                                        src={displayUrl}
+                                        alt={label}
+                                        style={{
+                                            maxWidth: '100%',
+                                            maxHeight: '80px',
+                                            objectFit: 'cover',
+                                            borderRadius: '4px',
+                                            marginBottom: '5px',
+                                            display: 'block',
+                                            opacity: isUsingDefault ? 0.8 : 1,
+                                            border: isUsingDefault ? '2px dashed #ccc' : 'none',
+                                        }}
+                                    />
+                                    <div style={{ display: 'flex', gap: '5px' }}>
+                                        <Button variant="secondary" onClick={open} size="small">
+                                            {isUsingDefault ? 'Replace Default' : 'Replace'}
+                                        </Button>
+                                        {!isUsingDefault && (
+                                            <Button isDestructive variant="secondary" onClick={onRemove} size="small">
+                                                Use Default
+                                            </Button>
+                                        )}
+                                    </div>
+                                </>
+                            ) : (
+                                <Button variant="secondary" onClick={open} size="small">
+                                    Select Image
+                                </Button>
+                            )}
+                        </div>
+                    )}
+                />
+            </MediaUploadCheck>
+        </div>
+    );
+};
+
 export default function Edit({ attributes, setAttributes }) {
     const {
         sign = 'aries',
         language = 'en',
         suppressHeading = false,
+        columnLayout = 1,
         heroImageUrl = '',
         heroImageAlt = '',
         heroImageDisplayMode = 'inline',
@@ -42,6 +145,23 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageOverlayOpacity = 50,
         heroImageOverlayColor = 'black',
         heroImageMaxWidth = '40%',
+        // Daily background images
+        weekAheadImageUrl = '',
+        sundayImageUrl = '',
+        mondayImageUrl = '',
+        tuesdayImageUrl = '',
+        wednesdayImageUrl = '',
+        thursdayImageUrl = '',
+        fridayImageUrl = '',
+        saturdayImageUrl = '',
+        summaryImageUrl = '',
+        // Shared daily image controls - NEW DEFAULTS
+        dailyImageDisplayMode = 'inline',
+        dailyImageAlignment = 'center',
+        dailyImageTextWrap = 'left',
+        dailyImageMaxWidth = '40%',
+        dailyImageOverlayOpacity = 40,
+        dailyImageOverlayColor = 'black',
     } = attributes;
 
     const isRtl = isRtlLanguage(language);
@@ -67,6 +187,22 @@ export default function Edit({ attributes, setAttributes }) {
         dir: isRtl ? 'rtl' : undefined,
     });
 
+    // Daily image configuration
+    const dailyImages = [
+        { key: 'weekAheadImageUrl', label: 'Week Ahead', value: weekAheadImageUrl },
+        { key: 'sundayImageUrl', label: 'Sunday', value: sundayImageUrl },
+        { key: 'mondayImageUrl', label: 'Monday', value: mondayImageUrl },
+        { key: 'tuesdayImageUrl', label: 'Tuesday', value: tuesdayImageUrl },
+        { key: 'wednesdayImageUrl', label: 'Wednesday', value: wednesdayImageUrl },
+        { key: 'thursdayImageUrl', label: 'Thursday', value: thursdayImageUrl },
+        { key: 'fridayImageUrl', label: 'Friday', value: fridayImageUrl },
+        { key: 'saturdayImageUrl', label: 'Saturday', value: saturdayImageUrl },
+        { key: 'summaryImageUrl', label: 'Weekly Summary', value: summaryImageUrl },
+    ];
+
+    // Count how many daily images are customized (not using default)
+    const dailyImagesCustomized = dailyImages.filter(img => img.value).length;
+
     return (
         <>
             <InspectorControls>
@@ -91,19 +227,35 @@ export default function Edit({ attributes, setAttributes }) {
                     />
                 </PanelBody>
 
+                {/* Layout Settings */}
+                <PanelBody title="Layout Settings" initialOpen={true}>
+                    <div style={{ marginBottom: '16px' }}>
+                        <p style={{ marginBottom: '8px', fontWeight: '500' }}>Column Layout</p>
+                        <ButtonGroup>
+                            {[1, 2, 3].map((cols) => (
+                                <Button
+                                    key={cols}
+                                    variant={columnLayout === cols ? 'primary' : 'secondary'}
+                                    onClick={() => setAttributes({ columnLayout: cols })}
+                                >
+                                    {cols} {cols === 1 ? 'Column' : 'Columns'}
+                                </Button>
+                            ))}
+                        </ButtonGroup>
+                    </div>
+                </PanelBody>
+
                 {/* Hero Image Settings */}
-                <PanelBody title="Hero Image Settings" initialOpen={false}>
+                <PanelBody title="Hero Image" initialOpen={false}>
                     <MediaUploadCheck>
                         <MediaUpload
-                            onSelect={(media) =>
-                                setAttributes({
-                                    heroImageUrl: media.url,
-                                    heroImageAlt: media.alt || '',
-                                })
-                            }
+                            onSelect={(media) => setAttributes({ 
+                                heroImageUrl: media.url,
+                                heroImageAlt: media.alt || ''
+                            })}
                             allowedTypes={['image']}
                             render={({ open }) => (
-                                <div style={{ marginBottom: '10px' }}>
+                                <div style={{ marginBottom: '15px' }}>
                                     {heroImageUrl ? (
                                         <>
                                             <img
@@ -111,25 +263,31 @@ export default function Edit({ attributes, setAttributes }) {
                                                 alt={heroImageAlt}
                                                 style={{
                                                     maxWidth: '100%',
+                                                    maxHeight: '150px',
+                                                    objectFit: 'cover',
                                                     borderRadius: '4px',
-                                                    marginBottom: '5px',
+                                                    marginBottom: '10px',
+                                                    display: 'block',
                                                 }}
                                             />
-                                            <Button
-                                                isDestructive
-                                                variant="secondary"
-                                                onClick={() =>
-                                                    setAttributes({
+                                            <div style={{ display: 'flex', gap: '8px' }}>
+                                                <Button variant="secondary" onClick={open}>
+                                                    Replace Image
+                                                </Button>
+                                                <Button
+                                                    isDestructive
+                                                    variant="secondary"
+                                                    onClick={() => setAttributes({ 
                                                         heroImageUrl: '',
-                                                        heroImageAlt: '',
-                                                    })
-                                                }
-                                            >
-                                                Remove Image
-                                            </Button>
+                                                        heroImageAlt: ''
+                                                    })}
+                                                >
+                                                    Remove
+                                                </Button>
+                                            </div>
                                         </>
                                     ) : (
-                                        <Button variant="primary" onClick={open}>
+                                        <Button variant="secondary" onClick={open}>
                                             Select Hero Image
                                         </Button>
                                     )}
@@ -138,45 +296,44 @@ export default function Edit({ attributes, setAttributes }) {
                         />
                     </MediaUploadCheck>
 
-                    <TextControl
-                        label="Alt Text"
-                        value={heroImageAlt}
-                        onChange={(value) => setAttributes({ heroImageAlt: value })}
-                    />
+                    {heroImageUrl && (
+                        <>
+                            <SelectControl
+                                label="Display Mode"
+                                value={heroImageDisplayMode}
+                                options={[
+                                    { label: 'Background', value: 'background' },
+                                    { label: 'Inline', value: 'inline' },
+                                ]}
+                                onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
+                            />
 
-                    <SelectControl
-                        label="Display Mode"
-                        value={heroImageDisplayMode}
-                        options={[
-                            { label: 'Background', value: 'background' },
-                            { label: 'Inline', value: 'inline' },
-                        ]}
-                        onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
-                    />
+                            <SelectControl
+                                label="Image Position"
+                                value={heroImageAlignment}
+                                options={[
+                                    { label: 'Center', value: 'center' },
+                                    { label: 'Top', value: 'top' },
+                                    { label: 'Bottom', value: 'bottom' },
+                                    { label: 'Left', value: 'left' },
+                                    { label: 'Right', value: 'right' },
+                                ]}
+                                onChange={(value) => setAttributes({ heroImageAlignment: value })}
+                            />
 
-                    <SelectControl
-                        label="Alignment"
-                        value={heroImageAlignment}
-                        options={[
-                            { label: 'Center', value: 'center' },
-                            { label: 'Left', value: 'left' },
-                            { label: 'Right', value: 'right' },
-                        ]}
-                        onChange={(value) => setAttributes({ heroImageAlignment: value })}
-                    />
-
-                    {heroImageDisplayMode === 'inline' && (
-                        <SelectControl
-                            label="Text Wrapping"
-                            value={heroImageTextWrap}
-                            options={[
-                                { label: 'None', value: 'none' },
-                                { label: 'Wrap Left', value: 'left' },
-                                { label: 'Wrap Right', value: 'right' },
-                            ]}
-                            onChange={(value) => setAttributes({ heroImageTextWrap: value })}
-                            help={isRtl ? 'Note: Left/Right will be mirrored for RTL languages' : ''}
-                        />
+                            {heroImageDisplayMode === 'inline' && (
+                                <SelectControl
+                                    label="Text Wrapping"
+                                    value={heroImageTextWrap}
+                                    options={[
+                                        { label: 'None (Centered)', value: 'none' },
+                                        { label: 'Wrap Left', value: 'left' },
+                                        { label: 'Wrap Right', value: 'right' },
+                                    ]}
+                                    onChange={(value) => setAttributes({ heroImageTextWrap: value })}
+                                />
+                            )}
+                        </>
                     )}
 
                     <RangeControl
@@ -209,6 +366,137 @@ export default function Edit({ attributes, setAttributes }) {
                         step={5}
                     />
                 </PanelBody>
+
+                {/* Daily Background Images */}
+                <PanelBody 
+                    title={`Daily Images${dailyImagesCustomized > 0 ? ` (${dailyImagesCustomized}/9 customized)` : ''}`} 
+                    initialOpen={false}
+                >
+                    <p style={{ marginBottom: '15px', color: '#757575', fontSize: '12px' }}>
+                        Each day shows a default planet image. Select a custom image to override.
+                    </p>
+
+                    {/* Shared Controls Section */}
+                    <div style={{ 
+                        marginBottom: '20px', 
+                        paddingBottom: '15px', 
+                        borderBottom: '2px solid #007cba',
+                        backgroundColor: '#f0f6fc',
+                        padding: '12px',
+                        borderRadius: '4px'
+                    }}>
+                        <p style={{ fontWeight: '600', marginBottom: '12px', color: '#007cba' }}>
+                            Shared Image Settings
+                        </p>
+                        
+                        <SelectControl
+                            label="Display Mode"
+                            value={dailyImageDisplayMode}
+                            options={[
+                                { label: 'Background', value: 'background' },
+                                { label: 'Inline', value: 'inline' },
+                            ]}
+                            onChange={(value) => setAttributes({ dailyImageDisplayMode: value })}
+                            help={dailyImageDisplayMode === 'background' 
+                                ? 'Images replace the section background.' 
+                                : 'Images display inline with text wrapping.'}
+                        />
+
+                        {dailyImageDisplayMode === 'background' && (
+                            <SelectControl
+                                label="Background Position"
+                                value={dailyImageAlignment}
+                                options={[
+                                    { label: 'Center', value: 'center' },
+                                    { label: 'Top', value: 'top' },
+                                    { label: 'Bottom', value: 'bottom' },
+                                    { label: 'Left', value: 'left' },
+                                    { label: 'Right', value: 'right' },
+                                    { label: 'Top Left', value: 'top left' },
+                                    { label: 'Top Right', value: 'top right' },
+                                    { label: 'Bottom Left', value: 'bottom left' },
+                                    { label: 'Bottom Right', value: 'bottom right' },
+                                ]}
+                                onChange={(value) => setAttributes({ dailyImageAlignment: value })}
+                            />
+                        )}
+
+                        {dailyImageDisplayMode === 'inline' && (
+                            <>
+                                <SelectControl
+                                    label="Text Wrapping"
+                                    value={dailyImageTextWrap}
+                                    options={[
+                                        { label: 'None (Centered)', value: 'none' },
+                                        { label: 'Wrap Left', value: 'left' },
+                                        { label: 'Wrap Right', value: 'right' },
+                                    ]}
+                                    onChange={(value) => setAttributes({ dailyImageTextWrap: value })}
+                                    help={isRtl ? 'Note: Left/Right will be mirrored for RTL languages' : ''}
+                                />
+
+                                <RangeControl
+                                    label="Max Image Width (%)"
+                                    value={parseInt(dailyImageMaxWidth.replace('%', '')) || 40}
+                                    onChange={(value) => setAttributes({ dailyImageMaxWidth: value + '%' })}
+                                    min={10}
+                                    max={100}
+                                    step={5}
+                                />
+                            </>
+                        )}
+
+                        <RangeControl
+                            label="Overlay Opacity (%)"
+                            value={dailyImageOverlayOpacity ?? 40}
+                            onChange={(value) => setAttributes({ dailyImageOverlayOpacity: value })}
+                            min={0}
+                            max={100}
+                            step={5}
+                            help="Darkness/lightness of the overlay (0% = no overlay)."
+                        />
+
+                        <SelectControl
+                            label="Overlay Color"
+                            value={dailyImageOverlayColor}
+                            options={[
+                                { label: 'Black (dark)', value: 'black' },
+                                { label: 'White (light)', value: 'white' },
+                            ]}
+                            onChange={(value) => setAttributes({ dailyImageOverlayColor: value })}
+                            help="Dark overlay for light images, light overlay for dark images."
+                        />
+                    </div>
+
+                    {/* Individual Image Uploads */}
+                    {dailyImages.map(({ key, label, value }) => (
+                        <DailyImageUpload
+                            key={key}
+                            label={label}
+                            imageUrl={value}
+                            imageKey={key}
+                            onSelect={(media) => setAttributes({ [key]: media.url })}
+                            onRemove={() => setAttributes({ [key]: '' })}
+                        />
+                    ))}
+
+                    {dailyImagesCustomized > 0 && (
+                        <Button
+                            isDestructive
+                            variant="secondary"
+                            onClick={() => {
+                                const resetAttrs = {};
+                                dailyImages.forEach(({ key }) => {
+                                    resetAttrs[key] = '';
+                                });
+                                setAttributes(resetAttrs);
+                            }}
+                            style={{ marginTop: '10px' }}
+                        >
+                            Reset All to Defaults
+                        </Button>
+                    )}
+                </PanelBody>
             </InspectorControls>
 
             {/* Live preview area */}
@@ -217,10 +505,10 @@ export default function Edit({ attributes, setAttributes }) {
                     block="ezhoroscope/weekly-horoscope"
                     attributes={attributes}
                     LoadingResponsePlaceholder={() => (
-    <p style={{ textAlign: isRtl ? 'right' : 'center', opacity: 0.7 }}>
-        Loading preview…
-    </p>
-)}
+                        <p style={{ textAlign: isRtl ? 'right' : 'center', opacity: 0.7 }}>
+                            Loading preview…
+                        </p>
+                    )}
                 />
             </div>
         </>

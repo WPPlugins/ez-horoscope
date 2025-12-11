@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0 
-Stable tag: 2.2.2.12
+Stable tag: 2.2.2.13
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,42 +37,44 @@ Each block automatically fetches fresh, accurate horoscope content in 45+ langua
 Upgrade to the Premium license for enhanced customization, premium content, and **awesome features**.
 
 ✅ Included: Daily & Weekly Horoscopes
-Automatically updated in 45+ languages—no writing required. (Standalone value: $19/mo)
+Automatically updated in 45+ languages—no writing required. (Standalone value: $5/mo)
 
 🐉 Included: Detailed Chinese Horoscopes
-Authentic daily readings based on the Chinese zodiac. (Standalone value: $14/mo)
+Authentic daily readings based on the Chinese zodiac. (Standalone value: $3/mo)
 
 🔮 Included: Tarot Card Readings
-Beautiful and accurate card spreads to deepen audience engagement. (Standalone value: $17/mo)
+Beautiful and accurate card spreads to deepen audience engagement. (Standalone value: $5/mo)
 
 🔢 Included: Full Numerology Reports
-Generate personalized life path, destiny, and soul number insights. (Standalone value: $25/mo)
+Generate personalized life path, destiny, and soul number insights. (Standalone value: $5/mo)
 
 ❤️ Included: Sun Sign Compatibility Reports
-Interactive compatibility insights that keep readers coming back. (Standalone value: $15/mo)
+Interactive compatibility insights that keep readers coming back. (Standalone value: $3/mo)
 
 🪐 Included: Personalized Birth Chart Generator
-Create stunning natal charts with customizable colors, styles, and full multilingual support in 45+ languages. (Standalone value: $29/mo)
+Create stunning natal charts with customizable colors, styles, and full multilingual support in 45+ languages. (Standalone value: $7/mo)
 
 📝 Included: Horoscope Summaries
-Concise, engaging daily summaries generated from detailed horoscope data—translated into 45+ languages automatically. (Standalone value: $12/mo)
+Concise, engaging daily summaries generated from detailed horoscope data—translated into 45+ languages automatically. (Standalone value: $3/mo)
+
+🌙 Included: Moon Phase Widget
+Display the current lunar phase with zodiac-specific guidance and custom imagery—fully translated in 45+ languages. (Standalone value: $3/mo)
 
 🚀 Included: Full Access to the EZ Horoscope Astrology API
-Use our API to power your own applications, custom widgets, and more. (Standalone value: $99/mo)
+Use our API to power your own applications, custom widgets, and more. (Standalone value: $29/mo)
 
 🗣️ Included: AI Voice Agent Integration
-Embed a "Talk to our AI" widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. (Requires an active Brilyi subscription, standalone value: $49/mo)
+Embed a "Talk to our AI" widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. (Requires an active Brilyi subscription, standalone value: $15/mo)
 
 🎁 Included: Free Brilyi Voice AI Tier Subscription
-Your Premium license includes a complimentary Brilyi Seed subscription—create and deploy AI voice agents on your site at no additional cost. Your free subscription remains active as long as your EZ Horoscope Premium license is active. (Standalone value: $19/mo)
+Your Premium license includes a complimentary Brilyi Seed subscription—create and deploy AI voice agents on your site at no additional cost. Your free subscription remains active as long as your EZ Horoscope Premium license is active. (Standalone value: $19/mo)- ✏️ Advanced shortcode control for full layout customization  
 
-- ✏️ Advanced shortcode control for full layout customization  
 - 🎨 Flexible design options to match your site perfectly  
 - 🔒 Disable all affiliate links and calls-to-action  
 - 🧘 No API fees, no upsells, no astrology knowledge required  
 - 💸 14-day free trial + 30-day money-back guarantee
 
-**All together, these features represent over $298/month in combined value—delivered for just $14.99/month.**
+**All together, these features represent over $97/month in combined value—delivered for just $14.99/month.**
 
 **For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
 
@@ -244,12 +246,6 @@ Sun sign compatibility translations are coming soon.
 They can provide astrology readings, answer questions, guide users through courses, and more.  
 See how we use them in our [astrology course](https://ezhoroscope.com/astrology-course/)—you can build your own agent as well.
 
-= I don't see what I need—can you build it for me? =
-Yes! We welcome feature requests.  
-Please submit your request in the support forum:  
-https://wordpress.org/support/plugin/ez-horoscope/  
-We’re here to help you create the perfect astrology experience for your site!
-
 = How do I activate my free Brilyi subscription? = 
 
 When you purchase or renew your EZ Horoscope Premium license, you'll automatically receive an email with your exclusive promo code and activation instructions. Simply follow these steps:
@@ -267,6 +263,10 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 
 
 == Changelog ==
+= 2.2.2.13 =
+* New layout controls for weekly horoscope.
+* Fixes moon phase block.
+
 = 2.2.2.12 =
 * Fixes for Zodiac compatibility select options.
 

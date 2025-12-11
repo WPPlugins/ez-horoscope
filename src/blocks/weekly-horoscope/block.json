@@ -13,6 +13,10 @@
       "type": "boolean",
       "default": false
     },
+    "columnLayout": {
+      "type": "number",
+      "default": 1
+    },
     "heroImageUrl": {
       "type": "string",
       "default": ""
@@ -48,17 +52,78 @@
     "language": {
       "type": "string",
       "default": "en"
+    },
+    "weekAheadImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "sundayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mondayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "tuesdayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "wednesdayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "thursdayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "fridayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "saturdayImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "summaryImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "dailyImageDisplayMode": {
+      "type": "string",
+      "default": "inline"
+    },
+    "dailyImageAlignment": {
+      "type": "string",
+      "default": "center"
+    },
+    "dailyImageTextWrap": {
+      "type": "string",
+      "default": "left"
+    },
+    "dailyImageMaxWidth": {
+      "type": "string",
+      "default": "40%"
+    },
+    "dailyImageOverlayOpacity": {
+      "type": "number",
+      "default": 40
+    },
+    "dailyImageOverlayColor": {
+      "type": "string",
+      "default": "black"
     }
   },
   "example": {
     "attributes": {
       "sign": "aries",
       "language": "en",
+      "columnLayout": 1,
       "heroImageUrl": "https://immortalunion.com/wp-content/uploads/2025/03/scorpio-1-300x3001-1.jpg",
       "heroImageDisplayMode": "background"
     },
     "innerBlocks": [],
-    "preview": "<section class='eztype-flexbox-section'><h2 class='eztype-flexbox-heading'>Aries Weekly Horoscope November 9 – November 15</h2><p>Oh radiant Aries, the cosmos orchestrates a symphony of transformation and courage just for you this week. As Mars stirs your adventurous spirit and Mercury’s retrograde invites reflection, expect revelations, healing, and renewed purpose.</p></section>"
+    "preview": "<section class='eztype-flexbox-section'><h2 class='eztype-flexbox-heading'>Aries Weekly Horoscope November 9 — November 15</h2><p>Oh radiant Aries, the cosmos orchestrates a symphony of transformation and courage just for you this week. As Mars stirs your adventurous spirit and Mercury's retrograde invites reflection, expect revelations, healing, and renewed purpose.</p></section>"
   },
   "editorScript": "file:./index.js",
   "style": "file:./style-index.css",

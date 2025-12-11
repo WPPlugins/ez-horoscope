@@ -15,7 +15,73 @@
   overflow: hidden;
 }
 
-/* Overlay element (for background mode) */
+
+/* -------------------- COLUMN LAYOUT SYSTEM -------------------- */
+
+/* Base grid container styles */
+.ez-horoscope-block .eztype-flexbox-container,
+.editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container {
+  display: grid !important;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* 1 Column Layout */
+.ez-horoscope-block.ez-weekly-layout-1 .eztype-flexbox-container,
+.ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-1,
+.editor-styles-wrapper .ez-horoscope-block.ez-weekly-layout-1 .eztype-flexbox-container,
+.editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-1 {
+  grid-template-columns: 1fr !important;
+}
+
+/* 2 Column Layout */
+.ez-horoscope-block.ez-weekly-layout-2 .eztype-flexbox-container,
+.ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-2,
+.editor-styles-wrapper .ez-horoscope-block.ez-weekly-layout-2 .eztype-flexbox-container,
+.editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-2 {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+/* 3 Column Layout */
+.ez-horoscope-block.ez-weekly-layout-3 .eztype-flexbox-container,
+.ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-3,
+.editor-styles-wrapper .ez-horoscope-block.ez-weekly-layout-3 .eztype-flexbox-container,
+.editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-3 {
+  grid-template-columns: repeat(3, 1fr) !important;
+}
+
+/* Individual grid items */
+.ez-horoscope-block .eztype-flexbox-item,
+.editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-item {
+  min-height: 200px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #fff;
+}
+
+/* Responsive: Stack to 2 columns on medium screens for 3-column layout */
+@media (max-width: 900px) {
+  .ez-horoscope-block.ez-weekly-layout-3 .eztype-flexbox-container,
+  .ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-3,
+  .editor-styles-wrapper .ez-horoscope-block.ez-weekly-layout-3 .eztype-flexbox-container,
+  .editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container.ez-weekly-columns-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Responsive: Stack to 1 column on small screens */
+@media (max-width: 600px) {
+  .ez-horoscope-block .eztype-flexbox-container,
+  .editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* -------------------- HERO IMAGE STYLES -------------------- */
+
+/* Overlay element (for hero background mode) */
 .ez-weekly-overlay {
   position: absolute;
   top: 0;
@@ -27,7 +93,7 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-/* Overlay color variants – match daily behavior but scoped to weekly */
+/* Overlay color variants — match daily behavior but scoped to weekly */
 .ez-weekly-overlay.light {
   background-color: rgba(255, 255, 255, 0.7) !important;
 }
@@ -42,7 +108,11 @@
   z-index: 20;
 }
 
-/* Inline image mode */
+/* Hero inline image mode */
+.ez-weekly-inline-image {
+  position: relative;
+}
+
 .ez-weekly-inline-image img {
   width: 100%;
   height: auto;
@@ -94,6 +164,65 @@
 .editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="80"] { background-color: rgba(0, 0, 0, 0.80); }
 .editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="90"] { background-color: rgba(0, 0, 0, 0.90); }
 .editor-styles-wrapper .ez-weekly-overlay.dark[data-opacity="100"] { background-color: rgba(0, 0, 0, 1.00); }
+
+
+/* -------------------- DAILY BACKGROUND IMAGE STYLES -------------------- */
+
+/* Daily overlay element (for custom daily background images) */
+.ez-daily-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Daily overlay color variants */
+.ez-daily-overlay.light {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.ez-daily-overlay.dark {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Ensure flexbox background sits behind everything */
+.eztype-flexbox-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+
+/* -------------------- DAILY INLINE IMAGE STYLES -------------------- */
+
+/* Daily inline image container */
+.ez-daily-inline-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.ez-daily-inline-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Clearfix for floated inline images */
+.eztype-flexbox-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
 
 
 /* -------------------- RTL SUPPORT -------------------- */

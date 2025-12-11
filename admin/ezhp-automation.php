@@ -419,6 +419,53 @@ function ezhp_get_translated_page_titles($ezhp_lang = 'en')
             'ur' => 'آج کا زائچہ',
             'zh' => '今日星座运势',
         ),
+        'weekly-horoscope' => array(
+            'en' => 'Weekly Horoscope',
+            'ar' => 'الأبراج الأسبوعية',
+            'az' => 'Həftəlik Bürc',
+            'bg' => 'Седмичен хороскоп',
+            'bn' => 'সাপ্তাহিক রাশিফল',
+            'ca' => 'Horòscop Setmanal',
+            'cs' => 'Týdenní horoskop',
+            'da' => 'Ugentlig Horoskop',
+            'de' => 'Wochenhoroskop',
+            'el' => 'Εβδομαδιαίο Ωροσκόπιο',
+            'eo' => 'Semajna Horoskopo',
+            'es' => 'Horóscopo Semanal',
+            'et' => 'Nädalahoroskoop',
+            'eu' => 'Asteko Horoskopoа',
+            'fa' => 'طالع‌بینی هفتگی',
+            'fi' => 'Viikkohoroskooppi',
+            'fr' => 'Horoscope de la Semaine',
+            'ga' => 'Horoscóp Seachtainiúil',
+            'gl' => 'Horóscopo Semanal',
+            'he' => 'הורוסקופ שבועי',
+            'hi' => 'साप्ताहिक राशिफल',
+            'hu' => 'Heti Horoszkóp',
+            'id' => 'Horoskop Mingguan',
+            'it' => 'Oroscopo della Settimana',
+            'ja' => '週間星占い',
+            'ko' => '주간 운세',
+            'lt' => 'Savaitės Horoskopas',
+            'lv' => 'Nedēļas Horoskops',
+            'ms' => 'Horoskop Mingguan',
+            'nb' => 'Ukentlig Horoskop',
+            'nl' => 'Weekhoroscoop',
+            'pl' => 'Horoskop Tygodniowy',
+            'pt' => 'Horóscopo da Semana',
+            'ro' => 'Horoscop Săptămânal',
+            'ru' => 'Гороскоп на неделю',
+            'sk' => 'Týždenný Horoskop',
+            'sl' => 'Tedenski Horoskop',
+            'sq' => 'Horoskopi Javor',
+            'sv' => 'Veckans Horoskop',
+            'th' => 'ดวงรายสัปดาห์',
+            'tl' => 'Lingguhang Horoscope',
+            'tr' => 'Haftalık Burç Yorumu',
+            'uk' => 'Гороскоп на тиждень',
+            'ur' => 'ہفتہ وار زائچہ',
+            'zh' => '本周星座运势',
+        ),
         'aries' => array(
             'en' => 'Aries',
             'ar' => 'الحمل',
@@ -1098,6 +1145,22 @@ function ezhp_build_zodiac_page_title($ezhp_sign, $ezhp_lang = 'en')
 }
 
 /**
+ * Build the full page title for a zodiac sign weekly horoscope
+ *
+ * @param string $ezhp_sign The zodiac sign key.
+ * @param string $ezhp_lang The language code.
+ * @return string Full page title.
+ */
+function ezhp_build_weekly_zodiac_page_title($ezhp_sign, $ezhp_lang = 'en')
+{
+    $ezhp_sign_name = ezhp_get_page_title($ezhp_sign, $ezhp_lang);
+    $ezhp_weekly_horoscope = ezhp_get_page_title('weekly-horoscope', $ezhp_lang);
+    
+    // Format: "Aries Weekly Horoscope" or localized equivalent
+    return $ezhp_sign_name . ' ' . $ezhp_weekly_horoscope;
+}
+
+/**
  * Get all automation pages configuration for a language
  *
  * @param string $ezhp_lang The language code.
@@ -1130,6 +1193,18 @@ function ezhp_get_automation_pages_config($ezhp_lang = 'en')
             'title' => $ezhp_title,
             'slug'  => ezhp_generate_slug_from_title($ezhp_title, $ezhp_lang, $ezhp_english_slug),
             'block' => 'daily-horoscope',
+            'sign'  => $ezhp_sign,
+        );
+    }
+    
+    // Add weekly horoscope pages for each zodiac sign
+    foreach ($ezhp_signs as $ezhp_sign) {
+        $ezhp_title = ezhp_build_weekly_zodiac_page_title($ezhp_sign, $ezhp_lang);
+        $ezhp_english_slug = $ezhp_sign . '-weekly-horoscope';
+        $ezhp_pages[] = array(
+            'title' => $ezhp_title,
+            'slug'  => ezhp_generate_slug_from_title($ezhp_title, $ezhp_lang, $ezhp_english_slug),
+            'block' => 'weekly-horoscope',
             'sign'  => $ezhp_sign,
         );
     }
@@ -1268,6 +1343,13 @@ function ezhp_ajax_create_pages()
                 'edit'    => get_edit_post_link($ezhp_post_id, 'raw'),
             );
             $ezhp_created_count++;
+            
+            // Throttle between page creations to prevent API rate limiting
+            // Default: 500ms (500000 microseconds). Filterable for customization.
+            $ezhp_throttle_delay = apply_filters('ezhp_automation_throttle_delay', 500000);
+            if ($ezhp_throttle_delay > 0) {
+                usleep($ezhp_throttle_delay);
+            }
         }
     }
 
@@ -1393,6 +1475,14 @@ function ezhp_build_block_content( $ezhp_block_type, $ezhp_sign, $ezhp_sign_slug
                 'heroImageUrl' => ezhp_get_default_zodiac_image_url( $ezhp_sign ),
             );
             return '<!-- wp:ezhoroscope/daily-horoscope ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
+
+        case 'weekly-horoscope':
+            $ezhp_attributes = array(
+                'sign'        => $ezhp_sign,
+                'language'    => $ezhp_language,
+                'heroImageUrl' => ezhp_get_default_zodiac_image_url( $ezhp_sign ),
+            );
+            return '<!-- wp:ezhoroscope/weekly-horoscope ' . wp_json_encode( $ezhp_attributes ) . ' /-->';
 
         case 'chinese-horoscope':
             $ezhp_attributes = array( 'language' => $ezhp_language );

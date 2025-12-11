@@ -829,6 +829,7 @@ if ( empty( $ezhp_data ) || !isset( $ezhp_data['lunarPhase'] ) ) {
     return;
 }
 $ezhp_lunar_phase_full = $ezhp_data['lunarPhase'];
+$ezhp_lunar_phase_english = $ezhp_data['englishLunarPhase'] ?? $ezhp_lunar_phase_full;
 // Parse moon phase name from string like "Full Moon and is a Hunter's Moon (Super Moon) in Aries"
 $ezhp_phase_patterns = array(
     'new moon'        => '/\\bnew moon\\b/i',
@@ -843,7 +844,7 @@ $ezhp_phase_patterns = array(
 $ezhp_detected_phase = 'full moon';
 // Default fallback
 foreach ( $ezhp_phase_patterns as $ezhp_phase_key => $ezhp_pattern ) {
-    if ( preg_match( $ezhp_pattern, $ezhp_lunar_phase_full ) ) {
+    if ( preg_match( $ezhp_pattern, $ezhp_lunar_phase_english ) ) {
         $ezhp_detected_phase = $ezhp_phase_key;
         break;
     }
