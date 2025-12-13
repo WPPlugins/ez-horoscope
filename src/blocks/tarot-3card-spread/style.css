@@ -423,16 +423,32 @@
 .ez-tarot-spread #shuffleBtn.framed {
     width: 187px;
     height: 96px;
-    padding: 10px 20px;
+    padding: 5px 15px !important;
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-color: transparent;
     border: none;
     color: inherit;
-    font-size: 16px;
-    font-weight: bold;
+    
+    /* ⭐ Force text wrapping between words */
+    font-size: 16px !important;
+    font-weight: bold !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    hyphens: none !important;
+    
+    /* ⭐ Center wrapped text */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    
     cursor: pointer;
-    transition: all 0.3s ease; 
+    transition: all 0.3s ease;
 }
 
 /* Hover effect */
