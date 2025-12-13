@@ -1,8 +1,6 @@
 .ez-horoscope-block {
   padding: 1rem;
   border-radius: var(--wp--preset--radius--small, 8px);
-  background-color: var(--wp--preset--color--background);
-  color: var(--wp--preset--color--foreground);
   /* box-shadow: 0 0 4px rgba(0, 0, 0, 0.1); */
 }
 

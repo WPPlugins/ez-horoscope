@@ -3,8 +3,6 @@
 .ez-horoscope-block {
   padding: 1rem;
   border-radius: var(--wp--preset--radius--small, 8px);
-  background-color: var(--wp--preset--color--background);
-  color: var(--wp--preset--color--foreground);
   box-shadow: 0 0 4px rgba(0,0,0,0.1);
 }
 
@@ -54,10 +52,8 @@
 .ez-horoscope-block .eztype-flexbox-item,
 .editor-styles-wrapper .ez-horoscope-block .eztype-flexbox-item {
   min-height: 200px;
-  border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 1rem;
-  background-color: #fff;
 }
 
 /* Responsive: Stack to 2 columns on medium screens for 3-column layout */

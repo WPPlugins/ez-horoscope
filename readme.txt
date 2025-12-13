@@ -263,6 +263,9 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 
 
 == Changelog ==
+= 2.2.2.17 =
+* Fixes for inherited colors in summaries and daily horoscope.
+
 = 2.2.2.16 =
 * Updates to Tarot shuffle button text.
 * Fix for page automation.

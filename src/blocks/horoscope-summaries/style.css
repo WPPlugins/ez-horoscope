@@ -4,8 +4,7 @@
 .ez-horoscope-summaries {
     padding: 1rem;
     border-radius: 8px;
-    background-color: var(--wp--preset--color--background, #fff);
-    color: var(--wp--preset--color--foreground, #111);
+
 }
 
 /* -------------------------------------------------------------
@@ -16,8 +15,7 @@
     font-weight: 700;
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
-    border-bottom: 2px solid var(--wp--preset--color--primary, #0073aa);
-    color: var(--wp--preset--color--foreground, #111);
+
 }
 
 /* RTL support for header */
@@ -183,10 +181,7 @@
     text-align: right;
 }
 
-/* RTL inline image positioning - flip float directions */
-[dir="rtl"] .ez-daily-inline-image {
-    /* Center alignment stays the same */
-}
+
 
 /* When image floats left in RTL, it should be on the right (start) side */
 [dir="rtl"] .ez-daily-inline-image img[style*="float:left"] {
