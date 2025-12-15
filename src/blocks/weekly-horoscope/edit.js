@@ -1,4 +1,5 @@
 import './style.css';
+import { useState } from '@wordpress/element';
 import {
     InspectorControls,
     MediaUpload,
@@ -10,9 +11,11 @@ import {
     SelectControl,
     ToggleControl,
     TextControl,
+    TextareaControl,
     RangeControl,
     Button,
-    ButtonGroup
+    ButtonGroup,
+    ColorPicker
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -38,9 +41,25 @@ const getDefaultImagesUrl = () => {
     return '';
 };
 
+// Get zodiac images URL from localized script data
+const getZodiacImagesUrl = () => {
+    if (typeof ezWeeklyHoroscopeData !== 'undefined' && ezWeeklyHoroscopeData.zodiacImagesUrl) {
+        return ezWeeklyHoroscopeData.zodiacImagesUrl;
+    }
+    return '';
+};
+
+// Get the default hero image URL for a zodiac sign
+const getDefaultHeroImageUrl = (sign) => {
+    const baseUrl = getZodiacImagesUrl();
+    if (baseUrl && sign) {
+        return baseUrl + 'ez-' + sign + '.jpg';
+    }
+    return '';
+};
+
 // Map of section keys to default image filenames
 const DEFAULT_IMAGE_FILES = {
-    weekAheadImageUrl: 'stars.jpg',
     sundayImageUrl: 'sun.jpg',
     mondayImageUrl: 'moon.jpg',
     tuesdayImageUrl: 'mars.jpg',
@@ -146,7 +165,6 @@ export default function Edit({ attributes, setAttributes }) {
         heroImageOverlayColor = 'black',
         heroImageMaxWidth = '40%',
         // Daily background images
-        weekAheadImageUrl = '',
         sundayImageUrl = '',
         mondayImageUrl = '',
         tuesdayImageUrl = '',
@@ -162,9 +180,27 @@ export default function Edit({ attributes, setAttributes }) {
         dailyImageMaxWidth = '40%',
         dailyImageOverlayOpacity = 40,
         dailyImageOverlayColor = 'black',
+        // CTA settings
+        ctaPlacement = 'none',
+        ctaHeadline = '',
+        ctaHeadingLevel = 'h3',
+        ctaText = '',
+        ctaButtonText = '',
+        ctaButtonUrl = '',
+        ctaImageUrl = '',
+        ctaImageAlt = '',
+        ctaImageClickable = true,
+        ctaImageMaxWidth = '100%',
+        ctaBackgroundColor = '',
+        ctaBackgroundTransparent = false,
+        ctaButtonColor = '',
+        sectionHeadingLevel = 'bold',
     } = attributes;
 
     const isRtl = isRtlLanguage(language);
+
+    // Check if EyeDropper API is supported
+    const hasEyeDropper = typeof window !== 'undefined' && 'EyeDropper' in window;
 
     const signs = [
         { label: 'Aries', value: 'aries' },
@@ -189,7 +225,6 @@ export default function Edit({ attributes, setAttributes }) {
 
     // Daily image configuration
     const dailyImages = [
-        { key: 'weekAheadImageUrl', label: 'Week Ahead', value: weekAheadImageUrl },
         { key: 'sundayImageUrl', label: 'Sunday', value: sundayImageUrl },
         { key: 'mondayImageUrl', label: 'Monday', value: mondayImageUrl },
         { key: 'tuesdayImageUrl', label: 'Tuesday', value: tuesdayImageUrl },
@@ -225,6 +260,18 @@ export default function Edit({ attributes, setAttributes }) {
                         checked={suppressHeading}
                         onChange={(value) => setAttributes({ suppressHeading: !!value })}
                     />
+                    <SelectControl
+                        label="Section Headings"
+                        value={sectionHeadingLevel}
+                        options={[
+                            { label: 'Bold Text (Default)', value: 'bold' },
+                            { label: 'H2 Heading', value: 'h2' },
+                            { label: 'H3 Heading', value: 'h3' },
+                            { label: 'H4 Heading', value: 'h4' },
+                        ]}
+                        onChange={(value) => setAttributes({ sectionHeadingLevel: value })}
+                        help="Change the heading level for daily section headers (Week Ahead, Sunday, Monday, etc.)"
+                    />
                 </PanelBody>
 
                 {/* Layout Settings */}
@@ -254,85 +301,121 @@ export default function Edit({ attributes, setAttributes }) {
                                 heroImageAlt: media.alt || ''
                             })}
                             allowedTypes={['image']}
-                            render={({ open }) => (
-                                <div style={{ marginBottom: '15px' }}>
-                                    {heroImageUrl ? (
-                                        <>
-                                            <img
-                                                src={heroImageUrl}
-                                                alt={heroImageAlt}
-                                                style={{
-                                                    maxWidth: '100%',
-                                                    maxHeight: '150px',
-                                                    objectFit: 'cover',
-                                                    borderRadius: '4px',
-                                                    marginBottom: '10px',
-                                                    display: 'block',
-                                                }}
-                                            />
-                                            <div style={{ display: 'flex', gap: '8px' }}>
-                                                <Button variant="secondary" onClick={open}>
-                                                    Replace Image
-                                                </Button>
-                                                <Button
-                                                    isDestructive
-                                                    variant="secondary"
-                                                    onClick={() => setAttributes({ 
-                                                        heroImageUrl: '',
-                                                        heroImageAlt: ''
-                                                    })}
-                                                >
-                                                    Remove
-                                                </Button>
-                                            </div>
-                                        </>
-                                    ) : (
-                                        <Button variant="secondary" onClick={open}>
-                                            Select Hero Image
-                                        </Button>
-                                    )}
-                                </div>
-                            )}
+                            render={({ open }) => {
+                                const defaultHeroUrl = getDefaultHeroImageUrl(sign);
+                                const isUsingDefault = !heroImageUrl && defaultHeroUrl;
+                                const displayUrl = heroImageUrl || defaultHeroUrl;
+
+                                return (
+                                    <div style={{ marginBottom: '15px' }}>
+                                        {displayUrl ? (
+                                            <>
+                                                <p style={{ fontWeight: '600', marginBottom: '8px' }}>
+                                                    Hero Image
+                                                    {isUsingDefault && (
+                                                        <span style={{ 
+                                                            fontWeight: '400', 
+                                                            fontSize: '11px', 
+                                                            color: '#757575',
+                                                            marginLeft: '8px',
+                                                            backgroundColor: '#f0f0f0',
+                                                            padding: '2px 6px',
+                                                            borderRadius: '3px'
+                                                        }}>
+                                                            Default
+                                                        </span>
+                                                    )}
+                                                </p>
+                                                <img
+                                                    src={displayUrl}
+                                                    alt={heroImageAlt}
+                                                    style={{
+                                                        maxWidth: '100%',
+                                                        maxHeight: '150px',
+                                                        objectFit: 'cover',
+                                                        borderRadius: '4px',
+                                                        marginBottom: '10px',
+                                                        display: 'block',
+                                                        opacity: isUsingDefault ? 0.8 : 1,
+                                                        border: isUsingDefault ? '2px dashed #ccc' : 'none',
+                                                    }}
+                                                />
+                                                <div style={{ display: 'flex', gap: '8px' }}>
+                                                    <Button variant="secondary" onClick={open}>
+                                                        {isUsingDefault ? 'Replace Default' : 'Replace Image'}
+                                                    </Button>
+                                                    {!isUsingDefault && (
+                                                        <Button
+                                                            isDestructive
+                                                            variant="secondary"
+                                                            onClick={() => setAttributes({ 
+                                                                heroImageUrl: '',
+                                                                heroImageAlt: ''
+                                                            })}
+                                                        >
+                                                            Use Default
+                                                        </Button>
+                                                    )}
+                                                </div>
+                                            </>
+                                        ) : (
+                                            <Button variant="secondary" onClick={open}>
+                                                Select Hero Image
+                                            </Button>
+                                        )}
+                                    </div>
+                                );
+                            }}
                         />
                     </MediaUploadCheck>
 
-                    {heroImageUrl && (
+                    <SelectControl
+                        label="Display Mode"
+                        value={heroImageDisplayMode}
+                        options={[
+                            { label: 'Background', value: 'background' },
+                            { label: 'Inline', value: 'inline' },
+                        ]}
+                        onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
+                    />
+
+                    {heroImageDisplayMode === 'background' && (
+                        <SelectControl
+                            label="Image Position"
+                            value={heroImageAlignment}
+                            options={[
+                                { label: 'Center', value: 'center' },
+                                { label: 'Top', value: 'top' },
+                                { label: 'Bottom', value: 'bottom' },
+                                { label: 'Left', value: 'left' },
+                                { label: 'Right', value: 'right' },
+                            ]}
+                            onChange={(value) => setAttributes({ heroImageAlignment: value })}
+                        />
+                    )}
+
+                    {heroImageDisplayMode === 'inline' && (
                         <>
                             <SelectControl
-                                label="Display Mode"
-                                value={heroImageDisplayMode}
+                                label="Text Wrapping"
+                                value={heroImageTextWrap}
                                 options={[
-                                    { label: 'Background', value: 'background' },
-                                    { label: 'Inline', value: 'inline' },
+                                    { label: 'None (Centered)', value: 'none' },
+                                    { label: 'Wrap Left', value: 'left' },
+                                    { label: 'Wrap Right', value: 'right' },
                                 ]}
-                                onChange={(value) => setAttributes({ heroImageDisplayMode: value })}
+                                onChange={(value) => setAttributes({ heroImageTextWrap: value })}
+                                help={isRtl ? 'Note: Left/Right will be mirrored for RTL languages' : ''}
                             />
 
-                            <SelectControl
-                                label="Image Position"
-                                value={heroImageAlignment}
-                                options={[
-                                    { label: 'Center', value: 'center' },
-                                    { label: 'Top', value: 'top' },
-                                    { label: 'Bottom', value: 'bottom' },
-                                    { label: 'Left', value: 'left' },
-                                    { label: 'Right', value: 'right' },
-                                ]}
-                                onChange={(value) => setAttributes({ heroImageAlignment: value })}
+                            <RangeControl
+                                label="Max Image Width (%)"
+                                value={parseInt(heroImageMaxWidth.replace('%', '')) || 40}
+                                onChange={(value) => setAttributes({ heroImageMaxWidth: value + '%' })}
+                                min={10}
+                                max={100}
+                                step={5}
                             />
-
-                            {heroImageDisplayMode === 'inline' && (
-                                <SelectControl
-                                    label="Text Wrapping"
-                                    value={heroImageTextWrap}
-                                    options={[
-                                        { label: 'None (Centered)', value: 'none' },
-                                        { label: 'Wrap Left', value: 'left' },
-                                        { label: 'Wrap Right', value: 'right' },
-                                    ]}
-                                    onChange={(value) => setAttributes({ heroImageTextWrap: value })}
-                                />
-                            )}
                         </>
                     )}
 
@@ -356,20 +439,11 @@ export default function Edit({ attributes, setAttributes }) {
                         onChange={(value) => setAttributes({ heroImageOverlayColor: value })}
                         help="Choose dark or light tint depending on your image brightness."
                     />
-
-                    <RangeControl
-                        label="Max Image Width (%)"
-                        value={parseInt(heroImageMaxWidth.replace('%', '')) || 40}
-                        onChange={(value) => setAttributes({ heroImageMaxWidth: value + '%' })}
-                        min={10}
-                        max={100}
-                        step={5}
-                    />
                 </PanelBody>
 
                 {/* Daily Background Images */}
                 <PanelBody 
-                    title={`Daily Images${dailyImagesCustomized > 0 ? ` (${dailyImagesCustomized}/9 customized)` : ''}`} 
+                    title={`Daily Images${dailyImagesCustomized > 0 ? ` (${dailyImagesCustomized}/8 customized)` : ''}`} 
                     initialOpen={false}
                 >
                     <p style={{ marginBottom: '15px', color: '#757575', fontSize: '12px' }}>
@@ -495,6 +569,276 @@ export default function Edit({ attributes, setAttributes }) {
                         >
                             Reset All to Defaults
                         </Button>
+                    )}
+                </PanelBody>
+
+                {/* Call to Action */}
+                <PanelBody 
+                    title={`Call to Action${ctaPlacement !== 'none' ? ' ✓' : ''} (Premium)`}
+                    initialOpen={false}
+                >
+                    <SelectControl
+                        label="Placement"
+                        value={ctaPlacement}
+                        options={[
+                            { label: 'Disabled', value: 'none' },
+                            { label: 'After Week Ahead', value: 'after-week-ahead' },
+                            { label: 'After Sunday', value: 'after-sunday' },
+                            { label: 'After Monday', value: 'after-monday' },
+                            { label: 'After Tuesday', value: 'after-tuesday' },
+                            { label: 'After Wednesday', value: 'after-wednesday' },
+                            { label: 'After Thursday', value: 'after-thursday' },
+                            { label: 'After Friday', value: 'after-friday' },
+                            { label: 'After Saturday', value: 'after-saturday' },
+                            { label: 'After Summary (End)', value: 'after-summary' },
+                        ]}
+                        onChange={(value) => setAttributes({ ctaPlacement: value })}
+                        help="Choose where the CTA appears in the weekly horoscope."
+                    />
+
+                    {ctaPlacement !== 'none' && (
+                        <>
+                            {/* Headline */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <TextControl
+                                    label="Headline"
+                                    value={ctaHeadline}
+                                    onChange={(value) => setAttributes({ ctaHeadline: value })}
+                                    placeholder="e.g., Unlock Your Full Reading"
+                                />
+                                <SelectControl
+                                    label="Heading Level"
+                                    value={ctaHeadingLevel}
+                                    options={[
+                                        { label: 'H2', value: 'h2' },
+                                        { label: 'H3', value: 'h3' },
+                                        { label: 'H4', value: 'h4' },
+                                    ]}
+                                    onChange={(value) => setAttributes({ ctaHeadingLevel: value })}
+                                />
+                            </div>
+
+                            {/* Description Text */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <TextareaControl
+                                    label="Description"
+                                    value={ctaText}
+                                    onChange={(value) => setAttributes({ ctaText: value })}
+                                    placeholder="e.g., Get personalized insights and detailed predictions..."
+                                    rows={3}
+                                />
+                            </div>
+
+                            {/* Button */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <p style={{ fontWeight: '600', marginBottom: '8px' }}>Button</p>
+                                <TextControl
+                                    label="Button Text"
+                                    value={ctaButtonText}
+                                    onChange={(value) => setAttributes({ ctaButtonText: value })}
+                                    placeholder="e.g., Get Premium"
+                                />
+                                <TextControl
+                                    label="Button URL"
+                                    value={ctaButtonUrl}
+                                    onChange={(value) => setAttributes({ ctaButtonUrl: value })}
+                                    placeholder="e.g., https://example.com/premium"
+                                    type="url"
+                                />
+                            </div>
+
+                            {/* Image */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <p style={{ fontWeight: '600', marginBottom: '8px' }}>Image</p>
+                                <MediaUploadCheck>
+                                    <MediaUpload
+                                        onSelect={(media) => setAttributes({ 
+                                            ctaImageUrl: media.url,
+                                            ctaImageAlt: media.alt || ''
+                                        })}
+                                        allowedTypes={['image']}
+                                        render={({ open }) => (
+                                            <div>
+                                                {ctaImageUrl ? (
+                                                    <>
+                                                        <img
+                                                            src={ctaImageUrl}
+                                                            alt={ctaImageAlt}
+                                                            style={{
+                                                                maxWidth: '100%',
+                                                                maxHeight: '120px',
+                                                                objectFit: 'cover',
+                                                                borderRadius: '4px',
+                                                                marginBottom: '8px',
+                                                                display: 'block',
+                                                            }}
+                                                        />
+                                                        <div style={{ display: 'flex', gap: '5px', marginBottom: '10px' }}>
+                                                            <Button variant="secondary" onClick={open} size="small">
+                                                                Replace
+                                                            </Button>
+                                                            <Button 
+                                                                isDestructive 
+                                                                variant="secondary" 
+                                                                onClick={() => setAttributes({ ctaImageUrl: '', ctaImageAlt: '' })} 
+                                                                size="small"
+                                                            >
+                                                                Remove
+                                                            </Button>
+                                                        </div>
+                                                    </>
+                                                ) : (
+                                                    <Button variant="secondary" onClick={open} style={{ marginBottom: '10px' }}>
+                                                        Select Image
+                                                    </Button>
+                                                )}
+                                            </div>
+                                        )}
+                                    />
+                                </MediaUploadCheck>
+
+                                {ctaImageUrl && (
+                                    <>
+                                        <TextControl
+                                            label="Image Alt Text"
+                                            value={ctaImageAlt}
+                                            onChange={(value) => setAttributes({ ctaImageAlt: value })}
+                                            placeholder="Describe the image"
+                                        />
+                                        <RangeControl
+                                            label="Image Max Width (%)"
+                                            value={parseInt(ctaImageMaxWidth.replace('%', '')) || 100}
+                                            onChange={(value) => setAttributes({ ctaImageMaxWidth: value + '%' })}
+                                            min={10}
+                                            max={100}
+                                            step={5}
+                                        />
+                                        <ToggleControl
+                                            label="Make image clickable"
+                                            checked={ctaImageClickable}
+                                            onChange={(value) => setAttributes({ ctaImageClickable: value })}
+                                            help={ctaImageClickable ? 'Image will link to the Button URL.' : 'Image will not be clickable.'}
+                                        />
+                                    </>
+                                )}
+                            </div>
+
+                            {/* Background Color */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <p style={{ fontWeight: '600', marginBottom: '8px' }}>Background</p>
+                                
+                                <ToggleControl
+                                    label="Transparent background"
+                                    checked={ctaBackgroundTransparent}
+                                    onChange={(value) => setAttributes({ ctaBackgroundTransparent: value })}
+                                />
+
+                                {!ctaBackgroundTransparent && (
+                                    <>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                                            <div 
+                                                style={{
+                                                    width: '36px',
+                                                    height: '36px',
+                                                    borderRadius: '4px',
+                                                    border: '1px solid #ccc',
+                                                    background: ctaBackgroundColor || 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+                                                }}
+                                            />
+                                            <span style={{ fontSize: '12px', color: '#757575' }}>
+                                                {ctaBackgroundColor || 'Default gradient'}
+                                            </span>
+                                            {ctaBackgroundColor && (
+                                                <Button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    onClick={() => setAttributes({ ctaBackgroundColor: '' })}
+                                                >
+                                                    Reset
+                                                </Button>
+                                            )}
+                                        </div>
+
+                                        {hasEyeDropper && (
+                                            <Button
+                                                variant="secondary"
+                                                onClick={async () => {
+                                                    try {
+                                                        const eyeDropper = new window.EyeDropper();
+                                                        const result = await eyeDropper.open();
+                                                        setAttributes({ ctaBackgroundColor: result.sRGBHex });
+                                                    } catch (e) {
+                                                        // User cancelled or error
+                                                    }
+                                                }}
+                                                style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}
+                                            >
+                                                <span style={{ fontSize: '16px' }}>💧</span> Pick Color from Screen
+                                            </Button>
+                                        )}
+
+                                        <ColorPicker
+                                            color={ctaBackgroundColor || '#1a1a2e'}
+                                            onChange={(color) => setAttributes({ ctaBackgroundColor: color })}
+                                            enableAlpha={false}
+                                        />
+                                    </>
+                                )}
+                            </div>
+
+                            {/* Button Color */}
+                            <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid #e0e0e0' }}>
+                                <p style={{ fontWeight: '600', marginBottom: '8px' }}>Button Color</p>
+                                
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
+                                    <div 
+                                        style={{
+                                            width: '36px',
+                                            height: '36px',
+                                            borderRadius: '4px',
+                                            border: '1px solid #ccc',
+                                            background: ctaButtonColor || 'linear-gradient(135deg, #e94560 0%, #c23a51 100%)',
+                                        }}
+                                    />
+                                    <span style={{ fontSize: '12px', color: '#757575' }}>
+                                        {ctaButtonColor || 'Default gradient'}
+                                    </span>
+                                    {ctaButtonColor && (
+                                        <Button
+                                            variant="secondary"
+                                            size="small"
+                                            onClick={() => setAttributes({ ctaButtonColor: '' })}
+                                        >
+                                            Reset
+                                        </Button>
+                                    )}
+                                </div>
+
+                                {hasEyeDropper && (
+                                    <Button
+                                        variant="secondary"
+                                        onClick={async () => {
+                                            try {
+                                                const eyeDropper = new window.EyeDropper();
+                                                const result = await eyeDropper.open();
+                                                setAttributes({ ctaButtonColor: result.sRGBHex });
+                                            } catch (e) {
+                                                // User cancelled or error
+                                            }
+                                        }}
+                                        style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}
+                                    >
+                                        <span style={{ fontSize: '16px' }}>💧</span> Pick Color from Screen
+                                    </Button>
+                                )}
+
+                                <ColorPicker
+                                    color={ctaButtonColor || '#e94560'}
+                                    onChange={(color) => setAttributes({ ctaButtonColor: color })}
+                                    enableAlpha={false}
+                                />
+                            </div>
+                        </>
                     )}
                 </PanelBody>
             </InspectorControls>

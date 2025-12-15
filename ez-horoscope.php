@@ -4,7 +4,7 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.18
+Version: 2.2.2.19
 Author: EZHoroscope
 Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
 License: GPL-2.0-or-later
@@ -38,7 +38,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.18' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.19' );
 }
 if ( !defined( 'EZHP_PLUGIN_URL' ) ) {
     define( 'EZHP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -614,45 +614,37 @@ if ( function_exists( 'ezhp_fs' ) ) {
     add_shortcode( 'ezhp_ezweeklyhoroscope', 'ezhp_display_weekly_horoscope_section' );
     add_shortcode( 'ezhp_ezhoroscope_section', 'ezhp_display_horoscope_section_section' );
     function ezhp_display_horoscope_section_section(  $atts  ) {
-        // Extract shortcode attributes
         $atts = shortcode_atts( array(
             'sign'     => 'aquarius',
             'section'  => 'guidance',
             'language' => 'en',
         ), $atts );
-        $zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
-        $language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
-        $content_section = sanitize_text_field( strtolower( trim( $atts['section'] ) ) );
-        // Retrieve the Freemius license key
-        $license_key = ezhp_horoscope_get_license_key();
-        // Build the query arguments array
-        $query_args = array(
-            'zodiacSign' => ucfirst( $zodiac_sign ),
-            'content'    => $content_section,
-            'language'   => $language,
+        $ezhp_zodiac_sign = sanitize_text_field( strtolower( trim( $atts['sign'] ) ) );
+        $ezhp_language = sanitize_text_field( strtolower( trim( $atts['language'] ) ) );
+        $ezhp_content_section = sanitize_text_field( strtolower( trim( $atts['section'] ) ) );
+        $ezhp_api_key = sanitize_text_field( get_option( 'ezhp_horoscope_activation_guid', '' ) );
+        $ezhp_api_url = sprintf(
+            'https://api.ezhoroscope.com/api/Horoscope/western-section?zodiacSign=%s&content=%s&apikey=%s&language=%s',
+            rawurlencode( ucfirst( $ezhp_zodiac_sign ) ),
+            rawurlencode( $ezhp_content_section ),
+            rawurlencode( $ezhp_api_key ),
+            rawurlencode( $ezhp_language )
         );
-        // Only add the licenseKey if it exists
-        if ( !empty( $license_key ) ) {
-            $query_args['licenseKey'] = $license_key;
-        }
-        // Build the API URL with the query arguments
-        $api_url = add_query_arg( $query_args, 'https://www.enneagramzoom.com/api/HoroscopeApi/GetHoroscopeSection' );
-        // Make the API request
-        $response = wp_remote_get( $api_url );
-        // Check for errors in the response
-        if ( is_wp_error( $response ) ) {
+        $ezhp_response = wp_remote_get( $ezhp_api_url, [
+            'timeout' => 20,
+            'headers' => [
+                'Accept' => 'application/json',
+            ],
+        ] );
+        if ( is_wp_error( $ezhp_response ) ) {
             return 'Unable to retrieve horoscope section. Please try again later.';
         }
-        // Get the body of the response
-        $body = wp_remote_retrieve_body( $response );
-        // Decode the JSON response
-        $data = json_decode( $body, true );
-        // Check if decoding was successful and 'sectionHtml' exists
-        if ( json_last_error() !== JSON_ERROR_NONE || empty( $data['sectionHtml'] ) ) {
+        $ezhp_body = wp_remote_retrieve_body( $ezhp_response );
+        $ezhp_data = json_decode( $ezhp_body, true );
+        if ( empty( $ezhp_data ) || empty( $ezhp_data['sectionHtml'] ) ) {
             return 'Invalid response from the horoscope API.';
         }
-        // Output the 'sectionHtml' safely
-        return wp_kses_post( $data['sectionHtml'] );
+        return wp_kses_post( $ezhp_data['sectionHtml'] );
     }
 
     //End Weekly Horoscope Block

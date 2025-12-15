@@ -53,10 +53,6 @@
       "type": "string",
       "default": "en"
     },
-    "weekAheadImageUrl": {
-      "type": "string",
-      "default": ""
-    },
     "sundayImageUrl": {
       "type": "string",
       "default": ""
@@ -112,6 +108,62 @@
     "dailyImageOverlayColor": {
       "type": "string",
       "default": "black"
+    },
+    "ctaPlacement": {
+      "type": "string",
+      "default": "none"
+    },
+    "ctaHeadline": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaHeadingLevel": {
+      "type": "string",
+      "default": "h3"
+    },
+    "ctaText": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaButtonText": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaButtonUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaImageUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaImageAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaImageClickable": {
+      "type": "boolean",
+      "default": true
+    },
+    "ctaImageMaxWidth": {
+      "type": "string",
+      "default": "100%"
+    },
+    "ctaBackgroundColor": {
+      "type": "string",
+      "default": ""
+    },
+    "ctaBackgroundTransparent": {
+      "type": "boolean",
+      "default": false
+    },
+    "ctaButtonColor": {
+      "type": "string",
+      "default": ""
+    },
+    "sectionHeadingLevel": {
+      "type": "string",
+      "default": "bold"
     }
   },
   "example": {
