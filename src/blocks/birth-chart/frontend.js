@@ -287,10 +287,11 @@ function ezhp_bindBirthChartBlocks() {
                     styleSettings: ezhp_styleSettings
                 };
 
-                const ezhp_response = await fetch('/wp-json/ezhp/v1/birth-chart', {
+                const ezhp_response = await fetch('/wp-json/ezhp/v1/birth-chart?_=' + Date.now(), {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        'Cache-Control': 'no-cache'
                     },
                     body: JSON.stringify(ezhp_payload)
                 });

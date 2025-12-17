@@ -15,6 +15,16 @@ add_action('rest_api_init', function () {
     ]);
 });
 
+// Add no-cache headers to birth chart responses
+add_filter('rest_post_dispatch', function ($response, $server, $request) {
+    if ($request->get_route() === '/ezhp/v1/birth-chart') {
+        $response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+        $response->header('Pragma', 'no-cache');
+        $response->header('Expires', '0');
+    }
+    return $response;
+}, 10, 3);
+
 /**
  * Handle birth chart API request
  *
