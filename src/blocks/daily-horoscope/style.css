@@ -185,3 +185,7 @@
 .ez-daily-cta-link:hover {
   text-decoration: none;
 }
+/* Hide celestial influences background images (inline styles from API) */
+.eztype-flexbox-background {
+  background-image: none !important;
+}

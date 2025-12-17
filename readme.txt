@@ -5,7 +5,7 @@ Tags: horoscope, voice AI, astrology, tarot, numerology
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.0 
-Stable tag: 2.2.2.19
+Stable tag: 2.2.2.20
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -263,6 +263,9 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 
 
 == Changelog ==
+= 2.2.2.20 =
+* Fixes for daily horoscope.
+
 = 2.2.2.19 =
 * Fixes for horoscope section.
 * Major update to weekly horoscope block.  Now includes CTA options for adding your own call to action to the weekly horoscope (premium subscription necessary).
