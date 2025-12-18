@@ -52,19 +52,25 @@ function ezhp_rest_birth_chart( WP_REST_Request $ezhp_request ) {
         ];
     }
 
-    // Convert datetime-local format to ISO 8601 format
-    // Input: 2025-11-26T16:52 -> Output: 2025-11-26T16:52:00.000Z
+    // Format datetime for API - DO NOT append 'Z' as this is LOCAL time
+    // The API will convert to UTC based on the location's timezone
+    // Input: 2025-11-26T16:52 -> Output: 2025-11-26T16:52:00
     $ezhp_datetime_formatted = $ezhp_datetime;
     if (strlen($ezhp_datetime) === 16) {
-        // datetime-local format without seconds
-        $ezhp_datetime_formatted = $ezhp_datetime . ':00.000Z';
+        // datetime-local format without seconds - just add seconds
+        $ezhp_datetime_formatted = $ezhp_datetime . ':00';
     } elseif (strlen($ezhp_datetime) === 19) {
-        // Has seconds but no milliseconds/timezone
-        $ezhp_datetime_formatted = $ezhp_datetime . '.000Z';
-    } elseif (substr($ezhp_datetime, -1) !== 'Z') {
-        // Has no Z suffix
-        $ezhp_datetime_formatted = $ezhp_datetime . 'Z';
+        // Has seconds already, use as-is
+        $ezhp_datetime_formatted = $ezhp_datetime;
+    } elseif (substr($ezhp_datetime, -1) === 'Z') {
+        // Strip the Z suffix if present - we want local time, not UTC
+        $ezhp_datetime_formatted = substr($ezhp_datetime, 0, -1);
+        // Also strip milliseconds if present (e.g., .000Z -> remove .000)
+        if (preg_match('/\.\d{3}$/', $ezhp_datetime_formatted)) {
+            $ezhp_datetime_formatted = substr($ezhp_datetime_formatted, 0, -4);
+        }
     }
+    // Do NOT append 'Z' - the time is local to the birth location
 
     // Build the payload for the external API
     $ezhp_payload = [
