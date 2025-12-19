@@ -12,6 +12,10 @@
       "type": "string",
       "default": "en"
     },
+    "houseSystem": {
+      "type": "string",
+      "default": "placidus"
+    },
     "backgroundColor": {
       "type": "string",
       "default": "#ffffff"

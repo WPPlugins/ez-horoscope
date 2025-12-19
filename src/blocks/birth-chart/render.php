@@ -10,6 +10,7 @@ if (function_exists('ezhp_track_block_usage')) {
    SANITIZE INPUTS
 --------------------------------------------------------- */
 $ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
+$ezhp_house_system = sanitize_text_field($attributes['houseSystem'] ?? 'placidus');
 
 // Transparent background toggle
 $ezhp_transparent_background = ! empty($attributes['transparentBackground']) ? 'true' : 'false';
@@ -85,6 +86,7 @@ $ezhp_debug = ! empty($attributes['debug']) ? 'true' : 'false';
 $ezhp_output = '<div 
     class="wp-block ez-horoscope-block birth-chart-block"
     data-ezhp-lang="' . esc_attr($ezhp_language) . '"
+    data-house-system="' . esc_attr($ezhp_house_system) . '"
     data-transparent-background="' . esc_attr($ezhp_transparent_background) . '"
     data-background-color="' . esc_attr($ezhp_background_color) . '"
     data-circle-color="' . esc_attr($ezhp_circle_color) . '"
@@ -148,6 +150,22 @@ $ezhp_output .= '<div class="ezhp-form-row">';
 $ezhp_output .= '<label class="ezhp-label">Enter birth date and time:</label>';
 $ezhp_output .= '<input type="datetime-local" class="ezhp-datetime-input" value="">';
 $ezhp_output .= '</div>';
+$ezhp_output .= '<div class="ezhp-form-row">';
+$ezhp_output .= '<label class="ezhp-label ezhp-house-system-label">House System:</label>';
+$ezhp_output .= '<select class="ezhp-house-system-select">';
+$ezhp_output .= '<option value="placidus">Placidus</option>';
+$ezhp_output .= '<option value="koch">Koch</option>';
+$ezhp_output .= '<option value="porphyrius">Porphyrius</option>';
+$ezhp_output .= '<option value="regiomontanus">Regiomontanus</option>';
+$ezhp_output .= '<option value="campanus">Campanus</option>';
+$ezhp_output .= '<option value="equal">Equal House</option>';
+$ezhp_output .= '<option value="wholesign">Whole Sign</option>';
+$ezhp_output .= '<option value="meridian">Meridian</option>';
+$ezhp_output .= '<option value="alcabitus">Alcabitus</option>';
+$ezhp_output .= '<option value="morinus">Morinus</option>';
+$ezhp_output .= '<option value="topocentric">Topocentric</option>';
+$ezhp_output .= '</select>';
+$ezhp_output .= '</div>';
 $ezhp_output .= '<button type="button" class="ezhp-fetch-button wp-element-button">Generate Chart</button>';
 $ezhp_output .= '</div>';
 
@@ -163,6 +181,7 @@ echo wp_kses(
         'div' => [
             'class' => [],
             'data-ezhp-lang' => [],
+            'data-house-system' => [],
             'data-transparent-background' => [],
             'data-background-color' => [],
             'data-circle-color' => [],
@@ -228,6 +247,13 @@ echo wp_kses(
         'button' => [
             'type' => [],
             'class' => [],
+        ],
+        'select' => [
+            'class' => [],
+        ],
+        'option' => [
+            'value' => [],
+            'selected' => [],
         ],
     ]
 );

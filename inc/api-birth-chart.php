@@ -38,6 +38,7 @@ function ezhp_rest_birth_chart( WP_REST_Request $ezhp_request ) {
     $ezhp_location = isset($ezhp_body['location']) ? sanitize_text_field($ezhp_body['location']) : '';
     $ezhp_datetime = isset($ezhp_body['birthDateTimeLocal']) ? sanitize_text_field($ezhp_body['birthDateTimeLocal']) : '';
     $ezhp_language = isset($ezhp_body['language']) ? sanitize_text_field($ezhp_body['language']) : 'en';
+    $ezhp_house_system = isset($ezhp_body['houseSystem']) ? sanitize_text_field($ezhp_body['houseSystem']) : 'placidus';
     $ezhp_style    = isset($ezhp_body['styleSettings']) ? $ezhp_body['styleSettings'] : [];
 
     if (empty($ezhp_location)) {
@@ -77,6 +78,7 @@ function ezhp_rest_birth_chart( WP_REST_Request $ezhp_request ) {
         'location'           => $ezhp_location,
         'birthDateTimeLocal' => $ezhp_datetime_formatted,
         'language'           => $ezhp_language,
+        'houseSystem'        => $ezhp_house_system,
         'styleSettings'      => ezhp_sanitize_style_settings($ezhp_style),
     ];
 

@@ -8,18 +8,20 @@ import {
     TextControl,
     RangeControl,
     ToggleControl,
+    SelectControl,
     Button,
     Spinner,
     ColorPicker,
     __experimentalText as Text
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { ezhp_t } from './i18n';
+import { ezhp_t, ezhp_getHouseSystemName, EZHP_HOUSE_SYSTEMS } from './i18n';
 
 export default function Edit({ attributes, setAttributes }) {
 
     const {
         language = 'en',
+        houseSystem = 'placidus',
         backgroundColor,
         transparentBackground,
         circleColor,
@@ -89,6 +91,7 @@ export default function Edit({ attributes, setAttributes }) {
     // Build style settings object from attributes
     function buildStyleSettings() {
         return {
+            houseSystem,
             backgroundColor: transparentBackground ? 'transparent' : backgroundColor,
             transparentBackground,
             circleColor,
@@ -219,6 +222,15 @@ export default function Edit({ attributes, setAttributes }) {
                         label="Language"
                         value={language}
                         onChange={(value) => setAttributes({ language: value })}
+                    />
+                    <SelectControl
+                        label={ezhp_t(language, 'selectHouseSystem')}
+                        value={houseSystem}
+                        options={Object.keys(EZHP_HOUSE_SYSTEMS.en).map((key) => ({
+                            label: ezhp_getHouseSystemName(language, key),
+                            value: key
+                        }))}
+                        onChange={(value) => setAttributes({ houseSystem: value })}
                     />
                 </PanelBody>
 
@@ -610,6 +622,28 @@ export default function Edit({ attributes, setAttributes }) {
                                 border: '1px solid #ccc'
                             }}
                         />
+                    </div>
+
+                    <div style={{ marginBottom: '10px' }}>
+                        <label style={{ fontWeight: '600', display: 'block', marginBottom: '5px' }}>
+                            {ezhp_t(language, 'selectHouseSystem')}
+                        </label>
+                        <select
+                            value={houseSystem}
+                            onChange={(e) => setAttributes({ houseSystem: e.target.value })}
+                            style={{
+                                width: '100%',
+                                padding: '8px',
+                                borderRadius: '4px',
+                                border: '1px solid #ccc'
+                            }}
+                        >
+                            {Object.keys(EZHP_HOUSE_SYSTEMS.en).map((key) => (
+                                <option key={key} value={key}>
+                                    {ezhp_getHouseSystemName(language, key)}
+                                </option>
+                            ))}
+                        </select>
                     </div>
 
                     <Button

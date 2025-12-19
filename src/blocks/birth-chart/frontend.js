@@ -1,4 +1,4 @@
-import { ezhp_t } from './i18n.js';
+import { ezhp_t, ezhp_getHouseSystemName } from './i18n.js';
 
 // Flatpickr locale mapping
 const ezhp_flatpickrLocales = {
@@ -149,6 +149,26 @@ function ezhp_bindBirthChartBlocks() {
             ezhp_btn.textContent = ezhp_t(ezhp_lang, 'generateChart');
         }
 
+        // Translate house system label and dropdown options
+        const ezhp_houseSystemLabel = ezhp_block.querySelector('.ezhp-house-system-label');
+        if (ezhp_houseSystemLabel) {
+            ezhp_houseSystemLabel.textContent = ezhp_t(ezhp_lang, 'selectHouseSystem');
+        }
+
+        const ezhp_houseSystemSelect = ezhp_block.querySelector('.ezhp-house-system-select');
+        if (ezhp_houseSystemSelect) {
+            // Translate each option
+            const ezhp_options = ezhp_houseSystemSelect.querySelectorAll('option');
+            ezhp_options.forEach((ezhp_option) => {
+                const ezhp_value = ezhp_option.value;
+                ezhp_option.textContent = ezhp_getHouseSystemName(ezhp_lang, ezhp_value);
+            });
+
+            // Set initial value from data attribute
+            const ezhp_initialHouseSystem = ezhp_block.dataset.houseSystem || 'placidus';
+            ezhp_houseSystemSelect.value = ezhp_initialHouseSystem;
+        }
+
         const ezhp_locationInput = ezhp_block.querySelector('.ezhp-location-input');
         const ezhp_datetimeInput = ezhp_block.querySelector('.ezhp-datetime-input');
         const ezhp_button = ezhp_block.querySelector('.ezhp-fetch-button');
@@ -280,10 +300,12 @@ function ezhp_bindBirthChartBlocks() {
             };
 
             try {
+                const ezhp_houseSystemValue = ezhp_block.querySelector('.ezhp-house-system-select')?.value || ezhp_block.dataset.houseSystem || 'placidus';
                 const ezhp_payload = {
                     location: ezhp_location,
                     birthDateTimeLocal: ezhp_datetime,
                     language: ezhp_lang,
+                    houseSystem: ezhp_houseSystemValue,
                     styleSettings: ezhp_styleSettings
                 };
 

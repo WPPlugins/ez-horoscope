@@ -94,6 +94,39 @@
     color: #fff;
 }
 
+/* HOUSE SYSTEM SELECT */
+.birth-chart-block .ezhp-form select.ezhp-house-system-select {
+    font: inherit;
+    color: inherit;
+    background: inherit;
+    border: 1px solid currentColor;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    max-width: 400px;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.5rem;
+}
+
+.birth-chart-block .ezhp-form select.ezhp-house-system-select:focus {
+    outline: 2px solid #007cba;
+    outline-offset: 1px;
+}
+
+/* Ensure select is visible */
+.birth-chart-block .ezhp-form select.ezhp-house-system-select {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 40px;
+}
+
 /* BUTTON */
 .birth-chart-block .ezhp-form button.ezhp-fetch-button {
     font: inherit;
