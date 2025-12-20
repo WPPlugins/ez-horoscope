@@ -39,6 +39,8 @@ function ezhp_rest_birth_chart( WP_REST_Request $ezhp_request ) {
     $ezhp_datetime = isset($ezhp_body['birthDateTimeLocal']) ? sanitize_text_field($ezhp_body['birthDateTimeLocal']) : '';
     $ezhp_language = isset($ezhp_body['language']) ? sanitize_text_field($ezhp_body['language']) : 'en';
     $ezhp_house_system = isset($ezhp_body['houseSystem']) ? sanitize_text_field($ezhp_body['houseSystem']) : 'placidus';
+    $ezhp_include_transits = isset($ezhp_body['includeTransits']) ? (bool) $ezhp_body['includeTransits'] : true;
+    $ezhp_transit_datetime = isset($ezhp_body['transitDateTime']) ? sanitize_text_field($ezhp_body['transitDateTime']) : '';
     $ezhp_style    = isset($ezhp_body['styleSettings']) ? $ezhp_body['styleSettings'] : [];
 
     if (empty($ezhp_location)) {
@@ -79,8 +81,14 @@ function ezhp_rest_birth_chart( WP_REST_Request $ezhp_request ) {
         'birthDateTimeLocal' => $ezhp_datetime_formatted,
         'language'           => $ezhp_language,
         'houseSystem'        => $ezhp_house_system,
+        'includeTransits'    => $ezhp_include_transits,
         'styleSettings'      => ezhp_sanitize_style_settings($ezhp_style),
     ];
+
+    // Only include transitDateTime if provided
+    if (!empty($ezhp_transit_datetime)) {
+        $ezhp_payload['transitDateTime'] = $ezhp_transit_datetime;
+    }
 
     $ezhp_api_key = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
 

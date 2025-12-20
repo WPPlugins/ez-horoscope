@@ -22,6 +22,8 @@ export default function Edit({ attributes, setAttributes }) {
     const {
         language = 'en',
         houseSystem = 'placidus',
+        includeTransits = true,
+        transitDateTime = '',
         backgroundColor,
         transparentBackground,
         circleColor,
@@ -82,6 +84,10 @@ export default function Edit({ attributes, setAttributes }) {
     const [editorLocation, setEditorLocation] = useState('');
     const [editorDateTime, setEditorDateTime] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
+    const [editorTransitDateTime, setEditorTransitDateTime] = useState(() => {
+        const now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    });
 
     const blockProps = useBlockProps({
         className: 'ez-horoscope-block birth-chart-block',
@@ -166,8 +172,14 @@ export default function Edit({ attributes, setAttributes }) {
                 location: editorLocation,
                 birthDateTimeLocal: editorDateTime,
                 language: language,
+                includeTransits: includeTransits,
                 styleSettings: buildStyleSettings()
             };
+            
+            // Only include transitDateTime if provided
+            if (editorTransitDateTime) {
+                payload.transitDateTime = editorTransitDateTime;
+            }
 
             const response = await wp.apiFetch({
                 path: 'ezhp/v1/birth-chart',
@@ -645,6 +657,36 @@ export default function Edit({ attributes, setAttributes }) {
                             ))}
                         </select>
                     </div>
+
+                    <div style={{ marginBottom: '10px' }}>
+                        <label style={{ fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <input
+                                type="checkbox"
+                                checked={includeTransits}
+                                onChange={(e) => setAttributes({ includeTransits: e.target.checked })}
+                            />
+                            {ezhp_t(language, 'showTransits')}
+                        </label>
+                    </div>
+
+                    {includeTransits && (
+                        <div style={{ marginBottom: '10px' }}>
+                            <label style={{ fontWeight: '600', display: 'block', marginBottom: '5px' }}>
+                                {ezhp_t(language, 'transitDateTime')}
+                            </label>
+                            <input
+                                type="datetime-local"
+                                value={editorTransitDateTime}
+                                onChange={(e) => setEditorTransitDateTime(e.target.value)}
+                                style={{
+                                    width: '100%',
+                                    padding: '8px',
+                                    borderRadius: '4px',
+                                    border: '1px solid #ccc'
+                                }}
+                            />
+                        </div>
+                    )}
 
                     <Button
                         variant="primary"

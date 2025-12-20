@@ -155,6 +155,44 @@ function ezhp_bindBirthChartBlocks() {
             ezhp_houseSystemLabel.textContent = ezhp_t(ezhp_lang, 'selectHouseSystem');
         }
 
+        // Translate transit controls
+        const ezhp_transitLabel = ezhp_block.querySelector('.ezhp-transit-label');
+        if (ezhp_transitLabel) {
+            const ezhp_transitCheckbox = ezhp_transitLabel.querySelector('.ezhp-transit-checkbox');
+            if (ezhp_transitCheckbox) {
+                ezhp_transitLabel.innerHTML = '';
+                ezhp_transitLabel.appendChild(ezhp_transitCheckbox);
+                ezhp_transitLabel.appendChild(document.createTextNode(' ' + ezhp_t(ezhp_lang, 'showTransits')));
+            }
+        }
+
+        const ezhp_transitDatetimeLabel = ezhp_block.querySelector('.ezhp-transit-datetime-row .ezhp-label');
+        if (ezhp_transitDatetimeLabel) {
+            ezhp_transitDatetimeLabel.textContent = ezhp_t(ezhp_lang, 'transitDateTime');
+        }
+
+        // Initialize transit checkbox from data attribute
+        const ezhp_transitCheckbox = ezhp_block.querySelector('.ezhp-transit-checkbox');
+        if (ezhp_transitCheckbox) {
+            const ezhp_includeTransits = ezhp_block.dataset.includeTransits !== 'false';
+            ezhp_transitCheckbox.checked = ezhp_includeTransits;
+        }
+
+        // Initialize transit datetime input
+        // Initialize transit datetime input (default to current local datetime)
+        const ezhp_transitDatetimeInput = ezhp_block.querySelector('.ezhp-transit-datetime-input');
+        if (ezhp_transitDatetimeInput) {
+            const ezhp_transitDateTime = ezhp_block.dataset.transitDateTime || '';
+            if (ezhp_transitDateTime) {
+                ezhp_transitDatetimeInput.value = ezhp_transitDateTime;
+            } else {
+                // Set to current local datetime
+                const ezhp_now = new Date();
+                const ezhp_localIso = new Date(ezhp_now.getTime() - ezhp_now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+                ezhp_transitDatetimeInput.value = ezhp_localIso;
+            }
+        }
+
         const ezhp_houseSystemSelect = ezhp_block.querySelector('.ezhp-house-system-select');
         if (ezhp_houseSystemSelect) {
             // Translate each option
@@ -301,13 +339,31 @@ function ezhp_bindBirthChartBlocks() {
 
             try {
                 const ezhp_houseSystemValue = ezhp_block.querySelector('.ezhp-house-system-select')?.value || ezhp_block.dataset.houseSystem || 'placidus';
+                
+                // Get transit values
+                const ezhp_transitCheckboxEl = ezhp_block.querySelector('.ezhp-transit-checkbox');
+                const ezhp_transitDatetimeEl = ezhp_block.querySelector('.ezhp-transit-datetime-input');
+                const ezhp_includeTransits = ezhp_transitCheckboxEl ? ezhp_transitCheckboxEl.checked : true;
+                let ezhp_transitDateTime = ezhp_transitDatetimeEl ? ezhp_transitDatetimeEl.value.trim() : '';
+                
+                // Normalize transit datetime format
+                if (ezhp_transitDateTime && ezhp_transitDateTime.includes(' ')) {
+                    ezhp_transitDateTime = ezhp_transitDateTime.replace(' ', 'T');
+                }
+
                 const ezhp_payload = {
                     location: ezhp_location,
                     birthDateTimeLocal: ezhp_datetime,
                     language: ezhp_lang,
                     houseSystem: ezhp_houseSystemValue,
+                    includeTransits: ezhp_includeTransits,
                     styleSettings: ezhp_styleSettings
                 };
+                
+                // Only include transitDateTime if provided
+                if (ezhp_transitDateTime) {
+                    ezhp_payload.transitDateTime = ezhp_transitDateTime;
+                }
 
                 const ezhp_response = await fetch('/wp-json/ezhp/v1/birth-chart?_=' + Date.now(), {
                     method: 'POST',

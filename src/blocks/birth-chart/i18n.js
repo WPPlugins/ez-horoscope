@@ -7,7 +7,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Please enter location and birth date/time.",
         loading: "Loading…",
         errorLoading: "Error loading chart.",
-        previewPlaceholder: "Enter location and birth date/time above to preview chart."
+        previewPlaceholder: "Enter location and birth date/time above to preview chart.",
+        showTransits: "Show Transits",
+        transitDateTime: "Transit Date/Time",
     },
     fr: {
         enterLocation: "Entrez le lieu de naissance :",
@@ -17,7 +19,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Veuillez entrer le lieu et la date/heure de naissance.",
         loading: "Chargement…",
         errorLoading: "Erreur lors du chargement.",
-        previewPlaceholder: "Entrez le lieu et la date/heure ci-dessus pour prévisualiser."
+        previewPlaceholder: "Entrez le lieu et la date/heure ci-dessus pour prévisualiser.",
+        showTransits: "Afficher les transits",
+        transitDateTime: "Date/heure des transits",
     },
     it: {
         enterLocation: "Inserisci il luogo di nascita:",
@@ -27,7 +31,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Inserisci luogo e data/ora di nascita.",
         loading: "Caricamento…",
         errorLoading: "Errore nel caricamento.",
-        previewPlaceholder: "Inserisci luogo e data/ora sopra per l'anteprima."
+        previewPlaceholder: "Inserisci luogo e data/ora sopra per l'anteprima.",
+        showTransits: "Mostra transiti",
+        transitDateTime: "Data/ora transiti",
     },
     de: {
         enterLocation: "Geburtsort eingeben:",
@@ -37,7 +43,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Bitte Ort und Geburtsdatum/-zeit eingeben.",
         loading: "Laden…",
         errorLoading: "Fehler beim Laden.",
-        previewPlaceholder: "Geben Sie oben Ort und Datum/Zeit ein, um eine Vorschau anzuzeigen."
+        previewPlaceholder: "Geben Sie oben Ort und Datum/Zeit ein, um eine Vorschau anzuzeigen.",
+        showTransits: "Transite anzeigen",
+        transitDateTime: "Transit-Datum/Zeit",
     },
     es: {
         enterLocation: "Ingrese el lugar de nacimiento:",
@@ -47,7 +55,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Por favor ingrese el lugar y la fecha/hora de nacimiento.",
         loading: "Cargando…",
         errorLoading: "Error al cargar la carta.",
-        previewPlaceholder: "Ingrese el lugar y la fecha/hora arriba para previsualizar."
+        previewPlaceholder: "Ingrese el lugar y la fecha/hora arriba para previsualizar.",
+        showTransits: "Mostrar tránsitos",
+        transitDateTime: "Fecha/hora de tránsitos",
     },
     ar: {
         enterLocation: "أدخل مكان الولادة:",
@@ -57,7 +67,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "يرجى إدخال المكان وتاريخ/وقت الولادة.",
         loading: "جارٍ التحميل…",
         errorLoading: "خطأ في التحميل.",
-        previewPlaceholder: "أدخل المكان والتاريخ/الوقت أعلاه للمعاينة."
+        previewPlaceholder: "أدخل المكان والتاريخ/الوقت أعلاه للمعاينة.",
+        showTransits: "إظهار العبور",
+        transitDateTime: "تاريخ/وقت العبور",
     },
     bn: {
         enterLocation: "জন্মস্থান লিখুন:",
@@ -67,7 +79,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "অনুগ্রহ করে স্থান এবং জন্ম তারিখ/সময় লিখুন।",
         loading: "লোড হচ্ছে…",
         errorLoading: "চার্ট লোড করতে ত্রুটি।",
-        previewPlaceholder: "প্রিভিউ দেখতে উপরে স্থান এবং তারিখ/সময় লিখুন।"
+        previewPlaceholder: "প্রিভিউ দেখতে উপরে স্থান এবং তারিখ/সময় লিখুন।",
+        showTransits: "ট্রানজিট দেখান",
+        transitDateTime: "ট্রানজিট তারিখ/সময়",
     },
     cs: {
         enterLocation: "Zadejte místo narození:",
@@ -77,7 +91,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Zadejte místo a datum/čas narození.",
         loading: "Načítání…",
         errorLoading: "Chyba při načítání.",
-        previewPlaceholder: "Pro náhled zadejte výše místo a datum/čas."
+        previewPlaceholder: "Pro náhled zadejte výše místo a datum/čas.",
+        showTransits: "Zobrazit tranzity",
+        transitDateTime: "Datum/čas tranzitů",
     },
     da: {
         enterLocation: "Indtast fødested:",
@@ -87,7 +103,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Indtast venligst sted og fødselsdato/-tid.",
         loading: "Indlæser…",
         errorLoading: "Fejl ved indlæsning.",
-        previewPlaceholder: "Indtast sted og dato/tid ovenfor for forhåndsvisning."
+        previewPlaceholder: "Indtast sted og dato/tid ovenfor for forhåndsvisning.",
+        showTransits: "Vis transitter",
+        transitDateTime: "Transitdato/-tid",
     },
     el: {
         enterLocation: "Εισάγετε τόπο γέννησης:",
@@ -97,7 +115,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Εισάγετε τόπο και ημερομηνία/ώρα γέννησης.",
         loading: "Φόρτωση…",
         errorLoading: "Σφάλμα φόρτωσης.",
-        previewPlaceholder: "Εισάγετε τόπο και ημερομηνία/ώρα παραπάνω για προεπισκόπηση."
+        previewPlaceholder: "Εισάγετε τόπο και ημερομηνία/ώρα παραπάνω για προεπισκόπηση.",
+        showTransits: "Εμφάνιση διελεύσεων",
+        transitDateTime: "Ημερομηνία/ώρα διέλευσης",
     },
     et: {
         enterLocation: "Sisestage sünnikoht:",
@@ -108,7 +128,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Sisestage koht ja sünnikuupäev/-aeg.",
         loading: "Laadimine…",
         errorLoading: "Laadimisviga.",
-        previewPlaceholder: "Eelvaate jaoks sisestage ülal koht ja kuupäev/aeg."
+        previewPlaceholder: "Eelvaate jaoks sisestage ülal koht ja kuupäev/aeg.",
+        showTransits: "Näita transiite",
+        transitDateTime: "Transiidi kuupäev/aeg",
     },
     eu: {
         enterLocation: "Sartu jaiotze-lekua:",
@@ -117,7 +139,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Sartu lekua eta jaiotze-data/ordua.",
         loading: "Kargatzen…",
         errorLoading: "Errorea kargatzean.",
-        previewPlaceholder: "Aurrebista ikusteko, sartu goian lekua eta data/ordua."
+        previewPlaceholder: "Aurrebista ikusteko, sartu goian lekua eta data/ordua.",
+        showTransits: "Erakutsi igarotzeak",
+        transitDateTime: "Igarotze data/ordua",
     },
     fa: {
         enterLocation: "محل تولد را وارد کنید:",
@@ -127,7 +151,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "لطفاً مکان و تاریخ/زمان تولد را وارد کنید.",
         loading: "در حال بارگذاری…",
         errorLoading: "خطا در بارگذاری.",
-        previewPlaceholder: "برای پیش‌نمایش، مکان و تاریخ/زمان را در بالا وارد کنید."
+        previewPlaceholder: "برای پیش‌نمایش، مکان و تاریخ/زمان را در بالا وارد کنید.",
+        showTransits: "نمایش عبورها",
+        transitDateTime: "تاریخ/زمان عبور",
     },
     fi: {
         enterLocation: "Syötä syntymäpaikka:",
@@ -137,7 +163,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Syötä paikka ja syntymäaika/-päivä.",
         loading: "Ladataan…",
         errorLoading: "Virhe ladattaessa.",
-        previewPlaceholder: "Syötä paikka ja päivämäärä/aika yllä esikatsellaksesi."
+        previewPlaceholder: "Syötä paikka ja päivämäärä/aika yllä esikatsellaksesi.",
+        showTransits: "Näytä transitit",
+        transitDateTime: "Transitin päivämäärä/aika",
     },
     he: {
         enterLocation: "הזן מקום לידה:",
@@ -147,7 +175,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "אנא הזן מיקום ותאריך/שעת לידה.",
         loading: "טוען…",
         errorLoading: "שגיאה בטעינה.",
-        previewPlaceholder: "הזן מיקום ותאריך/שעה למעלה לתצוגה מקדימה."
+        previewPlaceholder: "הזן מיקום ותאריך/שעה למעלה לתצוגה מקדימה.",
+        showTransits: "הצג מעברים",
+        transitDateTime: "תאריך/שעת מעבר",
     },
     hi: {
         enterLocation: "जन्म स्थान दर्ज करें:",
@@ -157,7 +187,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "कृपया स्थान और जन्म तिथि/समय दर्ज करें।",
         loading: "लोड हो रहा है…",
         errorLoading: "लोड करने में त्रुटि।",
-        previewPlaceholder: "पूर्वावलोकन के लिए ऊपर स्थान और तिथि/समय दर्ज करें।"
+        previewPlaceholder: "पूर्वावलोकन के लिए ऊपर स्थान और तिथि/समय दर्ज करें।",
+        showTransits: "गोचर दिखाएं",
+        transitDateTime: "गोचर तिथि/समय",
     },
     hu: {
         enterLocation: "Adja meg a születési helyet:",
@@ -167,7 +199,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Kérjük, adja meg a helyet és a születési dátumot/időt.",
         loading: "Betöltés…",
         errorLoading: "Hiba a betöltéskor.",
-        previewPlaceholder: "Az előnézethez adja meg fent a helyet és a dátumot/időt."
+        previewPlaceholder: "Az előnézethez adja meg fent a helyet és a dátumot/időt.",
+        showTransits: "Tranzitok megjelenítése",
+        transitDateTime: "Tranzit dátum/idő",
     },
     id: {
         enterLocation: "Masukkan tempat lahir:",
@@ -177,7 +211,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Masukkan lokasi dan tanggal/waktu lahir.",
         loading: "Memuat…",
         errorLoading: "Kesalahan memuat.",
-        previewPlaceholder: "Masukkan lokasi dan tanggal/waktu di atas untuk pratinjau."
+        previewPlaceholder: "Masukkan lokasi dan tanggal/waktu di atas untuk pratinjau.",
+        showTransits: "Tampilkan Transit",
+        transitDateTime: "Tanggal/Waktu Transit",
     },
     ja: {
         enterLocation: "出生地を入力:",
@@ -187,7 +223,10 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "出生地と日時を入力してください。",
         loading: "読み込み中…",
         errorLoading: "読み込みエラー。",
-        previewPlaceholder: "上に場所と日時を入力してプレビューを表示します。"
+        previewPlaceholder: "上に場所と日時を入力してプレビューを表示します。",
+        showTransits: "トランジットを表示",
+        transitDateTime: "トランジット日時",
+
     },
     ko: {
         enterLocation: "출생 장소 입력:",
@@ -197,7 +236,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "출생 장소와 날짜/시간을 입력하세요.",
         loading: "로딩 중…",
         errorLoading: "로딩 오류.",
-        previewPlaceholder: "미리보기를 위해 위에 장소와 날짜/시간을 입력하세요."
+        previewPlaceholder: "미리보기를 위해 위에 장소와 날짜/시간을 입력하세요.",
+        showTransits: "트랜짓 표시",
+        transitDateTime: "트랜짓 날짜/시간",
     },
     lt: {
         enterLocation: "Įveskite gimimo vietą:",
@@ -206,7 +247,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Įveskite vietą ir gimimo datą/laiką.",
         loading: "Įkeliama…",
         errorLoading: "Įkėlimo klaida.",
-        previewPlaceholder: "Peržiūrai įveskite aukščiau vietą ir datą/laiką."
+        previewPlaceholder: "Peržiūrai įveskite aukščiau vietą ir datą/laiką.",
+        showTransits: "Rodyti tranzitus",
+        transitDateTime: "Tranzito data/laikas",
     },
     lv: {
         enterLocation: "Ievadiet dzimšanas vietu:",
@@ -215,7 +258,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Ievadiet vietu un dzimšanas datumu/laiku.",
         loading: "Ielādē…",
         errorLoading: "Ielādes kļūda.",
-        previewPlaceholder: "Priekšskatījumam ievadiet augstāk vietu un datumu/laiku."
+        previewPlaceholder: "Priekšskatījumam ievadiet augstāk vietu un datumu/laiku.",
+        showTransits: "Rādīt tranzītus",
+        transitDateTime: "Tranzīta datums/laiks",
     },
     ms: {
         enterLocation: "Masukkan tempat lahir:",
@@ -224,7 +269,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Sila masukkan lokasi dan tarikh/masa lahir.",
         loading: "Memuatkan…",
         errorLoading: "Ralat memuatkan.",
-        previewPlaceholder: "Masukkan lokasi dan tarikh/masa di atas untuk pratonton."
+        previewPlaceholder: "Masukkan lokasi dan tarikh/masa di atas untuk pratonton.",
+        showTransits: "Tunjukkan Transit",
+        transitDateTime: "Tarikh/Masa Transit",
     },
     nb: {
         enterLocation: "Skriv inn fødested:",
@@ -234,7 +281,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Vennligst skriv inn sted og fødselsdato/-tid.",
         loading: "Laster…",
         errorLoading: "Feil ved lasting.",
-        previewPlaceholder: "Skriv inn sted og dato/tid ovenfor for forhåndsvisning."
+        previewPlaceholder: "Skriv inn sted og dato/tid ovenfor for forhåndsvisning.",
+        showTransits: "Vis transitter",
+        transitDateTime: "Transittdato/-tid",
     },
     nl: {
         enterLocation: "Voer geboorteplaats in:",
@@ -244,7 +293,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Voer locatie en geboortedatum/-tijd in.",
         loading: "Laden…",
         errorLoading: "Fout bij laden.",
-        previewPlaceholder: "Voer hierboven locatie en datum/tijd in voor voorbeeld."
+        previewPlaceholder: "Voer hierboven locatie en datum/tijd in voor voorbeeld.",
+        showTransits: "Transits tonen",
+        transitDateTime: "Transit datum/tijd",
     },
     pl: {
         enterLocation: "Wprowadź miejsce urodzenia:",
@@ -254,7 +305,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Wprowadź miejsce i datę/godzinę urodzenia.",
         loading: "Ładowanie…",
         errorLoading: "Błąd ładowania.",
-        previewPlaceholder: "Wprowadź powyżej miejsce i datę/godzinę, aby zobaczyć podgląd."
+        previewPlaceholder: "Wprowadź powyżej miejsce i datę/godzinę, aby zobaczyć podgląd.",
+        showTransits: "Pokaż tranzyty",
+        transitDateTime: "Data/czas tranzytu",
     },
     pt: {
         enterLocation: "Digite o local de nascimento:",
@@ -264,7 +317,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Por favor, insira o local e a data/hora de nascimento.",
         loading: "Carregando…",
         errorLoading: "Erro ao carregar.",
-        previewPlaceholder: "Insira o local e a data/hora acima para visualizar."
+        previewPlaceholder: "Insira o local e a data/hora acima para visualizar.",
+        showTransits: "Mostrar trânsitos",
+        transitDateTime: "Data/hora do trânsito",
     },
     ro: {
         enterLocation: "Introduceți locul nașterii:",
@@ -274,7 +329,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Introduceți locația și data/ora nașterii.",
         loading: "Se încarcă…",
         errorLoading: "Eroare la încărcare.",
-        previewPlaceholder: "Introduceți locația și data/ora mai sus pentru previzualizare."
+        previewPlaceholder: "Introduceți locația și data/ora mai sus pentru previzualizare.",
+        showTransits: "Afișează tranzite",
+        transitDateTime: "Data/ora tranzitului",
     },
     ru: {
         enterLocation: "Введите место рождения:",
@@ -284,7 +341,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Пожалуйста, введите место и дату/время рождения.",
         loading: "Загрузка…",
         errorLoading: "Ошибка загрузки.",
-        previewPlaceholder: "Введите место и дату/время выше для предварительного просмотра."
+        previewPlaceholder: "Введите место и дату/время выше для предварительного просмотра.",
+        showTransits: "Показать транзиты",
+        transitDateTime: "Дата/время транзита",
     },
     sq: {
         enterLocation: "Shkruani vendin e lindjes:",
@@ -294,7 +353,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Shkruani vendndodhjen dhe datën/orën e lindjes.",
         loading: "Duke u ngarkuar…",
         errorLoading: "Gabim në ngarkim.",
-        previewPlaceholder: "Shkruani vendndodhjen dhe datën/orën më sipër për parapamje."
+        previewPlaceholder: "Shkruani vendndodhjen dhe datën/orën më sipër për parapamje.",
+        showTransits: "Shfaq transitet",
+        transitDateTime: "Data/ora e transitit",
     },
     sv: {
         enterLocation: "Ange födelseort:",
@@ -304,7 +365,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Ange plats och födelsedatum/-tid.",
         loading: "Laddar…",
         errorLoading: "Laddningsfel.",
-        previewPlaceholder: "Ange plats och datum/tid ovan för förhandsgranskning."
+        previewPlaceholder: "Ange plats och datum/tid ovan för förhandsgranskning.",
+        showTransits: "Visa transiter",
+        transitDateTime: "Transitdatum/-tid",
     },
     th: {
         enterLocation: "ป้อนสถานที่เกิด:",
@@ -314,7 +377,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "กรุณาป้อนสถานที่และวันที่/เวลาเกิด",
         loading: "กำลังโหลด…",
         errorLoading: "เกิดข้อผิดพลาดในการโหลด",
-        previewPlaceholder: "ป้อนสถานที่และวันที่/เวลาด้านบนเพื่อดูตัวอย่าง"
+        previewPlaceholder: "ป้อนสถานที่และวันที่/เวลาด้านบนเพื่อดูตัวอย่าง",
+        showTransits: "แสดงดาวจร",
+        transitDateTime: "วันที่/เวลาดาวจร",
     },
     tl: {
         enterLocation: "Ilagay ang lugar ng kapanganakan:",
@@ -324,7 +389,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Pakilagay ang lokasyon at petsa/oras ng kapanganakan.",
         loading: "Naglo-load…",
         errorLoading: "Error sa pag-load.",
-        previewPlaceholder: "Ilagay ang lokasyon at petsa/oras sa itaas para sa preview."
+        previewPlaceholder: "Ilagay ang lokasyon at petsa/oras sa itaas para sa preview.",
+        showTransits: "Ipakita ang mga Transit",
+        transitDateTime: "Petsa/Oras ng Transit",
     },
     tr: {
         enterLocation: "Doğum yerini girin:",
@@ -334,7 +401,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Lütfen yer ve doğum tarihi/saatini girin.",
         loading: "Yükleniyor…",
         errorLoading: "Yükleme hatası.",
-        previewPlaceholder: "Önizleme için yukarıya yer ve tarih/saat girin."
+        previewPlaceholder: "Önizleme için yukarıya yer ve tarih/saat girin.",
+        showTransits: "Transitleri göster",
+        transitDateTime: "Transit tarihi/saati",
     },
     uk: {
         enterLocation: "Введіть місце народження:",
@@ -344,7 +413,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Будь ласка, введіть місце та дату/час народження.",
         loading: "Завантаження…",
         errorLoading: "Помилка завантаження.",
-        previewPlaceholder: "Введіть місце та дату/час вище для попереднього перегляду."
+        previewPlaceholder: "Введіть місце та дату/час вище для попереднього перегляду.",
+        showTransits: "Показати транзити",
+        transitDateTime: "Дата/час транзиту",
     },
     ur: {
         enterLocation: "جائے پیدائش درج کریں:",
@@ -354,7 +425,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "براہ کرم مقام اور تاریخ/وقت پیدائش درج کریں۔",
         loading: "لوڈ ہو رہا ہے…",
         errorLoading: "لوڈ کرنے میں خرابی۔",
-        previewPlaceholder: "پیش نظارہ کے لیے اوپر مقام اور تاریخ/وقت درج کریں۔"
+        previewPlaceholder: "پیش نظارہ کے لیے اوپر مقام اور تاریخ/وقت درج کریں۔",
+        showTransits: "ٹرانزٹ دکھائیں",
+        transitDateTime: "ٹرانزٹ تاریخ/وقت",
     },
     eo: {
         enterLocation: "Enigu naskiĝlokon:",
@@ -364,7 +437,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Bonvolu enigi lokon kaj naskiĝdaton/horon.",
         loading: "Ŝargante…",
         errorLoading: "Eraro dum ŝargado.",
-        previewPlaceholder: "Enigu lokon kaj daton/horon supre por antaŭvidi."
+        previewPlaceholder: "Enigu lokon kaj daton/horon supre por antaŭvidi.",
+        showTransits: "Montri transitojn",
+        transitDateTime: "Transita dato/horo",
     },
     ga: {
         enterLocation: "Cuir isteach áit bhreithe:",
@@ -374,7 +449,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Cuir isteach suíomh agus dáta/am breithe le do thoil.",
         loading: "Ag lódáil…",
         errorLoading: "Earráid ag lódáil.",
-        previewPlaceholder: "Cuir isteach suíomh agus dáta/am thuas le réamhamharc."
+        previewPlaceholder: "Cuir isteach suíomh agus dáta/am thuas le réamhamharc.",
+        showTransits: "Taispeáin idirthurais",
+        transitDateTime: "Dáta/am idirthurais",
     },
     gl: {
         enterLocation: "Introduce o lugar de nacemento:",
@@ -384,7 +461,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Introduce a localización e a data/hora de nacemento.",
         loading: "Cargando…",
         errorLoading: "Erro ao cargar.",
-        previewPlaceholder: "Introduce a localización e a data/hora arriba para previsualizar."
+        previewPlaceholder: "Introduce a localización e a data/hora arriba para previsualizar.",
+        showTransits: "Mostrar tránsitos",
+        transitDateTime: "Data/hora do tránsito",
     },
     az: {
         enterLocation: "Doğum yerini daxil edin:",
@@ -394,7 +473,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Yer və doğum tarixi/vaxtını daxil edin.",
         loading: "Yüklənir…",
         errorLoading: "Yükləmə xətası.",
-        previewPlaceholder: "Önizləmə üçün yuxarıda yer və tarix/vaxt daxil edin."
+        previewPlaceholder: "Önizləmə üçün yuxarıda yer və tarix/vaxt daxil edin.",
+        showTransits: "Tranzitləri göstər",
+        transitDateTime: "Tranzit tarixi/vaxtı",
     },
     bg: {
         enterLocation: "Въведете място на раждане:",
@@ -404,7 +485,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Въведете място и дата/час на раждане.",
         loading: "Зареждане…",
         errorLoading: "Грешка при зареждане.",
-        previewPlaceholder: "Въведете място и дата/час по-горе за преглед."
+        previewPlaceholder: "Въведете място и дата/час по-горе за преглед.",
+        showTransits: "Покажи транзити",
+        transitDateTime: "Дата/час на транзита",
     },
     ca: {
         enterLocation: "Introdueix el lloc de naixement:",
@@ -414,7 +497,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Introdueix la ubicació i la data/hora de naixement.",
         loading: "Carregant…",
         errorLoading: "Error en carregar.",
-        previewPlaceholder: "Introdueix la ubicació i la data/hora a dalt per previsualitzar."
+        previewPlaceholder: "Introdueix la ubicació i la data/hora a dalt per previsualitzar.",
+        showTransits: "Mostra trànsits",
+        transitDateTime: "Data/hora del trànsit",
     },
     sk: {
         enterLocation: "Zadajte miesto narodenia:",
@@ -424,7 +509,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Zadajte miesto a dátum/čas narodenia.",
         loading: "Načítava sa…",
         errorLoading: "Chyba pri načítaní.",
-        previewPlaceholder: "Pre náhľad zadajte vyššie miesto a dátum/čas."
+        previewPlaceholder: "Pre náhľad zadajte vyššie miesto a dátum/čas.",
+        showTransits: "Zobraziť tranzity",
+        transitDateTime: "Dátum/čas tranzitu",
     },
     sl: {
         enterLocation: "Vnesite kraj rojstva:",
@@ -434,7 +521,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "Vnesite lokacijo in datum/čas rojstva.",
         loading: "Nalaganje…",
         errorLoading: "Napaka pri nalaganju.",
-        previewPlaceholder: "Za predogled vnesite zgoraj lokacijo in datum/čas."
+        previewPlaceholder: "Za predogled vnesite zgoraj lokacijo in datum/čas.",
+        showTransits: "Prikaži tranzite",
+        transitDateTime: "Datum/čas tranzita",
     },
     zh: {
         enterLocation: "输入出生地点：",
@@ -444,7 +533,9 @@ export const EZHP_BIRTH_CHART_I18N = {
         pleaseEnterDetails: "请输入出生地点和日期/时间。",
         loading: "加载中…",
         errorLoading: "加载错误。",
-        previewPlaceholder: "在上方输入地点和日期/时间以预览星盘。"
+        previewPlaceholder: "在上方输入地点和日期/时间以预览星盘。",
+        showTransits: "显示行运",
+        transitDateTime: "行运日期/时间",
     }
 };
 

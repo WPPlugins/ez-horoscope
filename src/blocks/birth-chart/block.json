@@ -16,6 +16,14 @@
   "type": "string",
   "default": "placidus"
 },
+    "includeTransits": {
+      "type": "boolean",
+      "default": true
+    },
+    "transitDateTime": {
+      "type": "string",
+      "default": ""
+    },
     "backgroundColor": {
       "type": "string",
       "default": "#ffffff"
@@ -182,7 +190,7 @@
     },
     "margin": {
       "type": "number",
-      "default": 50
+      "default": 80
     },
     "padding": {
       "type": "number",
