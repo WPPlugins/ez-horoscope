@@ -286,11 +286,13 @@ export default function Edit({ attributes, setAttributes }) {
                         value={lineColor}
                         onChange={(value) => setAttributes({ lineColor: value })}
                     />
+                    {/* Axis Font Color - hidden from editor but still functional
                     <ColorControl
                         label="Axis Font Color"
                         value={axisFontColor}
                         onChange={(value) => setAttributes({ axisFontColor: value })}
                     />
+                    */}
                     <ColorControl
                         label="Legend Font Color"
                         value={legendFontColor}
@@ -401,7 +403,7 @@ export default function Edit({ attributes, setAttributes }) {
                     />
                 </PanelBody>
 
-                {/* Aspect Orbits */}
+                {/* Aspect Orbits - hidden from editor but still functional
                 <PanelBody title="Aspect Orbits" initialOpen={false}>
                     <RangeControl
                         label="Conjunction Orbit"
@@ -452,6 +454,7 @@ export default function Edit({ attributes, setAttributes }) {
                         step={0.5}
                     />
                 </PanelBody>
+                */}
 
                 {/* Sizing & Strokes */}
                 <PanelBody title="Sizing & Strokes" initialOpen={false}>
