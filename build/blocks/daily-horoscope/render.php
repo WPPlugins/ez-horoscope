@@ -7,9 +7,18 @@ if (function_exists('ezhp_track_block_usage')) {
 }
 
 // Sanitize inputs
-$ezhp_sign     = sanitize_text_field($attributes['sign'] ?? 'aries');
-$ezhp_language = sanitize_text_field($attributes['language'] ?? 'en');
-$ezhp_api_key  = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
+$ezhp_sign            = sanitize_text_field($attributes['sign'] ?? 'aries');
+$ezhp_horoscope_style = sanitize_text_field($attributes['horoscopeStyle'] ?? 'poetic');
+$ezhp_language        = sanitize_text_field($attributes['language'] ?? 'en');
+$ezhp_api_key         = sanitize_text_field(get_option('ezhp_horoscope_activation_guid', ''));
+
+// Professional style is premium-only — force poetic for free users
+if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->can_use_premium_code__premium_only() ) {
+    // Premium user — allow professional style
+} else {
+    // Free user — force poetic
+    $ezhp_horoscope_style = 'poetic';
+}
 
 // RTL language detection
 $ezhp_rtl_languages = array('ar', 'he', 'fa', 'ur', 'yi', 'ps', 'sd');
@@ -78,6 +87,7 @@ $ezhp_is_premium = function_exists('ezhp_fs') && ezhp_fs()->can_use_premium_code
 
 // Build cache key — include hero attributes to bust cache when changed
 $ezhp_cache_key_parts = $ezhp_sign . '_' .
+    $ezhp_horoscope_style . '_' .
     $ezhp_language . '_' .
     ($attributes['heroImageUrl'] ?? '') . '_' .
     ($attributes['heroImageDisplayMode'] ?? '') . '_' .
@@ -157,13 +167,22 @@ if (!$ezhp_is_rest) {
     }
 }
 
-// Build API URL
-$ezhp_api_url = sprintf(
-    'https://api.ezhoroscope.com/api/Horoscope/western-daily?zodiacSign=%s&apikey=%s&language=%s',
-    rawurlencode($ezhp_sign),
-    rawurlencode($ezhp_api_key),
-    rawurlencode($ezhp_language)
-);
+// Build API URL based on horoscope style
+if ($ezhp_horoscope_style === 'professional') {
+    $ezhp_api_url = sprintf(
+        'https://api.ezhoroscope.com/api/DailyHoroscope/western-daily?zodiacSign=%s&apikey=%s&language=%s&style=professional',
+        rawurlencode($ezhp_sign),
+        rawurlencode($ezhp_api_key),
+        rawurlencode($ezhp_language)
+    );
+} else {
+    $ezhp_api_url = sprintf(
+        'https://api.ezhoroscope.com/api/Horoscope/western-daily?zodiacSign=%s&apikey=%s&language=%s',
+        rawurlencode($ezhp_sign),
+        rawurlencode($ezhp_api_key),
+        rawurlencode($ezhp_language)
+    );
+}
 
 // Fetch API data
 $ezhp_response = wp_remote_get($ezhp_api_url, [
@@ -242,11 +261,17 @@ if (isset($ezhp_data['horoscopeText'])) {
         }
     } elseif ($ezhp_hero_mode === 'inline') {
         // Determine float/margin
-        $ezhp_float_style = match ($ezhp_hero_wrap) {
-            'left'  => 'float:left;margin:0 1rem 1rem 0;',
-            'right' => 'float:right;margin:0 0 1rem 1rem;',
-            default => 'display:block;margin:0 auto 1rem auto;',
-        };
+        switch ($ezhp_hero_wrap) {
+                case 'left':
+                    $ezhp_float_style = 'float:left;margin:0 1rem 1rem 0;';
+                    break;
+                case 'right':
+                    $ezhp_float_style = 'float:right;margin:0 0 1rem 1rem;';
+                    break;
+                default:
+                    $ezhp_float_style = 'display:block;margin:0 auto 1rem auto;';
+                    break;
+            }
         $ezhp_hero_max_width = $attributes['heroImageMaxWidth'] ?? '40%';
 
         $ezhp_inline_html  = '<div class="ez-daily-inline-image" style="position:relative;">';
@@ -264,13 +289,29 @@ if (isset($ezhp_data['horoscopeText'])) {
             1
         );
 
-        // Inject inline image after the <div class="ez-hero-text">
-        $ezhp_html = preg_replace(
-            '/(<div\s+class="ez-hero-text">)/i',
-            '$1' . $ezhp_inline_html,
-            $ezhp_html,
-            1
-        );
+        // Insert image into .ez-hero-text (poetic) or .ez-professional-intro (professional)
+        $ezhp_inline_inserted = false;
+        
+        // Try poetic structure first (.ez-hero-text)
+        if (preg_match('/\bez-hero-text\b/', $ezhp_html)) {
+            $ezhp_html = preg_replace(
+                '/(<div\s+class="[^"]*\bez-hero-text\b[^"]*">)/is',
+                '$1' . $ezhp_inline_html,
+                $ezhp_html,
+                1
+            );
+            $ezhp_inline_inserted = true;
+        }
+        
+        // Fallback to professional structure (.ez-professional-intro)
+        if (!$ezhp_inline_inserted && preg_match('/\bez-professional-intro\b/', $ezhp_html)) {
+            $ezhp_html = preg_replace(
+                '/(<div\s+class="[^"]*\bez-professional-intro\b[^"]*">)/is',
+                '$1' . $ezhp_inline_html,
+                $ezhp_html,
+                1
+            );
+        }
     }
 }
 

@@ -4,9 +4,10 @@
 Plugin Name: EZ Horoscope Professional
 Plugin URI: https://ezhoroscope.com/
 Description: EZ Horoscope allows you to create beautiful, engaging horoscopes with daily updates, including advice, guidance, and accurate cosmic influences, all crafted to keep your readers coming back for more.
-Version: 2.2.2.25
+Version: 2.2.2.49
+Requires at least: 6.3
 Author: EZHoroscope
-Author URI: https://www.enneagramzoom.com/wordpress-plugins/wordpress-horoscope-plugin-instructions/
+Author URI: https://ezhoroscope.com/
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
@@ -29,6 +30,12 @@ Text Domain: ez-horoscope
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+// If another copy of EZ Horoscope (free or premium) is already loaded,
+// hand off to Freemius and stop here so nothing is declared twice.
+if ( function_exists( 'ezhp_fs' ) ) {
+    ezhp_fs()->set_basename( true, __FILE__ );
+    return;
+}
 add_action( 'plugins_loaded', function () {
     $locale = determine_locale();
     $mofile = plugin_dir_path( __FILE__ ) . 'languages/ez-horoscope-' . $locale . '.mo';
@@ -38,7 +45,7 @@ add_action( 'plugins_loaded', function () {
 } );
 // ✅ Define the plugin version as a constant so it’s accessible everywhere
 if ( !defined( 'EZHP_PLUGIN_VERSION' ) ) {
-    define( 'EZHP_PLUGIN_VERSION', '2.2.2.25' );
+    define( 'EZHP_PLUGIN_VERSION', '2.2.2.49' );
 }
 if ( !defined( 'EZHP_PLUGIN_URL' ) ) {
     define( 'EZHP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -53,8 +60,12 @@ require_once plugin_dir_path( __FILE__ ) . 'inc/api-chinese-horoscope.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-numerology.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-zodiac-compatibility.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-birth-chart.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/api-synastry-chart.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/api-moon-phase.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/summaries-rest.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/api-zodiac-profile.php';
 require_once plugin_dir_path( __FILE__ ) . 'shortcodes/shortcode-horoscope-summaries.php';
+require_once plugin_dir_path( __FILE__ ) . 'shortcodes/shortcode-weekly-section.php';
 if ( file_exists( dirname( __FILE__ ) . '/vendor/autoload.php' ) ) {
     require_once dirname( __FILE__ ) . '/vendor/autoload.php';
 }
@@ -87,25 +98,26 @@ if ( function_exists( 'ezhp_fs' ) ) {
                 // Include Freemius SDK.
                 require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
                 $ezhp_fs = fs_dynamic_init( array(
-                    'id'             => '16865',
-                    'slug'           => 'ez-horoscope',
-                    'type'           => 'plugin',
-                    'public_key'     => 'pk_ebe38fc821365ad3ae083dd5a6efc',
-                    'is_premium'     => false,
-                    'has_addons'     => false,
-                    'has_paid_plans' => true,
-                    'trial'          => array(
+                    'id'               => '16865',
+                    'slug'             => 'ez-horoscope',
+                    'type'             => 'plugin',
+                    'public_key'       => 'pk_ebe38fc821365ad3ae083dd5a6efc',
+                    'is_premium'       => false,
+                    'has_addons'       => false,
+                    'has_paid_plans'   => true,
+                    'trial'            => array(
                         'days'               => 14,
                         'is_require_payment' => true,
                     ),
-                    'menu'           => array(
+                    'menu'             => array(
                         'slug'    => 'ez-horoscope-settings',
                         'support' => false,
                         'parent'  => array(
                             'slug' => 'options-general.php',
                         ),
                     ),
-                    'is_live'        => true,
+                    'is_live'          => true,
+                    'is_org_compliant' => true,
                 ) );
             }
             return $ezhp_fs;
@@ -122,7 +134,7 @@ if ( function_exists( 'ezhp_fs' ) ) {
         }
         $shortcode_found = false;
         foreach ( $posts as $post ) {
-            if ( stripos( $post->post_content, '[ezhp_ezhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_ezweeklyhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eznumerology' ) !== false || stripos( $post->post_content, '[ezhp_ezsunsigncompatibility' ) !== false || stripos( $post->post_content, '[ezhp_ezchinesehoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eztarot_3cardspread' ) !== false || stripos( $post->post_content, '[ezhp_ezmoonphase' ) !== false ) {
+            if ( stripos( $post->post_content, '[ezhp_ezhoroscope ' ) !== false || stripos( $post->post_content, '[ezhp_ezweeklyhoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eznumerology' ) !== false || stripos( $post->post_content, '[ezhp_ezsunsigncompatibility' ) !== false || stripos( $post->post_content, '[ezhp_ezchinesehoroscope' ) !== false || stripos( $post->post_content, '[ezhp_eztarot_3cardspread' ) !== false || stripos( $post->post_content, '[ezhp_ezmoonphase' ) !== false ) {
                 $shortcode_found = true;
                 break;
             }
@@ -647,7 +659,74 @@ if ( function_exists( 'ezhp_fs' ) ) {
         return wp_kses_post( $ezhp_data['sectionHtml'] );
     }
 
-    //End Weekly Horoscope Block
+    /**
+     * Section Title Shortcode
+     * Usage: [ezhp_ezhoroscope_section_title sign="aries" section="moon-item" language="en"]
+     * Usage: [ezhp_ezhoroscope_section_title sign="aries" section="moon-item" tag="h3" class="planet-title"]
+     *
+     * @param array $atts Shortcode attributes.
+     * @return string The section title HTML.
+     */
+    add_shortcode( 'ezhp_ezhoroscope_section_title', 'ezhp_display_horoscope_section_title' );
+    function ezhp_display_horoscope_section_title(  $atts  ) {
+        $ezhp_atts = shortcode_atts( array(
+            'sign'     => 'aries',
+            'section'  => 'sun-item',
+            'language' => 'en',
+            'tag'      => '',
+            'class'    => '',
+        ), $atts, 'ezhp_ezhoroscope_section_title' );
+        $ezhp_zodiac_sign = sanitize_text_field( strtolower( trim( $ezhp_atts['sign'] ) ) );
+        $ezhp_language = sanitize_text_field( strtolower( trim( $ezhp_atts['language'] ) ) );
+        $ezhp_content_section = sanitize_text_field( strtolower( trim( $ezhp_atts['section'] ) ) );
+        $ezhp_tag = sanitize_key( $ezhp_atts['tag'] );
+        $ezhp_class = sanitize_html_class( $ezhp_atts['class'] );
+        $ezhp_api_key = sanitize_text_field( get_option( 'ezhp_horoscope_activation_guid', '' ) );
+        $ezhp_api_url = sprintf(
+            'https://api.ezhoroscope.com/api/Horoscope/western-section?zodiacSign=%s&content=%s&apikey=%s&language=%s',
+            rawurlencode( ucfirst( $ezhp_zodiac_sign ) ),
+            rawurlencode( $ezhp_content_section ),
+            rawurlencode( $ezhp_api_key ),
+            rawurlencode( $ezhp_language )
+        );
+        $ezhp_response = wp_remote_get( $ezhp_api_url, array(
+            'timeout' => 20,
+            'headers' => array(
+                'Accept' => 'application/json',
+            ),
+        ) );
+        if ( is_wp_error( $ezhp_response ) ) {
+            return '';
+        }
+        $ezhp_body = wp_remote_retrieve_body( $ezhp_response );
+        $ezhp_data = json_decode( $ezhp_body, true );
+        if ( empty( $ezhp_data ) || empty( $ezhp_data['sectionTitle'] ) ) {
+            return '';
+        }
+        $ezhp_title = sanitize_text_field( $ezhp_data['sectionTitle'] );
+        if ( empty( $ezhp_tag ) ) {
+            return esc_html( $ezhp_title );
+        }
+        $ezhp_allowed_tags = array(
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
+            'p',
+            'span',
+            'div',
+            'strong',
+            'em'
+        );
+        if ( !in_array( $ezhp_tag, $ezhp_allowed_tags, true ) ) {
+            return esc_html( $ezhp_title );
+        }
+        $ezhp_class_attr = ( !empty( $ezhp_class ) ? ' class="' . esc_attr( $ezhp_class ) . '"' : '' );
+        return '<' . esc_attr( $ezhp_tag ) . $ezhp_class_attr . '>' . esc_html( $ezhp_title ) . '</' . esc_attr( $ezhp_tag ) . '>';
+    }
+
     //Begin Tarot Block
     add_shortcode( 'ezhp_eztarot_3cardspread', 'ezhp_display_tarot_3cardspread' );
     function ezhp_display_tarot_3cardspread(  $atts  ) {
@@ -840,6 +919,7 @@ add_action( 'init', function () {
         //error_log('❌ Missing block.json in ' . $block_path);
     }
 } );
+//Includes code so only premium users have access to professional daily version of horoscope
 add_action( 'enqueue_block_editor_assets', function () {
     $handle = 'ezhoroscope-daily-horoscope-editor';
     $path = plugin_dir_path( __FILE__ ) . 'build/blocks/daily-horoscope/index.js';
@@ -858,9 +938,71 @@ add_action( 'enqueue_block_editor_assets', function () {
             filemtime( $path ),
             true
         );
+        // Premium-only: Pass premium flag to block editor (stripped from free version)
+        if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->can_use_premium_code__premium_only() ) {
+            wp_localize_script( $handle, 'ezhpBlockData', array(
+                'isPremium' => true,
+            ) );
+        }
         //error_log('✅ Enqueued Daily Horoscope block editor script');
     } else {
         //error_log('❌ Missing Daily Horoscope block editor script');
+    }
+} );
+// Register Monthly Horoscope Block.
+add_action( 'init', function () {
+    $ezhp_block_path = __DIR__ . '/build/blocks/monthly-horoscope';
+    if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
+        // Register shared stylesheet for both frontend & editor preview iframe.
+        wp_register_style(
+            'ezhoroscope-monthly-horoscope-style',
+            plugins_url( 'build/blocks/monthly-horoscope/style-index.css', __FILE__ ),
+            array(),
+            ( file_exists( $ezhp_block_path . '/style-index.css' ) ? filemtime( $ezhp_block_path . '/style-index.css' ) : EZHP_PLUGIN_VERSION )
+        );
+        register_block_type( $ezhp_block_path, array(
+            'style'         => 'ezhoroscope-monthly-horoscope-style',
+            'editor_style'  => 'ezhoroscope-monthly-horoscope-style',
+            'editor_script' => 'ezhoroscope-monthly-horoscope-editor',
+        ) );
+    }
+} );
+// Enqueue Monthly Horoscope Block Editor Script.
+add_action( 'enqueue_block_editor_assets', function () {
+    $ezhp_handle = 'ezhoroscope-monthly-horoscope-editor';
+    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/monthly-horoscope/index.js';
+    $ezhp_url = plugins_url( 'build/blocks/monthly-horoscope/index.js', __FILE__ );
+    if ( file_exists( $ezhp_path ) ) {
+        wp_enqueue_script(
+            $ezhp_handle,
+            $ezhp_url,
+            array(
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n',
+                'wp-server-side-render'
+            ),
+            filemtime( $ezhp_path ),
+            true
+        );
+    }
+} );
+// Enqueue Monthly Horoscope Frontend Script.
+add_action( 'wp_enqueue_scripts', function () {
+    if ( has_block( 'ezhoroscope/monthly-horoscope' ) ) {
+        $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/monthly-horoscope/frontend.js';
+        $ezhp_url = plugins_url( 'build/blocks/monthly-horoscope/frontend.js', __FILE__ );
+        if ( file_exists( $ezhp_path ) ) {
+            wp_enqueue_script(
+                'ezhoroscope-monthly-horoscope-frontend',
+                $ezhp_url,
+                array(),
+                filemtime( $ezhp_path ),
+                true
+            );
+        }
     }
 } );
 add_action( 'init', function () {
@@ -913,8 +1055,91 @@ add_action( 'enqueue_block_editor_assets', function () {
         ] );
     }
 } );
-// Enqueue daily-horoscope frontend.js in editor for CTA preview
+// Professional Weekly Horoscope Block
+add_action( 'init', function () {
+    $ezhp_block_path = __DIR__ . '/build/blocks/weekly-horoscope-professional';
+    if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
+        // Register shared stylesheet for both frontend & editor preview iframe
+        wp_register_style(
+            'ezhoroscope-weekly-horoscope-professional-style',
+            plugins_url( 'build/blocks/weekly-horoscope-professional/style-index.css', __FILE__ ),
+            [],
+            ( file_exists( $ezhp_block_path . '/style-index.css' ) ? filemtime( $ezhp_block_path . '/style-index.css' ) : EZHP_PLUGIN_VERSION )
+        );
+        register_block_type( $ezhp_block_path, [
+            'style'           => 'ezhoroscope-weekly-horoscope-professional-style',
+            'editor_style'    => 'ezhoroscope-weekly-horoscope-professional-style',
+            'editor_script'   => 'ezhoroscope-weekly-horoscope-professional-editor',
+            'render_callback' => function ( $attributes, $content ) {
+                ob_start();
+                include __DIR__ . '/build/blocks/weekly-horoscope-professional/render.php';
+                return ob_get_clean();
+            },
+        ] );
+    }
+} );
 add_action( 'enqueue_block_editor_assets', function () {
+    $ezhp_handle = 'ezhoroscope-weekly-horoscope-professional-editor';
+    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/weekly-horoscope-professional/index.js';
+    $ezhp_url = plugins_url( 'build/blocks/weekly-horoscope-professional/index.js', __FILE__ );
+    if ( file_exists( $ezhp_path ) ) {
+        wp_enqueue_script(
+            $ezhp_handle,
+            $ezhp_url,
+            [
+                'wp-blocks',
+                'wp-element',
+                'wp-editor',
+                'wp-components',
+                'wp-i18n',
+                'wp-server-side-render'
+            ],
+            filemtime( $ezhp_path ),
+            true
+        );
+        // Pass zodiac images URL and premium status to JavaScript
+        $ezhp_localize_data = [
+            'zodiacImagesUrl' => plugins_url( 'assets/images/zodiac/', __FILE__ ),
+        ];
+        // Premium-only: Pass premium flag to block editor (stripped from free version)
+        if ( function_exists( 'ezhp_fs' ) && ezhp_fs()->can_use_premium_code__premium_only() ) {
+            $ezhp_localize_data['isPremium'] = true;
+        }
+        wp_localize_script( $ezhp_handle, 'ezWeeklyHoroscopeProfessionalData', $ezhp_localize_data );
+    }
+} );
+// Zodiac Profile Block
+add_action( 'init', function () {
+    $block_path = __DIR__ . '/build/blocks/zodiac-profile';
+    if ( file_exists( $block_path . '/block.json' ) ) {
+        register_block_type( $block_path );
+    }
+} );
+add_action( 'wp_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'ezhp-zodiac-profile-frontend',
+        plugin_dir_url( __FILE__ ) . 'build/blocks/zodiac-profile/frontend.js',
+        ['wp-element'],
+        filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/zodiac-profile/frontend.js' ),
+        true
+    );
+} );
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        wp_enqueue_script(
+            'ezhp-zodiac-profile-frontend',
+            plugin_dir_url( __FILE__ ) . 'build/blocks/zodiac-profile/frontend.js',
+            ['wp-element'],
+            filemtime( plugin_dir_path( __FILE__ ) . 'build/blocks/zodiac-profile/frontend.js' ),
+            true
+        );
+    }
+} );
+// Enqueue daily-horoscope frontend.js in editor for CTA preview
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        return;
+    }
     $ezhp_frontend_path = plugin_dir_path( __FILE__ ) . 'build/blocks/daily-horoscope/frontend.js';
     if ( file_exists( $ezhp_frontend_path ) ) {
         wp_enqueue_script(
@@ -1034,8 +1259,7 @@ add_action( 'wp_enqueue_scripts', function () {
         true
     );
     // Keep original global variables (tarot.js depends on these)
-    wp_localize_script( 'ezhp-tarot-js', 'EZHP_TAROT_DECK_BASE', plugin_dir_url( __FILE__ ) . 'js/tarot/decks/' );
-    wp_localize_script( 'ezhp-tarot-js', 'EZHP_TAROT_IMAGE_BASE', plugin_dir_url( __FILE__ ) . 'images/tarot/' );
+    wp_add_inline_script( 'ezhp-tarot-js', 'var EZHP_TAROT_DECK_BASE = ' . wp_json_encode( plugin_dir_url( __FILE__ ) . 'js/tarot/decks/' ) . ';' . 'var EZHP_TAROT_IMAGE_BASE = ' . wp_json_encode( plugin_dir_url( __FILE__ ) . 'images/tarot/' ) . ';', 'before' );
 } );
 // Tarot 3-Card Spread Block
 add_action( 'init', function () {
@@ -1096,12 +1320,23 @@ add_action( 'init', function () {
         register_block_type( $ezhp_block_path );
     }
 } );
+// frontend.js is loaded by viewScript in block.json. Do not enqueue it here too,
+// or every click requests two charts.
+add_action( 'init', function () {
+}, 5 );
+// Synastry Chart Block
+add_action( 'init', function () {
+    $ezhp_block_path = __DIR__ . '/build/blocks/synastry-chart';
+    if ( file_exists( $ezhp_block_path . '/block.json' ) ) {
+        register_block_type( $ezhp_block_path );
+    }
+} );
 add_action( 'wp_enqueue_scripts', function () {
-    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/birth-chart/frontend.js';
+    $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/synastry-chart/frontend.js';
     if ( file_exists( $ezhp_path ) ) {
         wp_enqueue_script(
-            'ezhp-birth-chart-frontend',
-            plugin_dir_url( __FILE__ ) . 'build/blocks/birth-chart/frontend.js',
+            'ezhp-synastry-chart-frontend',
+            plugin_dir_url( __FILE__ ) . 'build/blocks/synastry-chart/frontend.js',
             ['wp-element'],
             filemtime( $ezhp_path ),
             true
@@ -1110,11 +1345,11 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 add_action( 'enqueue_block_assets', function () {
     if ( !is_admin() ) {
-        $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/birth-chart/frontend.js';
+        $ezhp_path = plugin_dir_path( __FILE__ ) . 'build/blocks/synastry-chart/frontend.js';
         if ( file_exists( $ezhp_path ) ) {
             wp_enqueue_script(
-                'ezhp-birth-chart-frontend',
-                plugin_dir_url( __FILE__ ) . 'build/blocks/birth-chart/frontend.js',
+                'ezhp-synastry-chart-frontend',
+                plugin_dir_url( __FILE__ ) . 'build/blocks/synastry-chart/frontend.js',
                 ['wp-element'],
                 filemtime( $ezhp_path ),
                 true
@@ -1149,7 +1384,12 @@ add_action( 'enqueue_block_editor_assets', function () {
             true
         );
     }
-    // Also load frontend.js in editor
+} );
+// Load moon-phase frontend.js inside the iframed editor canvas
+add_action( 'enqueue_block_assets', function () {
+    if ( !is_admin() ) {
+        return;
+    }
     $ezhp_frontend_path = plugin_dir_path( __FILE__ ) . 'build/blocks/moon-phase/frontend.js';
     if ( file_exists( $ezhp_frontend_path ) ) {
         wp_enqueue_script(
@@ -1194,38 +1434,43 @@ add_action( 'enqueue_block_assets', function () {
  *
  * @return bool
  */
-function ezhp_has_moon_phase_shortcode() {
-    global $post;
-    if ( !is_a( $post, 'WP_Post' ) ) {
-        return false;
+if ( !function_exists( 'ezhp_has_moon_phase_shortcode' ) ) {
+    function ezhp_has_moon_phase_shortcode() {
+        global $post;
+        if ( !is_a( $post, 'WP_Post' ) ) {
+            return false;
+        }
+        return has_shortcode( $post->post_content, 'ezhp_ezmoonphase' );
     }
-    return has_shortcode( $post->post_content, 'ezhp_ezmoonphase' );
-}
 
+}
 /**
  * Moon Phase Shortcode
  * Usage: [ezhp_ezmoonphase language="en" image_size="100"]
  */
 add_shortcode( 'ezhp_ezmoonphase', 'ezhp_moon_phase_shortcode_render' );
-function ezhp_moon_phase_shortcode_render(  $atts  ) {
-    $ezhp_atts = shortcode_atts( array(
-        'language'   => 'en',
-        'image_size' => 100,
-    ), $atts, 'ezhp_ezmoonphase' );
-    $ezhp_attributes = array(
-        'language'            => sanitize_text_field( $ezhp_atts['language'] ),
-        'imageSize'           => absint( $ezhp_atts['image_size'] ),
-        'newMoonImage'        => '',
-        'waxingCrescentImage' => '',
-        'firstQuarterImage'   => '',
-        'waxingGibbousImage'  => '',
-        'fullMoonImage'       => '',
-        'waningGibbousImage'  => '',
-        'lastQuarterImage'    => '',
-        'waningCrescentImage' => '',
-    );
-    ob_start();
-    $attributes = $ezhp_attributes;
-    include plugin_dir_path( __FILE__ ) . 'build/blocks/moon-phase/render.php';
-    return ob_get_clean();
+if ( !function_exists( 'ezhp_moon_phase_shortcode_render' ) ) {
+    function ezhp_moon_phase_shortcode_render(  $atts  ) {
+        $ezhp_atts = shortcode_atts( array(
+            'language'   => 'en',
+            'image_size' => 100,
+        ), $atts, 'ezhp_ezmoonphase' );
+        $ezhp_attributes = array(
+            'language'            => sanitize_text_field( $ezhp_atts['language'] ),
+            'imageSize'           => absint( $ezhp_atts['image_size'] ),
+            'newMoonImage'        => '',
+            'waxingCrescentImage' => '',
+            'firstQuarterImage'   => '',
+            'waxingGibbousImage'  => '',
+            'fullMoonImage'       => '',
+            'waningGibbousImage'  => '',
+            'lastQuarterImage'    => '',
+            'waningCrescentImage' => '',
+        );
+        ob_start();
+        $attributes = $ezhp_attributes;
+        include plugin_dir_path( __FILE__ ) . 'build/blocks/moon-phase/render.php';
+        return ob_get_clean();
+    }
+
 }

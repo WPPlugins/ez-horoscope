@@ -2,10 +2,10 @@
 Contributors: ezhoroscope
 Donate link: https://www.paypal.com/donate/?hosted_button_id=WQ7MAYJX7Q79U
 Tags: horoscope, voice AI, astrology, tarot, numerology
-Requires at least: 5.0
-Tested up to: 6.9
+Requires at least: 6.3
+Tested up to: 7.2
 Requires PHP: 7.0 
-Stable tag: 2.2.2.25
+Stable tag: 2.2.2.49
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,88 +17,66 @@ Astrologically accurate horoscopes with cosmic insights, advice, birth charts, a
 **Transform Your WordPress Site with Outstanding Astrology Content**
 Everything you need to create fantastic astrology, tarot, and numerology content with accurate and engaging horoscopes updated daily.
 
-⏱️ Quick setup – live in minutes.  Includes automation to generate all horoscope pages in the language of your choice with one button click.
-🔮 Seamlessly integrates horoscopes, tarot readings, and numerology insights
-🎨 Customize the look and feel to match your site
-🌍 Horoscope content available in 45+ languages
-🗣️ **New: AI Voice Agents for Your Website**  
-Bring your horoscopes to life with AI-powered voice agents. EZ Horoscope now integrates with the Brilyi Voice Agent platform, allowing you to embed a conversational AI widget directly on your WordPress site.  
+⏱️ Quick setup – live in minutes. Includes automation to generate all horoscope pages in the language of your choice with one button click.
+🔮 Complete astrology experience — seamlessly integrates horoscopes, birth charts, synastry charts, tarot readings, and numerology insights.
+🎨 Customize the look and feel to match your site.
+🌍 Horoscope content available in 43+ languages.
+🗣️ AI Voice Agents — Let visitors chat with a virtual astrologer via [Brilyi](https://dashboard.brilyi.com/) integration. Included free with Premium.
 
-Visitors can interact with your horoscopes by **voice** and text, ask questions, and receive spoken responses in real time. This feature boosts engagement, keeps readers on your site longer, and creates a modern, interactive astrology experience.  
+**Why EZ Horoscope?**
 
-⚠️ *Note: Voice Agent functionality requires an active [Brilyi](https://dashboard.brilyi.com/) subscription.*  Premium EZ Horoscope subscribers recieve a FREE Brilyi SEED tier subscription
+- 🔭 **Cosmic Accuracy** — Powered by NASA's astronomical ephemeris for precise planetary positions
+- ☿️ **Retrograde Tracking** — Real-time monitoring of all planetary retrogrades
+- ⭐ **Fixed Star Influences** — Daily conjunctions with 15 major fixed stars including Sirius and Regulus
+- 🌙 **Moon Phase Folklore** — Rich lunar insights beyond basic phase data
+- ⚡ **Zero Maintenance** — Content updates automatically every day at 03:00 UTC
 
-Version 2.2 introduces the all-new EZ Horoscope Blocks, making it easier than ever to build beautifully structured, dynamic astrology pages with zero coding required. These blocks let you drag-and-drop fully rendered Daily, Weekly, Chinese, and individual Horoscope Section components, along with Zodac Sign Compatibility, Numerology reports, and the customizable Birth Chart directly into the WordPress editor, giving you complete flexibility over layout, design, and flow. Whether you're building a single horoscope page or a full astrology portal, these blocks provide a seamless and modern editing experience that fits naturally into any theme.
+See EZ Horoscope in action: [ImmortalUnion.com](https://immortalunion.com/) | [ImmortalEmbrace.com](https://immortalembrace.com/)
 
-Each block automatically fetches fresh, accurate horoscope content in 45+ languages and displays it instantly in both the editor and on the frontend. You can customize hero images, headings, layout styles, and individual content sections with intuitive controls—all while preserving your site's typography and visual identity. These blocks make professional-grade horoscope pages accessible to everyone, empowering creators to launch stunning astrology content in minutes while boosting engagement, page views, and ad revenue effortlessly.
+**Version 2.2: Gutenberg Blocks**
 
-**Premium Features**
+EZ Horoscope Blocks are drag-and-drop components for Daily, Weekly, Monthly, and Chinese Horoscopes, plus Compatibility reports, Numerology, Birth Charts, and Tarot. Build complete astrology pages directly in the WordPress editor with zero coding.
 
-Upgrade to the Premium license for enhanced customization, premium content, and **awesome features**.
+Each block automatically fetches fresh content in 43+ languages and renders instantly in both the editor and frontend. Customize hero images, headings, and layout styles while preserving your theme's typography and design. From a single horoscope widget to a full astrology portal, these blocks fit naturally into any theme.
 
-✅ Included: Daily & Weekly Horoscopes
-Automatically updated in 45+ languages—no writing required. (Standalone value: $5/mo)
+**Free Features**
 
-🐉 Included: Detailed Chinese Horoscopes
-Authentic daily readings based on the Chinese zodiac. (Standalone value: $3/mo)
+✅ **Daily, Weekly & Monthly Horoscopes**
+Fresh content updated automatically in 43+ languages, with no writing required.
 
-🔮 Included: Tarot Card Readings
-Beautiful and accurate card spreads to deepen audience engagement. (Standalone value: $5/mo)
+📝 **Horoscope Summaries**
+Concise daily insights for homepage widgets and quick reads.
 
-🔢 Included: Full Numerology Reports
-Generate personalized life path, destiny, and soul number insights. (Standalone value: $5/mo)
+🌙 **Moon Phase Widget**
+Lunar guidance with zodiac-specific messaging and custom imagery.
 
-❤️ Included: Sun Sign Compatibility Reports
-Interactive compatibility insights that keep readers coming back. (Standalone value: $3/mo)
+🐉 **Chinese Horoscopes**
+Daily readings for all 12 Chinese zodiac animals.
 
-🪐 Included: Personalized Birth Chart Generator
-Create stunning natal charts with customizable colors, styles, and full multilingual support in 45+ languages. (Standalone value: $7/mo)
+🔮 **Tarot Card Readings**
+Interactive card spreads with beautiful imagery.
 
-📝 Included: Horoscope Summaries
-Concise, engaging daily summaries generated from detailed horoscope data—translated into 45+ languages automatically. (Standalone value: $3/mo)
+🔢 **Numerology Reports**
+Life path, destiny, and soul number insights.
 
-🌙 Included: Moon Phase Widget
-Display the current lunar phase with zodiac-specific guidance and custom imagery—fully translated in 45+ languages. (Standalone value: $3/mo)
+❤️ **Compatibility Reports**
+Sun sign pairings that keep visitors coming back.
 
-🚀 Included: Full Access to the EZ Horoscope Astrology API
-Use our API to power your own applications, custom widgets, and more. (Standalone value: $29/mo)
+🪐 **Birth & Synastry Charts**
+Customizable charts with multilingual support. Birth charts include readable tables of planets, houses and aspects.
 
-🗣️ Included: AI Voice Agent Integration
-Embed a "Talk to our AI" widget that lets visitors speak with a virtual astrologer for personalized, real-time guidance. (Requires an active Brilyi subscription, standalone value: $15/mo)
+*The free version includes occasional affiliate promotions in displayed content.*
 
-🎁 Included: Free Brilyi Voice AI Tier Subscription
-Your Premium license includes a complimentary Brilyi Seed subscription—create and deploy AI voice agents on your site at no additional cost. Your free subscription remains active as long as your EZ Horoscope Premium license is active. (Standalone value: $19/mo)- ✏️ Advanced shortcode control for full layout customization  
+**⭐ Premium Features** ($14.99/month)
 
-- 🎨 Flexible design options to match your site perfectly  
-- 🔒 Disable all affiliate links and calls-to-action  
-- 🧘 No API fees, no upsells, no astrology knowledge required  
-- 💸 14-day free trial + 30-day money-back guarantee
+- 📄 **Save as PDF:** visitors can save their birth chart, with its tables, as a PDF
+- 🎓 **Professional style** for the Daily Horoscope block
+- 🔒 **Hide promotional links** in the Daily Horoscope block
+- 📣 **Your own calls to action** in the daily, weekly, monthly and moon phase blocks
+- 🗣️ **AI Voice Agents:** a [Brilyi](https://dashboard.brilyi.com/) Seed subscription is included ($19/month value)
+- 💸 14-day free trial and 30-day money-back guarantee
 
-**All together, these features represent over $97/month in combined value—delivered for just $14.99/month.**
-
-**For a limited time, we are now including all of the above features in our free version.  Note that we reserve the right to exclude them from the free version at any time in the future and while they are in the free version to include promotions and affiliate product links in the content displayed in the free version.**
-
-
-
-To see examples of what you can do with the Premium version, [click here](https://ezhoroscope.com/professional-version/).
-Also check out this demo sites to see more of what is possible with this plugin: 
-[ImmortalUnion.Com](https://immortalunion.com/)
-[ImmortalEmbrace.Com](https://immortalembrace.com/)
-
-Our core platform is free and has everything you need to display beautiful and engaging horoscopes for each of the zodiac signs.
-
-- **Captivate Your Audience with Mesmerizing Daily Horoscopes** - Deliver compelling, beautifully crafted horoscopes for all 12 zodiac signs, keeping your readers coming back for more.
-- **Fresh Daily & Weekly Horoscopes** - Automatically updated content ensures your readers always have the latest astrological insights at their fingertips.
-- **Skyrocket Your Traffic & Ad Revenue** - Engage readers with captivating daily content that boosts clicks, increases return visits, and maximizes your earnings.
-- **Daily Dynamic Insights** - Each horoscope is thoughtfully crafted with new guidance, advice, and planetary influences, keeping your content engaging, relevant, and irresistible to readers.
-- **Cosmic Accuracy Powered by NASA** - We harness NASA’s astronomical ephemeris to calculate daily cosmic influences, ensuring precise and reliable astrological guidance.
-- **Never Miss a Retrograde** - Get real-time tracking and in-depth insights on every planetary retrograde, revealing how each one influences your zodiac sign’s journey.
-- **In-Depth Planetary Aspects** - From trines to oppositions and beyond, every celestial alignment is expertly interpreted and tailored to each zodiac sign’s horoscope.
-- **Moon Phases & Mystical Folklore** - Uncover the influence of each lunar phase and its rich folklore, helping your readers forge a deeper cosmic connection.
-- **Powerful Fixed Star Influences** - From Sirius to Regulus, our plugin tracks and interprets daily planetary conjunctions with 15 major fixed stars, bringing deeper cosmic insights to your horoscopes.
-- **Effortless Setup** - Up and running in minutes with a simple shortcode —no coding required. Start offering daily and weekly horoscopes that keep your audience coming back!
-- **Customizable Design** - Tailor the look of your horoscopes to match your website’s unique style. Adjust background colors, fonts, and sizes to create a seamless experience that fits perfectly with your theme.
-- **Premium Features Available** - Upgrade to the premium version to unlock advanced features, including **tarot Cards**, **numerology**, and  **individual horoscope components** for greater customization of the look and feel of your horoscopes, as well as the ability to **disable affiliate promotions, links, and call-to-actions**.  
+For more Premium examples, [click here](https://ezhoroscope.com/professional-version/).
 
 ==Affiliate Disclosure==
 
@@ -106,39 +84,18 @@ Some of the content generated in the free version of this plugin may include aff
 
 == Premium Features ==
 
-Upgrade to the Premium license for enhanced customization and support:
+A Premium license adds:
 
-**Advanced Shortcode Control**
-Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horoscope section" language="languageCode"]** to create custom horoscope pages. Mix and match components with your own design elements to build unique astrological content that updates automatically every day.
-
-**Customizable Components**
-
-- Guidance section
-- Advice section
-- Reflection section
-- Lunar phase information
-- Individual sun and planetary aspects
-- Detailed cosmic guidance
-
-**Enhanced Customization**
-
-- Flexible headline tag control
-- Remove or modify top headlines
-- Custom layout options
-- Complete control over page design
-- No affiliate promotions or links
-
-**Premium Only Features**
-
-- Disable promotional links
-- Add your own call to actions using images, links, and or buttons (Currently available for Daily Horoscope and Moon Phase)
-
-
-
-Your horoscope pages maintain professional accuracy while matching your site's unique style. All content updates automatically daily, ensuring fresh astrological insights for your visitors.
+- **Save as PDF** for birth charts
+- **Professional style** for the Daily Horoscope block
+- **Hide promotional links** in the Daily Horoscope block
+- **Your own calls to action**, with images, links and buttons, in the daily, weekly, monthly and moon phase blocks
 
 To see examples of what you can do with the premium version [click here](https://ezhoroscope.com/professional-version/)
 
+== Custom Horoscope Pages ==
+
+Use the shortcode **[ezhp_ezhoroscope_section sign="zodiac sign" section="horoscope section" language="languageCode"]** to place individual parts of the daily horoscope, such as guidance, advice, reflection and the lunar phase, in your own page design. The content updates automatically every day.
 
 ==Links To Example Content==
 The following links are to pages on our site and are examples of the content, graphics, and layout of the horoscopes created with the free version.
@@ -187,7 +144,7 @@ To display weekly horoscopes, use the **EZ Horoscope Weekly Horoscope Block**.
 2. Enter your Brilyi API key and select your voice agent.  
 3. Copy the generated shortcode (example: `[ezhp_voice_agent id="your-agent-id"]`).  
 4. Paste the shortcode into any post or page.  
-5. A “Talk to our AI” button will appear, allowing visitors to chat with your astrology voice agent in real time. 
+5. A "Talk to our AI" button will appear, allowing visitors to chat with your astrology voice agent in real time. 
 6. Check out our [youtube channel](https://www.youtube.com/@ezhoroscope) for videos on how to use.
 
 == Screenshots ==
@@ -196,7 +153,7 @@ To display weekly horoscopes, use the **EZ Horoscope Weekly Horoscope Block**.
    *Link* Define a link to the detailed horoscope page for that zodiac sign
 
 2. **Birth Chart**
-   *Birth charts are fully customizable*
+   *Birth charts are fully customizable including colors, layout, and legend*
 
 3. **Chinese Horoscope**
    *This is an example of the chinese horoscope in the Astro Theme*
@@ -263,10 +220,94 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 
 
 == Changelog ==
+= 2.2.2.49 =
+* Fixed: "WP_Scripts::localize was called incorrectly" notices on sites with WordPress debugging turned on.
+
+= 2.2.2.48 =
+* New: Birth Chart shows planets, houses and aspects as readable tables below the chart, with a setting to hide them.
+* New (Premium): Save as PDF button for the Birth Chart.
+* New: Birth Chart shows the birth place that was found and the time zone offset used.
+* Improved: The Signs Color setting now changes the zodiac symbols on the Birth Chart.
+* Fixed: Birth Chart transits now use the visitor's correct local time.
+* Fixed: Birth Chart no longer requests each chart twice.
+* Fixed: The Birth Chart preview in the block editor uses the selected house system.
+* Updated: Free and Premium feature lists in the readme.
+
+= 2.2.2.47 =
+* Updated Freemius SDK
+* Compatibility: Minimum required WordPress version is now 6.3.
+* Compatibility: Updated all blocks to Block API version 3 for the iframed block editor in WordPress 7.0 and later.
+* Fixes for CTAs
+
+= 2.2.2.46 =
+* Fixes for Tarot.
+
+= 2.2.2.45 =
+* Fixes for automation timeouts.
+
+= 2.2.2.44 =
+* Fixed: Horoscope Summaries block now loads correctly on sites where the WordPress REST API is restricted to unauthenticated users (e.g., sites running the "Disable WP REST API" plugin or similar security configurations). The block now uses admin-ajax.php as its primary loading path, with the REST API kept as an automatic fallback.
+* Improved: Cache-busting on the Horoscope Summaries block now refreshes hourly, keeping content current across CDN and page-cache layers while still respecting immediate invalidation on post save.
+
+= 2.2.2.43 =
+* Updates to New Zodiac Profile Block.
+
+= 2.2.2.42 =
+* Updates to the daily horoscope block css to support professional style.
+* New Zodiac Profile block - English only for now.
+
+= 2.2.2.41 =
+* Updates to the daily horoscope block css to support professional style.
+
+= 2.2.2.40 =
+* Added new professional style option to weekly horoscope. Only available for premium subscribers.
+
+= 2.2.2.39 =
+* Added new professional style option to daily horoscope. Only available for premium subscribers.
+
+= 2.2.2.38 =
+* Added cache clearing mechanism.
+
+= 2.2.2.37 =
+* Style fix for birth chart data entry.
+
+= 2.2.2.36 =
+* Fix for Monthly horoscope block pages not publishing.
+
+= 2.2.2.35 =
+* Added Monthly Horoscope
+
+= 2.2.2.34 =
+* Css fixes for horoscope summaries.
+
+= 2.2.2.33 =
+* Added section title shortcode.
+
+= 2.2.2.32 =
+* Fix so that weekly horoscope sections do not load horoscpe.js
+
+= 2.2.2.31 =
+* Updates to individual weekly horoscope sections adding title.
+
+= 2.2.2.30 =
+* Updates to admin automation.
+
+= 2.2.2.29 =
+* Added shortcode for individual weekly horoscope sections.
+
+= 2.2.2.28 =
+* Fix for perpetual loading in the block editor of the horoscope summaries block.
+
+= 2.2.2.27 =
+* Fix for potential caching issues with summaries block.
+
+= 2.2.2.26 =
+* Added synastry chart.
+
 = 2.2.2.25 =
 * Modifications to birth chart editor
 
-= 2.2.2.23 =
+= 2.2.2.24 =
 * Added transits to birth chart
 
 = 2.2.2.23 =
@@ -395,4 +436,3 @@ Note: Each promo code is single-use and tied to your EZ Horoscope account. If yo
 = 1.0 =
 * Initial release of the EZ Horoscope Plugin.
 * Display daily horoscope content via an iframe.
-

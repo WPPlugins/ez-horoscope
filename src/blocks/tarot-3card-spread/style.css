@@ -73,6 +73,16 @@
     justify-content: center;
 }
 
+/* The translateY'd container box overlaps the shuffle button;
+   let clicks pass through the container, keep slots interactive */
+.ez-tarot-spread .selected-cards {
+    pointer-events: none;
+}
+
+.ez-tarot-spread .selected-cards .selected-slot {
+    pointer-events: auto;
+}
+
 /* FIX: Consistent slot sizing (265px) for selected cards */
 .selected-slot,
 .ez-tarot-spread .selected-slot {

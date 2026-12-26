@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "ezhoroscope/birth-chart",
   "title": "EZ Birth Chart",
   "category": "widgets",
@@ -23,6 +23,10 @@
     "transitDateTime": {
       "type": "string",
       "default": ""
+    },
+    "showTables": {
+      "type": "boolean",
+      "default": true
     },
     "backgroundColor": {
       "type": "string",

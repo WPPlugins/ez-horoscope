@@ -31,7 +31,6 @@
     border: 1px solid currentColor;
     padding: 0.5rem 0.75rem;
     border-radius: 4px;
-    max-width: 400px;
 }
 
 /* DATETIME INPUT (native datetime-local with flatpickr enhancement) */
@@ -43,7 +42,6 @@
     border: 1px solid currentColor;
     padding: 0.5rem 0.75rem;
     border-radius: 4px;
-    max-width: 400px;
     width: 100%;
     box-sizing: border-box;
     -webkit-appearance: none;
@@ -64,6 +62,40 @@
     visibility: visible !important;
     opacity: 1 !important;
     min-height: 40px;
+}
+
+/* Transit row - checkbox and datetime on same line */
+.birth-chart-block .ezhp-transit-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.birth-chart-block .ezhp-transit-row .ezhp-transit-label {
+    white-space: nowrap;
+}
+
+.birth-chart-block .ezhp-transit-row .ezhp-transit-datetime-label {
+    white-space: nowrap;
+}
+
+.birth-chart-block .ezhp-transit-row .ezhp-transit-datetime-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* House System + Button row */
+.birth-chart-block .ezhp-house-button-row {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.birth-chart-block .ezhp-house-system-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
 }
 
 /* Flatpickr calendar styling overrides */
@@ -102,7 +134,6 @@
     border: 1px solid currentColor;
     padding: 0.5rem 0.75rem;
     border-radius: 4px;
-    max-width: 400px;
     width: 100%;
     box-sizing: border-box;
     -webkit-appearance: none;
@@ -137,6 +168,12 @@
     border-radius: 4px;
     cursor: pointer;
     width: fit-content;
+    white-space: nowrap;
+}
+
+.birth-chart-block .ezhp-form button.ezhp-fetch-button:disabled {
+    opacity: 0.6;
+    cursor: default;
 }
 
 .birth-chart-block .ezhp-form button.ezhp-fetch-button:hover {
@@ -172,6 +209,129 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* CHART RESULT (layout follows the block's own width) */
+.birth-chart-block .ezhp-chart-result {
+    container-type: inline-size;
+    width: 100%;
+    font-family: inherit;
+}
+
+.birth-chart-block .ezhp-chart-panel {
+    position: relative;
+    background: var(--ezhp-chart-background, transparent);
+    border-radius: 8px;
+}
+
+.birth-chart-block .ezhp-chart-text {
+    color: var(--ezhp-chart-text, inherit);
+}
+
+.birth-chart-block .ezhp-chart-place {
+    margin: 0;
+    padding: 0.75rem 1rem;
+}
+
+.birth-chart-block .ezhp-chart-tables {
+    padding: 0.5rem 0.5rem 1rem;
+    overflow-x: auto;
+}
+
+.birth-chart-block .ezhp-chart-title {
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.birth-chart-block .ezhp-chart-columns {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    align-items: flex-start;
+}
+
+/* Each table starts at its natural width; the two stack when they don't fit side by side */
+.birth-chart-block .ezhp-chart-columns table.ezhp-chart-table {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+.birth-chart-block table.ezhp-chart-table {
+    display: table;
+    width: 100%;
+    margin: 1rem 0 0;
+    border: 0;
+    border-collapse: collapse;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875em;
+    text-align: start;
+}
+
+.birth-chart-block .ezhp-chart-table caption {
+    caption-side: top;
+    padding: 0.5rem 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+}
+
+.birth-chart-block .ezhp-chart-table tr {
+    background: transparent;
+    border: 0;
+}
+
+.birth-chart-block .ezhp-chart-table th,
+.birth-chart-block .ezhp-chart-table td {
+    padding: 0.4rem 0.25rem;
+    border: 0;
+    border-top: 1px solid var(--ezhp-chart-border, currentColor);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: normal;
+    text-align: start;
+    text-transform: none;
+    vertical-align: baseline;
+    hyphens: auto;
+}
+
+.birth-chart-block .ezhp-chart-table td:last-child:not(:only-child) {
+    white-space: nowrap;
+}
+
+.birth-chart-block .ezhp-chart-table .ezhp-chart-angle th,
+.birth-chart-block .ezhp-chart-table .ezhp-chart-angle td {
+    font-weight: 600;
+}
+
+/* One font for every symbol: Windows, then Mac and iPhone, then Android and Linux */
+.birth-chart-block .ezhp-chart-glyph,
+.birth-chart-block .ezhp-chart-retrograde {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols2", sans-serif;
+}
+
+.birth-chart-block .ezhp-chart-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@container (min-width: 600px) {
+    .birth-chart-block .ezhp-chart-tables {
+        padding-inline: 1rem;
+    }
+}
+
+@container (min-width: 27em) {
+    .birth-chart-block .ezhp-chart-table wbr {
+        display: none;
+    }
+}
+
 /* LOADING STATE */
 .birth-chart-block .ezhp-loading {
     padding: 2rem;
@@ -200,6 +360,11 @@
     justify-content: center;
 }
 
+.birth-chart-block .birth-chart-preview .birth-chart-result {
+    width: 100%;
+    margin-top: 0;
+}
+
 .birth-chart-block .birth-chart-preview img {
     max-width: 100%;
     height: auto;
@@ -211,17 +376,49 @@
 
 @media (min-width: 600px) {
     .birth-chart-block .ezhp-form {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: flex-end;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: end;
     }
 
     .birth-chart-block .ezhp-form-row {
-        flex: 1;
-        min-width: 200px;
+        min-width: 0;
     }
 
-    .birth-chart-block .ezhp-form button.ezhp-fetch-button {
-        align-self: flex-end;
+    /* Row 1: datetime left, location right */
+    .birth-chart-block .ezhp-datetime-row {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .birth-chart-block .ezhp-location-row {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Row 2: transit datetime left, checkbox right */
+    .birth-chart-block .ezhp-transit-datetime-row {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .birth-chart-block .ezhp-transit-row {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: end;
+        padding-bottom: 0.5rem;
+    }
+
+    /* Row 3: house system left, button right */
+    .birth-chart-block .ezhp-house-row {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .birth-chart-block .ezhp-button-row {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: end;
     }
 }

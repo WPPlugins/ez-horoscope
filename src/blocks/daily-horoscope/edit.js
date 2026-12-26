@@ -15,6 +15,7 @@ import { useEffect } from '@wordpress/element';
 export default function Edit({ attributes, setAttributes }) {
     const {
         sign = 'aries',
+        horoscopeStyle = 'poetic',
         language = 'en',
         suppressHeading = false,
         suppressPromotionalContent = false,
@@ -82,6 +83,9 @@ export default function Edit({ attributes, setAttributes }) {
         cta3ElementId = '',
         cta3Alignment = 'center',
     } = attributes;
+
+    // Get premium status from localized data (undefined in free version)
+    const isPremium = window.ezhpBlockData?.isPremium || false;
 
     const signs = [
         { label: 'Aries', value: 'aries' },
@@ -196,6 +200,22 @@ export default function Edit({ attributes, setAttributes }) {
                         value={attributes.language || 'en'}
                         onChange={(value) => setAttributes({ language: value })}
                     />
+                    {isPremium && (
+                        <SelectControl
+                            label="Horoscope Style"
+                            value={horoscopeStyle}
+                            options={[
+                                { label: 'Poetic (Walter Mercado)', value: 'poetic' },
+                                { label: 'Professional (Methodological)', value: 'professional' },
+                            ]}
+                            onChange={(value) => setAttributes({ horoscopeStyle: value })}
+                            help={
+                                horoscopeStyle === 'poetic'
+                                    ? 'Dramatic, mystical, emotionally uplifting.'
+                                    : 'Sober, precise, grounded in astrological methodology.'
+                            }
+                        />
+                    )}
                     <ToggleControl
                         label="Hide Horoscope Heading (H1)"
                         checked={suppressHeading}
@@ -879,6 +899,7 @@ export default function Edit({ attributes, setAttributes }) {
                         attributes={attributes}
                         key={[
                             attributes.sign,
+                            attributes.horoscopeStyle,
                             attributes.language,
                             attributes.heroImageUrl,
                             attributes.heroImageDisplayMode,

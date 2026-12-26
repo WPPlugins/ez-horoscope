@@ -172,8 +172,8 @@
             }
         });
 
-        // Observe the entire document for changes
-        observer.observe(document.body, {
+        // Observe the entire document for changes (documentElement exists even before <body> in the editor iframe)
+        observer.observe(document.documentElement, {
             childList: true,
             subtree: true
         });

@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "ezhoroscope/daily-horoscope",
   "title": "EZ Daily Horoscope",
   "category": "widgets",
@@ -8,6 +8,10 @@
     "sign": {
       "type": "string",
       "default": "aries"
+    },
+    "horoscopeStyle": {
+      "type": "string",
+      "default": "poetic"
     },
     "suppressHeading": {
       "type": "boolean",

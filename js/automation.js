@@ -154,12 +154,23 @@
          * Display results in modal after page creation
          */
         function displayResults(data) {
-            var $modal = $('#ezhp-automation-modal');
-            var $summary = $('#ezhp-modal-summary');
-            var $tbody = $('#ezhp-modal-results-body');
+    var $modal = $('#ezhp-automation-modal');
+    var $summary = $('#ezhp-modal-summary');
+    var $tbody = $('#ezhp-modal-results-body');
+    var $successMessage = $('#ezhp-modal-success-message');
 
-            // Build summary
-            var summaryHtml = '<strong>' + ezhpAutomation.strings.created + ':</strong> ' + data.summary.created;
+    // Display success message if present
+    if (data.successMessage) {
+        if ($successMessage.length === 0) {
+            // Create the element if it doesn't exist
+            $summary.before('<div id="ezhp-modal-success-message" class="ezhp-success-message"></div>');
+            $successMessage = $('#ezhp-modal-success-message');
+        }
+        $successMessage.html(data.successMessage).show();
+    }
+
+    // Build summary
+    var summaryHtml = '<strong>' + ezhpAutomation.strings.created + ':</strong> ' + data.summary.created;
             if (data.summary.errors > 0) {
                 summaryHtml += ' &nbsp;|&nbsp; <strong>' + ezhpAutomation.strings.errors + ':</strong> ' + data.summary.errors;
             }
@@ -338,6 +349,66 @@
             
             // Reload with new language
             window.location.href = baseUrl + '?' + params.toString();
+        });
+    });
+})(jQuery);
+/**
+ * Cache clearing functionality for Utilities tab
+ */
+(function($) {
+    'use strict';
+
+    $(document).ready(function() {
+        var $clearBtn = $('#ezhp-clear-cache-btn');
+        var $spinner = $('#ezhp-cache-spinner');
+        var $results = $('#ezhp-cache-results');
+
+        if (!$clearBtn.length) {
+            return;
+        }
+
+        $clearBtn.on('click', function() {
+            var nonce = $('#ezhp_cache_nonce').val();
+
+            $clearBtn.prop('disabled', true);
+            $spinner.addClass('is-active');
+            $results.html('');
+
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                data: {
+                    action: 'ezhp_clear_cache',
+                    nonce: nonce
+                },
+                success: function(response) {
+                    $spinner.removeClass('is-active');
+                    $clearBtn.prop('disabled', false);
+
+                    if (response.success) {
+                        $results.html(
+                            '<div class="notice notice-success inline"><p>' +
+                            response.data.message +
+                            '</p></div>'
+                        );
+                    } else {
+                        $results.html(
+                            '<div class="notice notice-error inline"><p>' +
+                            response.data.message +
+                            '</p></div>'
+                        );
+                    }
+                },
+                error: function() {
+                    $spinner.removeClass('is-active');
+                    $clearBtn.prop('disabled', false);
+                    $results.html(
+                        '<div class="notice notice-error inline"><p>' +
+                        'An error occurred. Please try again.' +
+                        '</p></div>'
+                    );
+                }
+            });
         });
     });
 })(jQuery);

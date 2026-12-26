@@ -1,4 +1,5 @@
 import { ezhp_t, ezhp_getHouseSystemName } from './i18n.js';
+import { ezhp_localToUtc, ezhp_normalizeDateTime, ezhp_renderResult, ezhp_showMessage } from './result.js';
 
 // Flatpickr locale mapping
 const ezhp_flatpickrLocales = {
@@ -132,6 +133,12 @@ function ezhp_bindBirthChartBlocks() {
 
     ezhp_blocks.forEach(ezhp_block => {
 
+        // Never set up the same block twice, or one click would send two requests
+        if (ezhp_block.dataset.ezhpReady) {
+            return;
+        }
+        ezhp_block.dataset.ezhpReady = 'true';
+
         const ezhp_lang = ezhp_block.dataset.ezhpLang || 'en';
         const ezhp_flatpickrLocale = ezhp_flatpickrLocales[ezhp_lang] || 'default';
 
@@ -244,19 +251,15 @@ function ezhp_bindBirthChartBlocks() {
         ezhp_button.addEventListener('click', async () => {
 
             const ezhp_location = ezhp_locationInput.value.trim();
-            let ezhp_datetime = ezhp_datetimeInput.value;
+            const ezhp_datetime = ezhp_normalizeDateTime(ezhp_datetimeInput.value);
 
             if (!ezhp_location || !ezhp_datetime) {
-                ezhp_resultContainer.innerHTML = '<div class="ezhp-error">' + ezhp_t(ezhp_lang, 'pleaseEnterDetails') + '</div>';
+                ezhp_showMessage(ezhp_resultContainer, 'ezhp-error', ezhp_t(ezhp_lang, 'pleaseEnterDetails'));
                 return;
             }
 
-            // Normalize datetime format (handle both native and flatpickr formats)
-            if (ezhp_datetime.includes(' ')) {
-                ezhp_datetime = ezhp_datetime.replace(' ', 'T');
-            }
-
-            ezhp_resultContainer.innerHTML = '<div class="ezhp-loading">' + ezhp_t(ezhp_lang, 'loading') + '</div>';
+            ezhp_button.disabled = true;
+            ezhp_showMessage(ezhp_resultContainer, 'ezhp-loading', ezhp_t(ezhp_lang, 'loading'));
 
             // Build style settings from data attributes
             const ezhp_isTransparent = ezhp_block.dataset.transparentBackground === 'true';
@@ -344,12 +347,8 @@ function ezhp_bindBirthChartBlocks() {
                 const ezhp_transitCheckboxEl = ezhp_block.querySelector('.ezhp-transit-checkbox');
                 const ezhp_transitDatetimeEl = ezhp_block.querySelector('.ezhp-transit-datetime-input');
                 const ezhp_includeTransits = ezhp_transitCheckboxEl ? ezhp_transitCheckboxEl.checked : true;
-                let ezhp_transitDateTime = ezhp_transitDatetimeEl ? ezhp_transitDatetimeEl.value.trim() : '';
-                
-                // Normalize transit datetime format
-                if (ezhp_transitDateTime && ezhp_transitDateTime.includes(' ')) {
-                    ezhp_transitDateTime = ezhp_transitDateTime.replace(' ', 'T');
-                }
+                // The form shows the visitor's local time, but the API reads UTC
+                const ezhp_transitDateTime = ezhp_localToUtc(ezhp_transitDatetimeEl ? ezhp_transitDatetimeEl.value : '');
 
                 const ezhp_payload = {
                     location: ezhp_location,
@@ -365,7 +364,10 @@ function ezhp_bindBirthChartBlocks() {
                     ezhp_payload.transitDateTime = ezhp_transitDateTime;
                 }
 
-                const ezhp_response = await fetch('/wp-json/ezhp/v1/birth-chart?_=' + Date.now(), {
+                const ezhp_url = new URL(ezhp_block.dataset.restUrl || '/wp-json/ezhp/v1/birth-chart', window.location.href);
+                ezhp_url.searchParams.set('_', Date.now());
+
+                const ezhp_response = await fetch(ezhp_url, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -377,16 +379,19 @@ function ezhp_bindBirthChartBlocks() {
                 const ezhp_data = await ezhp_response.json();
 
                 if (ezhp_data.image) {
-                    ezhp_resultContainer.innerHTML = '<img src="' + ezhp_data.image + '" alt="Birth Chart" class="ezhp-chart-image">';
-                } else if (ezhp_data.error) {
-                    ezhp_resultContainer.innerHTML = '<div class="ezhp-error">' + ezhp_data.error + '</div>';
+                    ezhp_renderResult(ezhp_resultContainer, ezhp_data, {
+                        payload: ezhp_payload,
+                        showTables: ezhp_block.dataset.showTables !== 'false'
+                    });
                 } else {
-                    ezhp_resultContainer.innerHTML = '<div class="ezhp-error">' + ezhp_t(ezhp_lang, 'errorLoading') + '</div>';
+                    ezhp_showMessage(ezhp_resultContainer, 'ezhp-error', ezhp_data.error || ezhp_t(ezhp_lang, 'errorLoading'));
                 }
 
             } catch (ezhp_err) {
-                ezhp_resultContainer.innerHTML = '<div class="ezhp-error">' + ezhp_t(ezhp_lang, 'errorLoading') + '</div>';
+                ezhp_showMessage(ezhp_resultContainer, 'ezhp-error', ezhp_t(ezhp_lang, 'errorLoading'));
             }
+
+            ezhp_button.disabled = false;
         });
     });
 }

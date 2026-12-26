@@ -14,8 +14,9 @@ import {
     ColorPicker,
     __experimentalText as Text
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { ezhp_t, ezhp_getHouseSystemName, EZHP_HOUSE_SYSTEMS } from './i18n';
+import { ezhp_localToUtc, ezhp_renderResult } from './result';
 
 export default function Edit({ attributes, setAttributes }) {
 
@@ -24,6 +25,7 @@ export default function Edit({ attributes, setAttributes }) {
         houseSystem = 'placidus',
         includeTransits = true,
         transitDateTime = '',
+        showTables = true,
         backgroundColor,
         transparentBackground,
         circleColor,
@@ -80,7 +82,8 @@ export default function Edit({ attributes, setAttributes }) {
 
     // Editor-only states
     const [loading, setLoading] = useState(false);
-    const [previewImage, setPreviewImage] = useState('');
+    const [preview, setPreview] = useState(null); // { data, payload } of the chart on screen
+    const previewRef = useRef(null);
     const [editorLocation, setEditorLocation] = useState('');
     const [editorDateTime, setEditorDateTime] = useState('');
     const [errorMessage, setErrorMessage] = useState('');
@@ -94,10 +97,16 @@ export default function Edit({ attributes, setAttributes }) {
         style: { border: '1px solid #ddd', padding: '10px', borderRadius: '6px' },
     });
 
+    // Same result as the public page
+    useEffect(() => {
+        if (preview && previewRef.current) {
+            ezhp_renderResult(previewRef.current, preview.data, { payload: preview.payload, showTables, attributes });
+        }
+    }, [preview, loading, attributes]);
+
     // Build style settings object from attributes
     function buildStyleSettings() {
         return {
-            houseSystem,
             backgroundColor: transparentBackground ? 'transparent' : backgroundColor,
             transparentBackground,
             circleColor,
@@ -172,13 +181,16 @@ export default function Edit({ attributes, setAttributes }) {
                 location: editorLocation,
                 birthDateTimeLocal: editorDateTime,
                 language: language,
+                houseSystem: houseSystem,
                 includeTransits: includeTransits,
                 styleSettings: buildStyleSettings()
             };
             
             // Only include transitDateTime if provided
-            if (editorTransitDateTime) {
-                payload.transitDateTime = editorTransitDateTime;
+            // The form shows local time, but the API reads UTC
+            const transitUtc = ezhp_localToUtc(editorTransitDateTime);
+            if (transitUtc) {
+                payload.transitDateTime = transitUtc;
             }
 
             const response = await wp.apiFetch({
@@ -188,17 +200,17 @@ export default function Edit({ attributes, setAttributes }) {
             });
 
             if (response?.image) {
-                setPreviewImage(response.image);
+                setPreview({ data: response, payload });
             } else if (response?.error) {
                 setErrorMessage(response.error);
-                setPreviewImage('');
+                setPreview(null);
             } else {
                 setErrorMessage(ezhp_t(language, 'errorLoading'));
-                setPreviewImage('');
+                setPreview(null);
             }
         } catch (e) {
             setErrorMessage(ezhp_t(language, 'errorLoading'));
-            setPreviewImage('');
+            setPreview(null);
         }
 
         setLoading(false);
@@ -243,6 +255,12 @@ export default function Edit({ attributes, setAttributes }) {
                             value: key
                         }))}
                         onChange={(value) => setAttributes({ houseSystem: value })}
+                    />
+                    <ToggleControl
+                        label="Show data tables"
+                        help="Planets, houses and aspects below the chart"
+                        checked={showTables}
+                        onChange={(value) => setAttributes({ showTables: value })}
                     />
                 </PanelBody>
 
@@ -706,14 +724,10 @@ export default function Edit({ attributes, setAttributes }) {
                     {errorMessage && !loading && (
                         <div style={{ color: '#d63638', padding: '10px' }}>{errorMessage}</div>
                     )}
-                    {!loading && previewImage && (
-                        <img
-                            src={previewImage}
-                            alt="Birth Chart Preview"
-                            style={{ maxWidth: '100%', height: 'auto', borderRadius: '8px' }}
-                        />
+                    {!loading && preview && (
+                        <div ref={previewRef} className="birth-chart-result"></div>
                     )}
-                    {!loading && !previewImage && !errorMessage && (
+                    {!loading && !preview && !errorMessage && (
                         <div style={{ color: '#757575', padding: '20px' }}>
                             {ezhp_t(language, 'previewPlaceholder')}
                         </div>

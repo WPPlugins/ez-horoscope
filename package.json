@@ -1,0 +1,17 @@
+{
+  "name": "ez-horoscope",
+  "version": "1.0.0",
+  "description": "",
+  "main": "color-picker.js",
+    "scripts": {
+  "build": "wp-scripts build",
+  "postbuild": "node -e \"require('fs').copyFileSync('src/blocks/horoscope-summaries/summaries-ajax.js','build/blocks/horoscope-summaries/summaries-ajax.js')\"",
+  "start": "wp-scripts start"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@wordpress/scripts": "^30.27.0"
+  }
+}

@@ -1,4 +1,7 @@
 <?php
+// Exit if accessed directly
+defined('ABSPATH') || exit;
+
 // REST API endpoint for Zodiac Compatibility
 add_action('rest_api_init', function () {
     register_rest_route('ezhp/v1', '/zodiac-compatibility', [

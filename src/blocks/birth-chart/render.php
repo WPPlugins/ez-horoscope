@@ -14,6 +14,12 @@ $ezhp_house_system = sanitize_text_field($attributes['houseSystem'] ?? 'placidus
 $ezhp_include_transits = ! empty($attributes['includeTransits']) ? 'true' : 'false';
 $ezhp_transit_date_time = sanitize_text_field($attributes['transitDateTime'] ?? '');
 
+// Data tables below the chart (pages saved before this setting existed show them)
+$ezhp_show_tables = ( $attributes['showTables'] ?? true ) ? 'true' : 'false';
+
+// Path only, so it works in subfolders, with plain permalinks and on any host name
+$ezhp_rest_url = wp_make_link_relative( rest_url( 'ezhp/v1/birth-chart' ) );
+
 // Transparent background toggle
 $ezhp_transparent_background = ! empty($attributes['transparentBackground']) ? 'true' : 'false';
 
@@ -91,6 +97,8 @@ $ezhp_output = '<div
     data-house-system="' . esc_attr($ezhp_house_system) . '"
     data-include-transits="' . esc_attr($ezhp_include_transits) . '"
     data-transit-date-time="' . esc_attr($ezhp_transit_date_time) . '"
+    data-show-tables="' . esc_attr($ezhp_show_tables) . '"
+    data-rest-url="' . esc_url($ezhp_rest_url) . '"
     data-transparent-background="' . esc_attr($ezhp_transparent_background) . '"
     data-background-color="' . esc_attr($ezhp_background_color) . '"
     data-circle-color="' . esc_attr($ezhp_circle_color) . '"
@@ -146,15 +154,24 @@ $ezhp_output = '<div
 >';
 
 $ezhp_output .= '<div class="ezhp-form">';
-$ezhp_output .= '<div class="ezhp-form-row">';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-location-row">';
 $ezhp_output .= '<label class="ezhp-label">Enter birth location:</label>';
 $ezhp_output .= '<input type="text" class="ezhp-location-input" placeholder="e.g., New York, NY" value="">';
 $ezhp_output .= '</div>';
-$ezhp_output .= '<div class="ezhp-form-row">';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-datetime-row">';
 $ezhp_output .= '<label class="ezhp-label">Enter birth date and time:</label>';
 $ezhp_output .= '<input type="datetime-local" class="ezhp-datetime-input" value="">';
 $ezhp_output .= '</div>';
-$ezhp_output .= '<div class="ezhp-form-row">';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-transit-row">';
+$ezhp_output .= '<label class="ezhp-label ezhp-transit-label">';
+$ezhp_output .= '<input type="checkbox" class="ezhp-transit-checkbox" checked> Show Transits';
+$ezhp_output .= '</label>';
+$ezhp_output .= '</div>';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-transit-datetime-row">';
+$ezhp_output .= '<label class="ezhp-label">Transit Date/Time:</label>';
+$ezhp_output .= '<input type="datetime-local" class="ezhp-transit-datetime-input" value="">';
+$ezhp_output .= '</div>';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-house-row">';
 $ezhp_output .= '<label class="ezhp-label ezhp-house-system-label">House System:</label>';
 $ezhp_output .= '<select class="ezhp-house-system-select">';
 $ezhp_output .= '<option value="placidus">Placidus</option>';
@@ -170,16 +187,9 @@ $ezhp_output .= '<option value="morinus">Morinus</option>';
 $ezhp_output .= '<option value="topocentric">Topocentric</option>';
 $ezhp_output .= '</select>';
 $ezhp_output .= '</div>';
-$ezhp_output .= '<div class="ezhp-form-row ezhp-transit-row">';
-$ezhp_output .= '<label class="ezhp-label ezhp-transit-label">';
-$ezhp_output .= '<input type="checkbox" class="ezhp-transit-checkbox" checked> Show Transits';
-$ezhp_output .= '</label>';
-$ezhp_output .= '</div>';
-$ezhp_output .= '<div class="ezhp-form-row ezhp-transit-datetime-row">';
-$ezhp_output .= '<label class="ezhp-label">Transit Date/Time:</label>';
-$ezhp_output .= '<input type="datetime-local" class="ezhp-transit-datetime-input" value="">';
-$ezhp_output .= '</div>';
+$ezhp_output .= '<div class="ezhp-form-row ezhp-button-row">';
 $ezhp_output .= '<button type="button" class="ezhp-fetch-button wp-element-button">Generate Chart</button>';
+$ezhp_output .= '</div>';
 $ezhp_output .= '</div>';
 
 /* ---------------------------------------------------------
@@ -197,6 +207,8 @@ echo wp_kses(
             'data-house-system' => [],
             'data-include-transits' => [],
             'data-transit-date-time' => [],
+            'data-show-tables' => [],
+            'data-rest-url' => [],
             'data-transparent-background' => [],
             'data-background-color' => [],
             'data-circle-color' => [],

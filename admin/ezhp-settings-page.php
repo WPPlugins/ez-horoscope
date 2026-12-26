@@ -14,7 +14,8 @@ function ezhp_settings_page()
         <h1><?php esc_html_e('EZ Horoscope Settings', 'ez-horoscope'); ?></h1>
 
         <h2 class="nav-tab-wrapper">
-            <a href="#ezhp-tab-automation" class="nav-tab nav-tab-active"><?php esc_html_e('Automation', 'ez-horoscope'); ?></a>            
+            <a href="#ezhp-tab-automation" class="nav-tab nav-tab-active"><?php esc_html_e('Automation', 'ez-horoscope'); ?></a>
+            <a href="#ezhp-tab-utilities" class="nav-tab"><?php esc_html_e('Utilities', 'ez-horoscope'); ?></a>
             <a href="#ezhp-tab-voice" class="nav-tab"><?php esc_html_e('AI Voice Agents', 'ez-horoscope'); ?></a>
             <a href="#ezhp-tab-horoscope" class="nav-tab"><?php esc_html_e('Legacy Settings', 'ez-horoscope'); ?></a>
         </h2>
@@ -378,6 +379,31 @@ function ezhp_settings_page()
                     </div>
                 </div>
             </div>
+     </div>
+
+        <!-- TAB: Utilities -->
+        <div id="ezhp-tab-utilities" class="ezhp-tab-content" style="display:none;">
+            <h2><?php esc_html_e( 'Cache Management', 'ez-horoscope' ); ?></h2>
+
+            <p style="max-width: 800px;">
+                <?php esc_html_e( 'Horoscope content is cached for one hour to improve performance. Use this tool to clear all cached horoscope data and force fresh content from the API on the next page load.', 'ez-horoscope' ); ?>
+            </p>
+
+            <p style="max-width: 800px; margin-bottom: 20px;">
+                <strong><?php esc_html_e( 'Cached content types:', 'ez-horoscope' ); ?></strong>
+                <?php esc_html_e( 'Daily Horoscopes, Weekly Horoscopes, Monthly Horoscopes, Horoscope Summaries, Horoscope Sections', 'ez-horoscope' ); ?>
+            </p>
+
+            <?php wp_nonce_field( 'ezhp_clear_cache_nonce', 'ezhp_cache_nonce' ); ?>
+
+            <p>
+                <button type="button" class="button button-primary" id="ezhp-clear-cache-btn">
+                    <?php esc_html_e( 'Clear All Caches', 'ez-horoscope' ); ?>
+                </button>
+                <span id="ezhp-cache-spinner" class="spinner" style="float: none; margin-top: 0;"></span>
+            </p>
+
+            <div id="ezhp-cache-results" style="margin-top: 15px; max-width: 800px;"></div>
         </div>
 
     </div>

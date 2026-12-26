@@ -4,8 +4,57 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+require_once plugin_dir_path(__FILE__) . 'ezhp-automation-messages.php';
+
 // Register AJAX handlers
 add_action('wp_ajax_ezhp_create_pages', 'ezhp_ajax_create_pages');
+add_action('wp_ajax_ezhp_clear_cache', 'ezhp_ajax_clear_cache');
+
+/**
+ * AJAX handler to clear all EZ Horoscope transient caches
+ *
+ * @return void
+ */
+function ezhp_ajax_clear_cache() {
+    // Verify nonce.
+    if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'ezhp_clear_cache_nonce' ) ) {
+        wp_send_json_error( array( 'message' => __( 'Security check failed.', 'ez-horoscope' ) ) );
+    }
+
+    // Check user capability.
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( array( 'message' => __( 'Permission denied.', 'ez-horoscope' ) ) );
+    }
+
+    global $wpdb;
+
+    // Count transients before deletion.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $ezhp_count = $wpdb->get_var(
+        "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '_transient_ezhp_%'"
+    );
+
+    // Delete all EZ Horoscope transients.
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+    $wpdb->query(
+        "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_ezhp_%' OR option_name LIKE '_transient_timeout_ezhp_%'"
+    );
+
+    // Also increment the summaries cache version to invalidate any edge-cached content.
+    $ezhp_version = (int) get_option( 'ezhp_summaries_cache_version', 0 );
+    update_option( 'ezhp_summaries_cache_version', $ezhp_version + 1 );
+
+    wp_send_json_success(
+        array(
+            'message' => sprintf(
+                /* translators: %d: number of cached items cleared */
+                __( 'Successfully cleared %d cached items.', 'ez-horoscope' ),
+                (int) $ezhp_count
+            ),
+            'count'   => (int) $ezhp_count,
+        )
+    );
+}
 
 /**
  * Track block usage (first render only per block type per site)
@@ -119,23 +168,18 @@ function ezhp_track_usage_event($ezhp_event_type, $ezhp_event_action, $ezhp_even
         'pluginVersion'  => defined('EZHP_PLUGIN_VERSION') ? EZHP_PLUGIN_VERSION : null,
     );
 
-    // Send the tracking request
-    $ezhp_response = wp_remote_post('https://www.enneagramzoom.com/api/PluginUsageTracking', array(
-        'method'  => 'POST',
-        'body'    => wp_json_encode($ezhp_tracking_data),
-        'headers' => array(
+    // Send the tracking request (non-blocking so it doesn't delay the AJAX response)
+    wp_remote_post('https://www.enneagramzoom.com/api/PluginUsageTracking', array(
+        'method'   => 'POST',
+        'body'     => wp_json_encode($ezhp_tracking_data),
+        'headers'  => array(
             'Content-Type' => 'application/json',
         ),
-        'timeout' => 10,
+        'timeout'  => 5,
+        'blocking' => false,
     ));
 
-    // Check if request was successful
-    if (is_wp_error($ezhp_response)) {
-        return false;
-    }
-
-    $ezhp_response_code = wp_remote_retrieve_response_code($ezhp_response);
-    return $ezhp_response_code >= 200 && $ezhp_response_code < 300;
+    return true;
 }
 
 
@@ -1257,6 +1301,13 @@ function ezhp_ajax_create_pages()
         wp_send_json_error(array('message' => __('You do not have permission to perform this action.', 'ez-horoscope')));
     }
 
+    // Don't let a slow shared host kill the request mid-flight.
+    if (function_exists('set_time_limit')) {
+        // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- Admin-only page creation with throttled API calls needs extended execution time.
+        set_time_limit(120);
+    }
+     ignore_user_abort(true);
+
     // Get and validate pages data
     if (!isset($_POST['pages']) || !is_array($_POST['pages'])) {
         wp_send_json_error(array('message' => __('No pages data received.', 'ez-horoscope')));
@@ -1378,13 +1429,14 @@ function ezhp_ajax_create_pages()
     }
 
     wp_send_json_success(array(
-        'results' => $ezhp_results,
-        'summary' => array(
-            'created' => $ezhp_created_count,
-            'skipped' => $ezhp_skipped_count,
-            'errors'  => $ezhp_error_count,
-        ),
-    ));
+    'results' => $ezhp_results,
+    'summary' => array(
+        'created' => $ezhp_created_count,
+        'skipped' => $ezhp_skipped_count,
+        'errors'  => $ezhp_error_count,
+    ),
+    'successMessage' => ezhp_get_automation_success_message($ezhp_language),
+));
 }
 
 /**

@@ -4,7 +4,40 @@
 .ez-horoscope-summaries {
     padding: 1rem;
     border-radius: 8px;
+}
 
+/* -------------------------------------------------------------
+   AJAX LOADING PLACEHOLDER
+------------------------------------------------------------- */
+.ezhp-loading-placeholder {
+    padding: 2rem;
+    text-align: center;
+}
+
+.ezhp-loading-placeholder p {
+    margin-top: 1rem;
+    color: #666;
+}
+
+.ezhp-loading-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ccc;
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: ezhp-spin 1s linear infinite;
+}
+
+@keyframes ezhp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RTL loading placeholder */
+[dir="rtl"] .ezhp-loading-placeholder {
+    text-align: center;
 }
 
 /* -------------------------------------------------------------
@@ -15,7 +48,6 @@
     font-weight: 700;
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
-
 }
 
 /* RTL support for header */
@@ -41,12 +73,13 @@
 }
 
 /* -------------------------------------------------------------
-   INLINE IMAGE MODE (same as daily-horoscope block)
+   INLINE IMAGE MODE
+   The container div floats (set via inline style from PHP).
+   The img fills 100% of its floating container.
 ------------------------------------------------------------- */
 .ez-daily-inline-image {
+    /* Container receives float from inline style */
     position: relative;
-    display: block;
-    max-width: 100%;
 }
 
 .ez-daily-inline-image img {
@@ -63,7 +96,7 @@
     pointer-events: none;
 }
 
-/* Ensure inline image wrap behaves properly */
+/* Clear floats after content */
 .ezhp-summary-item::after,
 .ez-hero-text::after {
     content: "";
@@ -72,7 +105,7 @@
 }
 
 /* -------------------------------------------------------------
-   BACKGROUND HERO MODE (matches your existing block)
+   BACKGROUND HERO MODE
 ------------------------------------------------------------- */
 .ez-horoscope-summaries .ez-hero {
     position: relative;
@@ -181,20 +214,6 @@
     text-align: right;
 }
 
-
-
-/* When image floats left in RTL, it should be on the right (start) side */
-[dir="rtl"] .ez-daily-inline-image img[style*="float:left"] {
-    float: right !important;
-    margin: 0 0 1rem 1rem !important;
-}
-
-/* When image floats right in RTL, it should be on the left (end) side */
-[dir="rtl"] .ez-daily-inline-image img[style*="float:right"] {
-    float: left !important;
-    margin: 0 1rem 1rem 0 !important;
-}
-
 /* RTL hero background alignment adjustments */
 [dir="rtl"] .ez-hero-bg-wrapper[data-pos="left"] {
     background-position: right !important;
@@ -232,11 +251,11 @@
         font-size: 1.4rem;
     }
 
-    /* Inline images scale better on mobile */
+    /* On mobile, remove float from container and center images */
     .ez-daily-inline-image {
+        float: none !important;
         max-width: 85% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+        margin: 0 auto 1rem auto !important;
     }
 
     .ez-daily-inline-image img {
@@ -248,15 +267,9 @@
         min-height: 220px !important;
     }
 
-    /* RTL mobile - center images instead of float */
+    /* RTL mobile - same as LTR, center images */
     [dir="rtl"] .ez-daily-inline-image {
-        max-width: 85% !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-
-    [dir="rtl"] .ez-daily-inline-image img {
         float: none !important;
-        margin: 0 auto 1rem !important;
+        margin: 0 auto 1rem auto !important;
     }
 }
